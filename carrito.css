@@ -1,9 +1,9 @@
 /* =========================================================
-   DL LUXURY — CARRITO HALLOWEEN CHUCKY
+   DL LUXURY
+   CARRITO
    CSS COMPLETO
-   PALETA IGUAL A FAVORITOS
-   DISEÑO RESPONSIVE ORIGINAL CONSERVADO
 ========================================================= */
+
 
 /* =========================================================
    RESET
@@ -17,23 +17,14 @@
 
 html {
     scroll-behavior: smooth;
-    background: #080607;
 }
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #050303;
-    background-image:
-        linear-gradient(rgba(5, 0, 2, 0.35),
-            rgba(5, 0, 2, 0.60)),
-        url("chuky.jpg");
-    background-size: 75% auto;
-    background-position: center top;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    color: #f5eeee;
-    min-height: 100vh;
+    background: #f3f3f3;
+    color: #222;
 }
+
 
 /* =========================================================
    APP
@@ -44,10 +35,11 @@ body {
     min-height: 100vh;
     max-width: 1200px;
     margin: 0 auto;
-    background: rgba(8, 6, 7, 0.45);
+    background: #fff;
     position: relative;
     overflow-x: hidden;
 }
+
 
 /* =========================================================
    HEADER
@@ -60,14 +52,10 @@ body {
     align-items: center;
     justify-content: space-between;
     padding: 0 30px;
-    background: rgba(5, 3, 4, 0.97);
+    background: #050505;
     color: #fff;
     position: relative;
     z-index: 20;
-    border-bottom: 1px solid #59101e;
-    box-shadow:
-        0 5px 25px rgba(0, 0, 0, 0.65),
-        0 2px 15px rgba(130, 0, 20, 0.12);
 }
 
 .carrito-volver {
@@ -86,8 +74,8 @@ body {
 }
 
 .carrito-volver:hover {
-    background: #a00016;
-    color: #fff;
+    background: #c69a2b;
+    color: #111;
     transform: translateX(-2px);
 }
 
@@ -97,7 +85,7 @@ body {
 
 .carrito-header-titulo span {
     display: block;
-    color: #e00025;
+    color: #c69a2b;
     font-size: 9px;
     font-weight: 800;
     letter-spacing: 3px;
@@ -116,9 +104,10 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #e00025;
+    color: #c69a2b;
     font-size: 18px;
 }
+
 
 /* =========================================================
    CONTENIDO
@@ -127,8 +116,8 @@ body {
 .content {
     width: 100%;
     padding: 35px 45px 110px;
-    background: transparent;
 }
+
 
 /* =========================================================
    INTRO
@@ -146,27 +135,25 @@ body {
 .carrito-label {
     display: inline-block;
     margin-bottom: 8px;
-    color: #e00025;
+    color: #c69a2b;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 2px;
 }
 
 .carrito-intro h2 {
-    color: #fff0f2;
+    color: #111;
     font-size: 32px;
     font-weight: 800;
-    text-shadow:
-        0 0 15px rgba(160, 0, 22, 0.35),
-        2px 2px 3px #000;
 }
 
 .carrito-intro p {
     margin-top: 8px;
-    color: #bbaeb1;
+    color: #777;
     font-size: 14px;
     line-height: 1.5;
 }
+
 
 /* =========================================================
    CONTADOR
@@ -180,30 +167,29 @@ body {
     justify-content: center;
     flex-direction: column;
     gap: 2px;
-    border: 1px solid #55202c;
+    border: 1px solid #e5e5e5;
     border-radius: 14px;
-    background: linear-gradient(145deg, #1a0b10, #0b0709);
+    background: #fff;
     box-shadow:
-        0 8px 25px rgba(0, 0, 0, 0.45),
-        inset 0 0 15px rgba(110, 0, 20, 0.12);
+        0 5px 18px rgba(0, 0, 0, 0.05);
 }
 
 .carrito-contador i {
-    color: #e00025;
+    color: #c69a2b;
     font-size: 19px;
-    filter: drop-shadow(0 0 5px rgba(224, 0, 37, 0.45));
 }
 
 .carrito-contador strong {
-    color: #fff;
+    color: #111;
     font-size: 17px;
     font-weight: 900;
 }
 
 .carrito-contador span {
-    color: #b5a7aa;
+    color: #888;
     font-size: 9px;
 }
+
 
 /* =========================================================
    LAYOUT
@@ -217,6 +203,7 @@ body {
     align-items: start;
 }
 
+
 /* =========================================================
    PRODUCTOS
 ========================================================= */
@@ -225,6 +212,7 @@ body {
     width: 100%;
     min-width: 0;
 }
+
 
 /* =========================================================
    BARRA
@@ -238,14 +226,15 @@ body {
     justify-content: space-between;
     gap: 15px;
     padding: 12px 0;
-    border-top: 1px solid #38151e;
-    border-bottom: 1px solid #38151e;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
 }
 
 .carrito-barra strong {
-    color: #e8dadd;
+    color: #333;
     font-size: 13px;
 }
+
 
 /* =========================================================
    VACIAR
@@ -258,10 +247,10 @@ body {
     gap: 7px;
     min-height: 35px;
     padding: 0 13px;
-    border: 1px solid #54202b;
+    border: 1px solid #ddd;
     border-radius: 7px;
-    background: #160b0f;
-    color: #e9dfe1;
+    background: #fff;
+    color: #666;
     font-size: 11px;
     font-weight: 700;
     cursor: pointer;
@@ -272,11 +261,11 @@ body {
 }
 
 .btn-vaciar:hover {
-    background: #a00016;
-    border-color: #e00025;
+    background: #111;
+    border-color: #111;
     color: #fff;
-    box-shadow: 0 0 18px rgba(160, 0, 22, 0.3);
 }
+
 
 /* =========================================================
    LISTA
@@ -285,6 +274,7 @@ body {
 .lista-carrito {
     width: 100%;
 }
+
 
 /* =========================================================
    PRODUCTO
@@ -297,9 +287,9 @@ body {
     gap: 15px;
     align-items: center;
     padding: 18px 0;
-    border-bottom: 1px solid #46202a;
-    background: transparent;
+    border-bottom: 1px solid #eeeeee;
 }
+
 
 /* =========================================================
    IMAGEN
@@ -310,12 +300,7 @@ body {
     height: 100px;
     overflow: hidden;
     border-radius: 10px;
-    background:
-        radial-gradient(circle at center,
-            #281017 0%,
-            #10090c 72%,
-            #080607 100%);
-    border: 1px solid #35151e;
+    background: #f5f5f5;
 }
 
 .carrito-item-imagen img {
@@ -324,6 +309,7 @@ body {
     display: block;
     object-fit: contain;
 }
+
 
 /* =========================================================
    INFORMACIÓN
@@ -336,7 +322,7 @@ body {
 .carrito-item-categoria {
     display: block;
     margin-bottom: 5px;
-    color: #e00025;
+    color: #c69a2b;
     font-size: 9px;
     font-weight: 800;
     letter-spacing: 1px;
@@ -345,7 +331,7 @@ body {
 
 .carrito-item-info h3 {
     margin: 0;
-    color: #fff1f2;
+    color: #111;
     font-size: 15px;
     font-weight: 800;
     line-height: 1.3;
@@ -353,7 +339,7 @@ body {
 
 .carrito-item-descripcion {
     margin-top: 5px;
-    color: #b5a5a9;
+    color: #888;
     font-size: 11px;
     line-height: 1.5;
     display: -webkit-box;
@@ -365,11 +351,11 @@ body {
 .carrito-item-precio {
     display: block;
     margin-top: 8px;
-    color: #fff;
+    color: #111;
     font-size: 14px;
     font-weight: 900;
-    text-shadow: 0 0 10px rgba(160, 0, 22, 0.15);
 }
+
 
 /* =========================================================
    ACCIONES
@@ -381,6 +367,7 @@ body {
     gap: 12px;
 }
 
+
 /* =========================================================
    CANTIDAD
 ========================================================= */
@@ -389,10 +376,10 @@ body {
     height: 36px;
     display: flex;
     align-items: center;
-    border: 1px solid #54202c;
+    border: 1px solid #ddd;
     border-radius: 8px;
     overflow: hidden;
-    background: #10090c;
+    background: #fff;
 }
 
 .cantidad-btn {
@@ -402,8 +389,8 @@ body {
     align-items: center;
     justify-content: center;
     border: none;
-    background: #180b10;
-    color: #e9dfe1;
+    background: #fff;
+    color: #333;
     font-size: 12px;
     cursor: pointer;
     transition:
@@ -412,17 +399,18 @@ body {
 }
 
 .cantidad-btn:hover {
-    background: #a00016;
+    background: #111;
     color: #fff;
 }
 
 .cantidad-numero {
     min-width: 30px;
     text-align: center;
-    color: #fff;
+    color: #111;
     font-size: 12px;
     font-weight: 800;
 }
+
 
 /* =========================================================
    TOTAL ITEM
@@ -434,10 +422,11 @@ body {
 }
 
 .carrito-item-total strong {
-    color: #fff;
+    color: #111;
     font-size: 15px;
     font-weight: 900;
 }
+
 
 /* =========================================================
    ELIMINAR
@@ -449,25 +438,23 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #61202e;
+    border: none;
     border-radius: 50%;
-    background: rgba(12, 5, 8, 0.94);
-    color: #b5a7aa;
+    background: #f5f5f5;
+    color: #777;
     cursor: pointer;
     transition:
         background 0.25s ease,
         color 0.25s ease,
-        border-color 0.25s ease,
         transform 0.2s ease;
 }
 
 .btn-eliminar-item:hover {
-    background: #b00020;
-    border-color: #f00030;
+    background: #111;
     color: #fff;
     transform: scale(1.05);
-    box-shadow: 0 0 15px rgba(224, 0, 37, 0.3);
 }
+
 
 /* =========================================================
    RESUMEN
@@ -476,12 +463,11 @@ body {
 .carrito-resumen {
     width: 100%;
     padding: 25px;
-    border: 1px solid #54202c;
+    border: 1px solid #e5e5e5;
     border-radius: 14px;
-    background: rgba(15, 7, 10, 0.96);
+    background: #fff;
     box-shadow:
-        0 8px 25px rgba(0, 0, 0, 0.45),
-        inset 0 0 15px rgba(110, 0, 20, 0.08);
+        0 8px 25px rgba(0, 0, 0, 0.05);
     position: sticky;
     top: 20px;
 }
@@ -489,17 +475,18 @@ body {
 .resumen-header span {
     display: block;
     margin-bottom: 5px;
-    color: #e00025;
+    color: #c69a2b;
     font-size: 9px;
     font-weight: 800;
     letter-spacing: 2px;
 }
 
 .resumen-header h2 {
-    color: #fff0f2;
+    color: #111;
     font-size: 22px;
     font-weight: 800;
 }
+
 
 /* =========================================================
    LÍNEAS
@@ -514,15 +501,16 @@ body {
 }
 
 .resumen-linea span {
-    color: #b5a7aa;
+    color: #777;
     font-size: 12px;
 }
 
 .resumen-linea strong {
-    color: #f5eeee;
+    color: #111;
     font-size: 12px;
     font-weight: 800;
 }
+
 
 /* =========================================================
    SEPARADOR
@@ -532,8 +520,9 @@ body {
     width: 100%;
     height: 1px;
     margin: 20px 0;
-    background: #46202a;
+    background: #eeeeee;
 }
+
 
 /* =========================================================
    TOTAL
@@ -547,17 +536,17 @@ body {
 }
 
 .resumen-total span {
-    color: #fff0f2;
+    color: #111;
     font-size: 14px;
     font-weight: 800;
 }
 
 .resumen-total strong {
-    color: #fff;
+    color: #111;
     font-size: 21px;
     font-weight: 900;
-    text-shadow: 0 0 10px rgba(160, 0, 22, 0.2);
 }
+
 
 /* =========================================================
    FINALIZAR
@@ -571,9 +560,9 @@ body {
     justify-content: center;
     gap: 9px;
     margin-top: 22px;
-    border: 1px solid #a51b31;
+    border: 1px solid #111;
     border-radius: 9px;
-    background: linear-gradient(135deg, #8e0018, #51000e);
+    background: #111;
     color: #fff;
     font-size: 13px;
     font-weight: 800;
@@ -586,20 +575,20 @@ body {
 }
 
 .btn-finalizar i {
-    color: #fff;
+    color: #c69a2b;
 }
 
 .btn-finalizar:hover {
-    background: linear-gradient(135deg, #e00025, #8e0018);
-    border-color: #ff344d;
-    color: #fff;
+    background: #c69a2b;
+    border-color: #c69a2b;
+    color: #111;
     transform: translateY(-2px);
-    box-shadow: 0 0 18px rgba(224, 0, 37, 0.3);
 }
 
 .btn-finalizar:hover i {
-    color: #fff;
+    color: #111;
 }
+
 
 /* =========================================================
    NOTA
@@ -607,11 +596,12 @@ body {
 
 .resumen-nota {
     margin-top: 13px;
-    color: #b5a5a9;
+    color: #999;
     font-size: 10px;
     line-height: 1.6;
     text-align: center;
 }
+
 
 /* =========================================================
    CARRITO VACÍO
@@ -625,9 +615,6 @@ body {
     flex-direction: column;
     padding: 75px 20px;
     text-align: center;
-    background: rgba(15, 7, 10, 0.82);
-    border: 1px solid #46202a;
-    border-radius: 14px;
 }
 
 .carrito-vacio.visible {
@@ -641,16 +628,14 @@ body {
     align-items: center;
     justify-content: center;
     margin-bottom: 20px;
-    border: 1px solid #59202c;
     border-radius: 50%;
-    background: radial-gradient(circle, #32101a, #10090c);
-    color: #e00025;
+    background: #f7f7f7;
+    color: #c69a2b;
     font-size: 28px;
-    box-shadow: 0 0 25px rgba(160, 0, 22, 0.14);
 }
 
 .carrito-vacio h3 {
-    color: #fff0f2;
+    color: #111;
     font-size: 21px;
     font-weight: 800;
 }
@@ -658,7 +643,7 @@ body {
 .carrito-vacio p {
     max-width: 400px;
     margin-top: 9px;
-    color: #b5a5a9;
+    color: #777;
     font-size: 13px;
     line-height: 1.6;
 }
@@ -671,9 +656,8 @@ body {
     gap: 8px;
     margin-top: 22px;
     padding: 0 20px;
-    border: 1px solid #9d2438;
     border-radius: 8px;
-    background: linear-gradient(135deg, #a0001c, #51000e);
+    background: #111;
     color: #fff;
     text-decoration: none;
     font-size: 12px;
@@ -685,12 +669,11 @@ body {
 }
 
 .btn-ir-tienda:hover {
-    background: #e00025;
-    border-color: #ff344d;
-    color: #fff;
+    background: #c69a2b;
+    color: #111;
     transform: translateY(-2px);
-    box-shadow: 0 0 18px rgba(224, 0, 37, 0.35);
 }
+
 
 /* =========================================================
    NAVEGACIÓN INFERIOR
@@ -708,11 +691,10 @@ body {
     transform: translateX(-50%);
     max-width: 1200px;
     z-index: 100;
-    background: rgba(5, 3, 4, 0.98);
-    border-top: 1px solid #5b1524;
+    background: #050505;
+    border-top: 1px solid #202020;
     box-shadow:
-        0 -5px 25px rgba(0, 0, 0, 0.6),
-        0 -2px 15px rgba(130, 0, 20, 0.12);
+        0 -5px 20px rgba(0, 0, 0, 0.12);
 }
 
 .nav-item {
@@ -724,7 +706,7 @@ body {
     flex-direction: column;
     position: relative;
     gap: 5px;
-    color: #9c8b90;
+    color: #999;
     font-size: 10px;
     font-weight: 700;
     text-decoration: none;
@@ -742,13 +724,13 @@ body {
 }
 
 .nav-item.active {
-    color: #ff263f;
-    text-shadow: 0 0 10px rgba(224, 0, 37, 0.4);
+    color: #c69a2b;
 }
 
 .nav-item:active {
     transform: scale(0.95);
 }
+
 
 /* =========================================================
    CONTADOR CARRITO
@@ -769,16 +751,15 @@ body {
     left: 50%;
     margin-left: 6px;
     border-radius: 50%;
-    background: #e00025;
-    color: #fff;
+    background: #c69a2b;
+    color: #111;
     font-size: 9px;
     font-weight: 800;
-    box-shadow: 0 0 9px rgba(224, 0, 37, 0.45);
 }
+
 
 /* =========================================================
    RESPONSIVE 900px
-   DIMENSIONES ORIGINALES CONSERVADAS
 ========================================================= */
 
 @media (max-width: 900px) {
@@ -798,6 +779,7 @@ body {
 
 }
 
+
 /* =========================================================
    RESPONSIVE 800px
 ========================================================= */
@@ -814,18 +796,12 @@ body {
 
 }
 
+
 /* =========================================================
    RESPONSIVE 600px
 ========================================================= */
 
 @media (max-width: 600px) {
-
-    body {
-        background-size: 100% auto;
-        background-position: center top;
-        background-attachment: scroll;
-        background-repeat: no-repeat;
-    }
 
     .hearder {
         height: 68px;
@@ -899,16 +875,12 @@ body {
 
 }
 
+
 /* =========================================================
    RESPONSIVE 420px
 ========================================================= */
 
 @media (max-width: 420px) {
-
-    body {
-        background-size: 150% auto;
-        background-position: center top;
-    }
 
     .content {
         padding: 25px 14px 95px;
@@ -1021,50 +993,6 @@ body {
 
     .nav-item.cart b {
         top: 7px;
-    }
-
-}
-
-/* =========================================================
-   SCROLLBAR TERRORÍFICA
-========================================================= */
-
-* {
-    scrollbar-width: thin;
-    scrollbar-color: #761326 #0b0709;
-}
-
-*::-webkit-scrollbar {
-    width: 8px;
-}
-
-*::-webkit-scrollbar-track {
-    background: #0b0709;
-}
-
-*::-webkit-scrollbar-thumb {
-    background: #761326;
-    border-radius: 10px;
-    border: 2px solid #0b0709;
-}
-
-*::-webkit-scrollbar-thumb:hover {
-    background: #c00025;
-}
-
-/* =========================================================
-   MOVIMIENTO REDUCIDO
-========================================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
     }
 
 }
