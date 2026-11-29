@@ -1,9 +1,29 @@
 /* =========================================================
    DL LUXURY
-   FAVORITOS
-   CSS COMPLETO
-   TARJETAS DEL MISMO TAMAÑO QUE TIENDA
+   FAVORITOS — NAVIDAD PREMIUM
+   Fondo: santa56.jpeg
+   Colores: BLANCO · ROJO · VERDE · DORADO
+   Estructura original y responsive conservados
 ========================================================= */
+
+
+/* =========================================================
+   VARIABLES NAVIDEÑAS
+========================================================= */
+
+:root {
+    --navidad-rojo: #bd263b;
+    --navidad-rojo-oscuro: #941b2e;
+    --navidad-verde: #236442;
+    --navidad-verde-oscuro: #17452f;
+    --navidad-dorado: #c69a43;
+    --navidad-dorado-claro: #e2c77f;
+
+    --navidad-texto: #242821;
+    --navidad-gris: #777d75;
+    --navidad-borde: #e8e2d5;
+    --navidad-blanco: #ffffff;
+}
 
 
 /* =========================================================
@@ -22,8 +42,20 @@ html {
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #f3f3f3;
-    color: #222;
+    color: var(--navidad-texto);
+
+    background-color: #f7f5ee;
+
+    background-image:
+        linear-gradient(180deg,
+            rgba(255, 255, 255, .38),
+            rgba(255, 255, 255, .70)),
+        url("santa56.jpeg");
+
+    background-size: 75% auto;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
 
@@ -36,7 +68,9 @@ body {
     min-height: 100vh;
     max-width: 1200px;
     margin: 0 auto;
-    background: #fff;
+
+    background: rgba(255, 255, 255, .68);
+
     position: relative;
     overflow-x: hidden;
 }
@@ -56,11 +90,15 @@ body {
 
     padding: 0 30px;
 
-    background: #050505;
-    color: #fff;
+    background: rgba(255, 255, 255, .96);
+    color: var(--navidad-verde-oscuro);
+
+    border-bottom: 1px solid var(--navidad-borde);
 
     position: relative;
     z-index: 20;
+
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .05);
 }
 
 
@@ -79,24 +117,21 @@ body {
     border: none;
     background: transparent;
 
-    color: #fff;
+    color: var(--navidad-verde);
 
     font-size: 20px;
-
     cursor: pointer;
 
-    transition:
-        color 0.25s ease,
-        transform 0.2s ease;
+    transition: color .25s ease, transform .2s ease;
 }
 
 .menu-btn:hover {
-    color: #c69a2b;
+    color: var(--navidad-rojo);
     transform: scale(1.05);
 }
 
 .menu-btn:active {
-    transform: scale(0.95);
+    transform: scale(.95);
 }
 
 
@@ -117,24 +152,21 @@ body {
     border: none;
     background: transparent;
 
-    color: #fff;
+    color: var(--navidad-verde);
 
     font-size: 19px;
-
     cursor: pointer;
 
-    transition:
-        color 0.25s ease,
-        transform 0.2s ease;
+    transition: color .25s ease, transform .2s ease;
 }
 
 .notificacion:hover {
-    color: #c69a2b;
+    color: var(--navidad-rojo);
     transform: scale(1.05);
 }
 
 .notificacion:active {
-    transform: scale(0.95);
+    transform: scale(.95);
 }
 
 
@@ -144,7 +176,6 @@ body {
 
 .notificacion span {
     position: absolute;
-
     top: 7px;
     right: 7px;
 
@@ -153,9 +184,8 @@ body {
 
     border-radius: 50%;
 
-    background: #c69a2b;
-
-    border: 2px solid #050505;
+    background: var(--navidad-rojo);
+    border: 2px solid #fff;
 }
 
 
@@ -181,7 +211,6 @@ body {
     justify-content: space-between;
 
     gap: 30px;
-
     margin-bottom: 30px;
 }
 
@@ -196,16 +225,13 @@ body {
 
 .favoritos-label {
     display: inline-block;
-
     margin-bottom: 8px;
 
-    color: #c69a2b;
+    color: var(--navidad-rojo);
 
     font-size: 11px;
     font-weight: 800;
-
     letter-spacing: 2px;
-
     text-transform: uppercase;
 }
 
@@ -217,18 +243,17 @@ body {
 .favoritos-header h1 {
     margin: 0;
 
-    color: #111;
+    color: var(--navidad-verde-oscuro);
 
     font-size: 34px;
     font-weight: 800;
-
     line-height: 1.15;
 }
 
 .favoritos-header p {
     margin-top: 10px;
 
-    color: #777;
+    color: var(--navidad-gris);
 
     font-size: 14px;
     line-height: 1.6;
@@ -246,28 +271,25 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-
     flex-direction: column;
 
     gap: 4px;
 
-    border: 1px solid #e2e2e2;
+    border: 1px solid var(--navidad-borde);
     border-radius: 12px;
 
-    background: #fff;
+    background: rgba(255, 255, 255, .96);
 
-    box-shadow:
-        0 5px 18px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .06);
 }
 
 .favoritos-contador i {
-    color: #c69a2b;
+    color: var(--navidad-rojo);
     font-size: 20px;
 }
 
 .favoritos-contador span {
-    color: #111;
-
+    color: var(--navidad-verde-oscuro);
     font-size: 16px;
     font-weight: 800;
 }
@@ -285,13 +307,11 @@ body {
     justify-content: space-between;
 
     gap: 20px;
-
     padding: 15px 0;
-
     margin-bottom: 25px;
 
-    border-top: 1px solid #eeeeee;
-    border-bottom: 1px solid #eeeeee;
+    border-top: 1px solid var(--navidad-borde);
+    border-bottom: 1px solid var(--navidad-borde);
 }
 
 
@@ -300,8 +320,7 @@ body {
 ========================================================= */
 
 .favoritos-resultados strong {
-    color: #333;
-
+    color: var(--navidad-verde-oscuro);
     font-size: 13px;
     font-weight: 700;
 }
@@ -319,37 +338,32 @@ body {
     justify-content: center;
 
     gap: 8px;
-
     padding: 0 15px;
 
-    border: 1px solid #dddddd;
+    border: 1px solid #e5d8d5;
     border-radius: 7px;
 
     background: #fff;
-    color: #555;
+    color: var(--navidad-rojo);
 
     font-size: 12px;
     font-weight: 700;
 
     cursor: pointer;
 
-    transition:
-        background 0.25s ease,
-        color 0.25s ease,
-        border-color 0.25s ease,
-        transform 0.2s ease;
+    transition: all .25s ease;
 }
 
 .btn-limpiar:hover {
-    background: #111;
-    border-color: #111;
+    background: var(--navidad-rojo);
+    border-color: var(--navidad-rojo);
     color: #fff;
 
     transform: translateY(-1px);
 }
 
 .btn-limpiar:active {
-    transform: scale(0.97);
+    transform: scale(.97);
 }
 
 
@@ -362,9 +376,7 @@ body {
     width: 100%;
 
     display: grid;
-
-    grid-template-columns:
-        repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 
     gap: 18px;
 }
@@ -376,29 +388,25 @@ body {
 
 .favorito-card {
     position: relative;
-
     min-width: 0;
-
     overflow: hidden;
 
     background: #fff;
 
-    border: 1px solid #e7e7e7;
+    border: 1px solid var(--navidad-borde);
     border-radius: 15px;
 
-    transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease,
-        border-color 0.25s ease;
+    transition: transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
 }
 
 .favorito-card:hover {
     transform: translateY(-4px);
 
-    border-color: #d6d6d6;
+    border-color: var(--navidad-dorado-claro);
 
-    box-shadow:
-        0 12px 30px rgba(0, 0, 0, 0.09);
+    box-shadow: 0 12px 30px rgba(31, 83, 54, .12);
 }
 
 
@@ -409,14 +417,12 @@ body {
 
 .favorito-imagen {
     width: 100%;
-
     aspect-ratio: 1 / 1;
 
     position: relative;
-
     overflow: hidden;
 
-    background: #f5f5f5;
+    background: #f8f7f2;
 }
 
 .favorito-imagen img {
@@ -424,11 +430,9 @@ body {
     height: 100%;
 
     display: block;
-
     object-fit: contain;
 
-    transition:
-        transform 0.45s ease;
+    transition: transform .45s ease;
 }
 
 .favorito-card:hover .favorito-imagen img {
@@ -449,41 +453,34 @@ body {
     justify-content: center;
 
     position: absolute;
-
     top: 10px;
     right: 10px;
-
     z-index: 3;
 
-    border: none;
+    border: 1px solid #eee5e0;
     border-radius: 50%;
 
-    background: rgba(255, 255, 255, 0.95);
-
-    color: #111;
+    background: rgba(255, 255, 255, .96);
+    color: var(--navidad-rojo);
 
     font-size: 14px;
-
     cursor: pointer;
 
-    box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .10);
 
-    transition:
-        background 0.25s ease,
-        color 0.25s ease,
-        transform 0.2s ease;
+    transition: all .25s ease;
 }
 
 .favorito-quitar:hover {
-    background: #111;
+    background: var(--navidad-rojo);
     color: #fff;
+    border-color: var(--navidad-rojo);
 
     transform: scale(1.08);
 }
 
 .favorito-quitar:active {
-    transform: scale(0.93);
+    transform: scale(.93);
 }
 
 
@@ -502,16 +499,13 @@ body {
 
 .favorito-categoria {
     display: block;
-
     margin-bottom: 6px;
 
-    color: #c69a2b;
+    color: var(--navidad-verde);
 
     font-size: 9px;
     font-weight: 900;
-
-    letter-spacing: 0.5px;
-
+    letter-spacing: .5px;
     text-transform: uppercase;
 }
 
@@ -522,14 +516,12 @@ body {
 
 .favorito-info h3 {
     margin: 0;
-
     min-height: 38px;
 
-    color: #111;
+    color: #20251f;
 
     font-size: 14px;
     font-weight: 900;
-
     line-height: 1.3;
 }
 
@@ -541,14 +533,12 @@ body {
 .favorito-descripcion {
     margin-top: 7px;
 
-    color: #777;
+    color: #777d75;
 
     font-size: 12px;
-
     line-height: 1.5;
 
     display: -webkit-box;
-
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
 
@@ -562,10 +552,9 @@ body {
 
 .favorito-precio {
     display: block;
-
     margin-top: 10px;
 
-    color: #111;
+    color: var(--navidad-rojo);
 
     font-size: 17px;
     font-weight: 900;
@@ -578,10 +567,9 @@ body {
 
 .favorito-stock {
     display: block;
-
     margin-top: 6px;
 
-    color: #777;
+    color: var(--navidad-verde);
 
     font-size: 10px;
     font-weight: 700;
@@ -609,35 +597,28 @@ body {
     border: none;
     border-radius: 9px;
 
-    background: #111;
+    background: var(--navidad-verde);
 
     color: #fff;
 
     font-size: 11px;
     font-weight: 800;
-
     text-decoration: none;
 
     cursor: pointer;
 
-    transition:
-        background 0.25s ease,
-        color 0.25s ease,
-        transform 0.2s ease;
+    transition: all .25s ease;
 }
 
 .favorito-ver:hover {
-    background: #c69a2b;
-
-    border-color: #c69a2b;
-
-    color: #111;
+    background: var(--navidad-dorado);
+    color: #fff;
 
     transform: translateY(-1px);
 }
 
 .favorito-ver:active {
-    transform: scale(0.98);
+    transform: scale(.98);
 }
 
 
@@ -647,7 +628,6 @@ body {
 
 .favorito-card .favorito-comprar {
     width: 100%;
-
     min-height: 42px;
 
     display: flex;
@@ -655,57 +635,43 @@ body {
     justify-content: center;
 
     gap: 7px;
-
     margin-top: 12px;
-
     padding: 11px 15px;
 
     border: none;
     border-radius: 9px;
 
-    background: #000;
-
+    background: var(--navidad-rojo);
     color: #fff;
 
     font-family: Arial, Helvetica, sans-serif;
-
     font-size: 11px;
     font-weight: 800;
-
     line-height: 1;
-
     text-align: center;
 
     cursor: pointer;
-
     appearance: none;
     -webkit-appearance: none;
 
     box-shadow: none;
 
-    transition:
-        background 0.25s ease,
-        transform 0.2s ease,
-        box-shadow 0.25s ease;
+    transition: all .25s ease;
 }
 
 .favorito-card .favorito-comprar i {
     font-size: 14px;
-
     color: #fff;
-
     line-height: 1;
 }
 
 .favorito-card .favorito-comprar:hover {
-    background: #c99a24;
-
+    background: var(--navidad-verde);
     color: #fff;
 
     transform: translateY(-2px);
 
-    box-shadow:
-        0 6px 15px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 6px 15px rgba(31, 83, 54, .18);
 }
 
 .favorito-card .favorito-comprar:hover i {
@@ -714,19 +680,14 @@ body {
 
 .favorito-card .favorito-comprar:active {
     transform: translateY(0);
-
     box-shadow: none;
 }
 
 .favorito-card .favorito-comprar:disabled {
     background: #d5d5d5;
-
     color: #777;
-
     cursor: not-allowed;
-
     transform: none;
-
     box-shadow: none;
 }
 
@@ -743,14 +704,11 @@ body {
     width: 100%;
 
     display: none;
-
     align-items: center;
     justify-content: center;
-
     flex-direction: column;
 
     padding: 80px 20px;
-
     text-align: center;
 }
 
@@ -775,9 +733,8 @@ body {
 
     border-radius: 50%;
 
-    background: #f7f7f7;
-
-    color: #c69a2b;
+    background: #fff1f1;
+    color: var(--navidad-rojo);
 
     font-size: 30px;
 }
@@ -790,7 +747,7 @@ body {
 .sin-favoritos h2 {
     margin: 0;
 
-    color: #111;
+    color: var(--navidad-verde-oscuro);
 
     font-size: 22px;
     font-weight: 800;
@@ -798,13 +755,11 @@ body {
 
 .sin-favoritos p {
     max-width: 430px;
-
     margin-top: 10px;
 
-    color: #777;
+    color: #777d75;
 
     font-size: 13px;
-
     line-height: 1.6;
 }
 
@@ -821,38 +776,30 @@ body {
     justify-content: center;
 
     gap: 8px;
-
     margin-top: 25px;
-
     padding: 0 22px;
 
     border-radius: 8px;
 
-    background: #111;
-
+    background: var(--navidad-rojo);
     color: #fff;
 
     font-size: 12px;
     font-weight: 700;
-
     text-decoration: none;
 
-    transition:
-        background 0.25s ease,
-        color 0.25s ease,
-        transform 0.2s ease;
+    transition: all .25s ease;
 }
 
 .btn-ir-tienda:hover {
-    background: #c69a2b;
-
-    color: #111;
+    background: var(--navidad-verde);
+    color: #fff;
 
     transform: translateY(-2px);
 }
 
 .btn-ir-tienda:active {
-    transform: scale(0.97);
+    transform: scale(.97);
 }
 
 
@@ -869,22 +816,19 @@ body {
     justify-content: space-around;
 
     position: fixed;
-
     bottom: 0;
     left: 50%;
 
     transform: translateX(-50%);
 
     max-width: 1200px;
-
     z-index: 100;
 
-    background: #050505;
+    background: rgba(255, 255, 255, .98);
 
-    border-top: 1px solid #202020;
+    border-top: 1px solid var(--navidad-borde);
 
-    box-shadow:
-        0 -5px 20px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, .08);
 }
 
 
@@ -899,23 +843,18 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-
     flex-direction: column;
 
     position: relative;
-
     gap: 5px;
 
-    color: #999;
+    color: #858b83;
 
     font-size: 10px;
     font-weight: 700;
-
     text-decoration: none;
 
-    transition:
-        color 0.25s ease,
-        transform 0.2s ease;
+    transition: color .25s ease, transform .2s ease;
 }
 
 .nav-item i {
@@ -923,15 +862,15 @@ body {
 }
 
 .nav-item:hover {
-    color: #fff;
+    color: var(--navidad-rojo);
 }
 
 .nav-item.active {
-    color: #c69a2b;
+    color: var(--navidad-verde);
 }
 
 .nav-item:active {
-    transform: scale(0.95);
+    transform: scale(.95);
 }
 
 
@@ -952,7 +891,6 @@ body {
     justify-content: center;
 
     position: absolute;
-
     top: 10px;
     left: 50%;
 
@@ -960,9 +898,8 @@ body {
 
     border-radius: 50%;
 
-    background: #c69a2b;
-
-    color: #111;
+    background: var(--navidad-rojo);
+    color: #fff;
 
     font-size: 9px;
     font-weight: 800;
@@ -978,19 +915,16 @@ body {
     height: 100%;
 
     display: none;
-
     align-items: center;
     justify-content: center;
 
     position: fixed;
-
     inset: 0;
 
     z-index: 1000;
-
     padding: 25px;
 
-    background: rgba(0, 0, 0, 0.72);
+    background: rgba(20, 35, 25, .72);
 
     backdrop-filter: blur(4px);
 }
@@ -1011,21 +945,19 @@ body {
     max-height: 90vh;
 
     display: grid;
-
     grid-template-columns: 1fr 1fr;
 
     position: relative;
-
     overflow: hidden;
 
+    border: 1px solid var(--navidad-dorado-claro);
     border-radius: 14px;
 
     background: #fff;
 
-    box-shadow:
-        0 25px 70px rgba(0, 0, 0, 0.30);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, .30);
 
-    animation: aparecerModal 0.25s ease;
+    animation: aparecerModal .25s ease;
 }
 
 
@@ -1034,21 +966,15 @@ body {
 ========================================================= */
 
 @keyframes aparecerModal {
-
     from {
         opacity: 0;
-
-        transform:
-            translateY(15px) scale(0.97);
+        transform: translateY(15px) scale(.97);
     }
 
     to {
         opacity: 1;
-
-        transform:
-            translateY(0) scale(1);
+        transform: translateY(0) scale(1);
     }
-
 }
 
 
@@ -1065,43 +991,34 @@ body {
     justify-content: center;
 
     position: absolute;
-
     top: 15px;
     right: 15px;
 
     z-index: 5;
 
-    border: none;
+    border: 1px solid var(--navidad-borde);
     border-radius: 50%;
 
-    background: rgba(255, 255, 255, 0.95);
-
-    color: #111;
+    background: rgba(255, 255, 255, .96);
+    color: var(--navidad-rojo);
 
     font-size: 16px;
-
     cursor: pointer;
 
-    box-shadow:
-        0 3px 12px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .12);
 
-    transition:
-        background 0.25s ease,
-        color 0.25s ease,
-        transform 0.2s ease;
+    transition: all .25s ease;
 }
 
 .modal-cerrar:hover {
-    background: #111;
-
+    background: var(--navidad-rojo);
     color: #fff;
 
     transform: rotate(90deg);
 }
 
 .modal-cerrar:active {
-    transform:
-        rotate(90deg) scale(0.92);
+    transform: rotate(90deg) scale(.92);
 }
 
 
@@ -1111,12 +1028,11 @@ body {
 
 .modal-producto-imagen {
     width: 100%;
-
     min-height: 500px;
 
     overflow: hidden;
 
-    background: #f5f5f5;
+    background: #f8f6ef;
 }
 
 .modal-producto-imagen img {
@@ -1124,7 +1040,6 @@ body {
     height: 100%;
 
     display: block;
-
     object-fit: contain;
 }
 
@@ -1135,9 +1050,7 @@ body {
 
 .modal-producto-info {
     display: flex;
-
     justify-content: center;
-
     flex-direction: column;
 
     padding: 45px 40px;
@@ -1150,16 +1063,13 @@ body {
 
 .modal-categoria {
     display: block;
-
     margin-bottom: 10px;
 
-    color: #c69a2b;
+    color: var(--navidad-verde);
 
     font-size: 11px;
     font-weight: 800;
-
     letter-spacing: 1.5px;
-
     text-transform: uppercase;
 }
 
@@ -1171,11 +1081,10 @@ body {
 .modal-producto-info h2 {
     margin: 0;
 
-    color: #111;
+    color: var(--navidad-verde-oscuro);
 
     font-size: 30px;
     font-weight: 800;
-
     line-height: 1.2;
 }
 
@@ -1185,13 +1094,16 @@ body {
 ========================================================= */
 
 .modal-descripcion {
+    width: 100%;
     margin-top: 18px;
 
-    color: #777;
+    color: #777d75;
 
     font-size: 13px;
-
     line-height: 1.7;
+    font-weight: 400;
+
+    word-break: break-word;
 }
 
 
@@ -1201,16 +1113,14 @@ body {
 
 .modal-precios {
     display: flex;
-
     align-items: center;
 
     gap: 10px;
-
     margin-top: 22px;
 }
 
 .modal-precio {
-    color: #111;
+    color: var(--navidad-rojo);
 
     font-size: 25px;
     font-weight: 800;
@@ -1224,13 +1134,12 @@ body {
 .modal-stock {
     margin-top: 10px;
 
-    color: #777;
-
+    color: #777d75;
     font-size: 12px;
 }
 
 .modal-stock strong {
-    color: #111;
+    color: var(--navidad-verde-oscuro);
 }
 
 
@@ -1247,86 +1156,55 @@ body {
     justify-content: center;
 
     gap: 10px;
-
     margin-top: 25px;
-
     padding: 0 20px;
 
-    border: 1px solid #111;
-
+    border: 1px solid var(--navidad-rojo);
     border-radius: 10px;
 
-    background: #111;
-
+    background: var(--navidad-rojo);
     color: #fff;
 
     font-family: Arial, Helvetica, sans-serif;
-
     font-size: 14px;
     font-weight: 800;
 
     cursor: pointer;
 
-    transition:
-        background 0.25s ease,
-        color 0.25s ease,
-        border-color 0.25s ease,
-        transform 0.15s ease,
-        box-shadow 0.25s ease;
+    transition: all .25s ease;
 }
 
 .modal-btn-carrito i {
-    color: #c69a2b;
-
+    color: var(--navidad-dorado-claro);
     font-size: 15px;
 
-    transition:
-        color 0.25s ease,
-        transform 0.25s ease;
+    transition: all .25s ease;
 }
 
 .modal-btn-carrito:hover {
-    background: #c69a2b;
-
-    border-color: #c69a2b;
-
-    color: #111;
+    background: var(--navidad-verde);
+    border-color: var(--navidad-verde);
+    color: #fff;
 
     transform: translateY(-2px);
 
-    box-shadow:
-        0 8px 20px rgba(198, 154, 43, 0.30);
+    box-shadow: 0 8px 20px rgba(35, 100, 66, .20);
 }
 
 .modal-btn-carrito:hover i {
-    color: #111;
-
+    color: #fff;
     transform: translateX(-2px);
 }
 
 .modal-btn-carrito:active {
-    background: #a77f20;
+    background: var(--navidad-verde-oscuro);
+    border-color: var(--navidad-verde-oscuro);
 
-    border-color: #a77f20;
-
-    color: #fff;
-
-    transform:
-        translateY(1px) scale(0.98);
-
-    box-shadow:
-        0 3px 8px rgba(0, 0, 0, 0.20);
-}
-
-.modal-btn-carrito:active i {
-    color: #fff;
-
-    transform: scale(0.95);
+    transform: translateY(1px) scale(.98);
 }
 
 .modal-btn-carrito:focus-visible {
-    outline: 2px solid #c69a2b;
-
+    outline: 2px solid var(--navidad-dorado);
     outline-offset: 3px;
 }
 
@@ -1344,15 +1222,12 @@ body {
     justify-content: center;
 
     gap: 8px;
-
     margin-top: 10px;
 
-    border: 1px solid #dddddd;
-
+    border: 1px solid var(--navidad-borde);
     border-radius: 10px;
 
     background: #fff;
-
     color: #555;
 
     font-size: 13px;
@@ -1360,33 +1235,23 @@ body {
 
     cursor: pointer;
 
-    transition:
-        background 0.25s ease,
-        color 0.25s ease,
-        border-color 0.25s ease,
-        transform 0.2s ease;
+    transition: all .25s ease;
 }
 
 .modal-btn-favorito i {
-    color: #c69a2b;
+    color: var(--navidad-rojo);
 }
 
 .modal-btn-favorito:hover {
-    background: #111;
-
-    border-color: #111;
-
-    color: #fff;
+    background: #fff1f1;
+    border-color: var(--navidad-rojo);
+    color: var(--navidad-rojo);
 
     transform: translateY(-1px);
 }
 
-.modal-btn-favorito:hover i {
-    color: #c69a2b;
-}
-
 .modal-btn-favorito:active {
-    transform: scale(0.98);
+    transform: scale(.98);
 }
 
 
@@ -1396,12 +1261,9 @@ body {
 ========================================================= */
 
 @media (max-width: 1000px) {
-
     .favoritos-container {
-        grid-template-columns:
-            repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-
 }
 
 
@@ -1410,7 +1272,6 @@ body {
 ========================================================= */
 
 @media (max-width: 900px) {
-
     .content {
         padding-left: 30px;
         padding-right: 30px;
@@ -1427,7 +1288,6 @@ body {
     .modal-producto-info h2 {
         font-size: 26px;
     }
-
 }
 
 
@@ -1437,21 +1297,21 @@ body {
 ========================================================= */
 
 @media (max-width: 800px) {
+    body {
+        background-size: 100% auto;
+        background-position: center top;
+        background-attachment: scroll;
+    }
 
     .favoritos-container {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 14px;
     }
 
     .modal-producto-contenido {
         grid-template-columns: 1fr;
-
         max-width: 520px;
-
         max-height: 92vh;
-
         overflow-y: auto;
     }
 
@@ -1463,7 +1323,6 @@ body {
     .modal-producto-info {
         padding: 30px;
     }
-
 }
 
 
@@ -1472,16 +1331,13 @@ body {
 ========================================================= */
 
 @media (max-width: 700px) {
-
     .hearder {
         height: 68px;
-
         padding: 0 20px;
     }
 
     .content {
-        padding:
-            28px 20px 100px;
+        padding: 28px 20px 100px;
     }
 
     .favoritos-header h1 {
@@ -1500,7 +1356,6 @@ body {
     .nav-item {
         min-width: 60px;
     }
-
 }
 
 
@@ -1509,6 +1364,10 @@ body {
 ========================================================= */
 
 @media (max-width: 600px) {
+    body {
+        background-size: 150% auto;
+        background-position: center top;
+    }
 
     .favoritos-header {
         align-items: flex-start;
@@ -1536,9 +1395,7 @@ body {
 
     .favorito-card .favorito-comprar {
         min-height: 38px;
-
         padding: 10px 12px;
-
         font-size: 10px;
     }
 
@@ -1564,13 +1421,14 @@ body {
     }
 
     .modal-descripcion {
+        margin-top: 15px;
         font-size: 12px;
+        line-height: 1.6;
     }
 
     .modal-precio {
         font-size: 22px;
     }
-
 }
 
 
@@ -1580,16 +1438,13 @@ body {
 ========================================================= */
 
 @media (max-width: 500px) {
-
     .content {
         padding-left: 14px;
         padding-right: 14px;
     }
 
     .favoritos-container {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
     }
 
@@ -1603,7 +1458,6 @@ body {
 
     .favorito-info h3 {
         font-size: 12px;
-
         min-height: 32px;
     }
 
@@ -1625,11 +1479,8 @@ body {
 
     .favorito-card .favorito-comprar {
         min-height: 38px;
-
         margin-top: 10px;
-
         padding: 9px 8px;
-
         font-size: 9px;
     }
 
@@ -1640,13 +1491,10 @@ body {
     .favorito-quitar {
         width: 34px;
         height: 34px;
-
         top: 7px;
         right: 7px;
-
         font-size: 13px;
     }
-
 }
 
 
@@ -1655,10 +1503,8 @@ body {
 ========================================================= */
 
 @media (max-width: 420px) {
-
     .content {
-        padding:
-            25px 14px 100px;
+        padding: 25px 14px 100px;
     }
 
     .favoritos-header {
@@ -1712,16 +1558,13 @@ body {
 
     .favorito-card .favorito-comprar {
         min-height: 36px;
-
         padding: 8px 6px;
-
         font-size: 9px;
     }
 
     .favorito-quitar {
         width: 32px;
         height: 32px;
-
         top: 7px;
         right: 7px;
     }
@@ -1732,9 +1575,7 @@ body {
 
     .nav-item {
         min-width: 52px;
-
         gap: 3px;
-
         font-size: 9px;
     }
 
@@ -1761,32 +1602,30 @@ body {
 
     .modal-btn-carrito {
         height: 49px;
-
         font-size: 13px;
     }
 
     .modal-btn-favorito {
         height: 45px;
-
         font-size: 12px;
     }
 
+    .modal-descripcion {
+        margin-top: 13px;
+        font-size: 11px;
+        line-height: 1.6;
+    }
 }
 
 
 /* =========================================================
    RESPONSIVE 360px
-   IMPORTANTE:
    SE MANTIENEN 2 PRODUCTOS POR FILA
-   IGUAL QUE TIENDA
 ========================================================= */
 
 @media (max-width: 360px) {
-
     .favoritos-container {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
     }
 
@@ -1800,14 +1639,12 @@ body {
 
     .favorito-info h3 {
         font-size: 11px;
-
         min-height: 30px;
     }
 
     .favorito-categoria {
         font-size: 7px;
-
-        letter-spacing: 0.3px;
+        letter-spacing: .3px;
     }
 
     .favorito-descripcion {
@@ -1824,9 +1661,7 @@ body {
 
     .favorito-card .favorito-comprar {
         min-height: 34px;
-
         padding: 7px 4px;
-
         font-size: 8px;
     }
 
@@ -1837,10 +1672,8 @@ body {
     .favorito-quitar {
         width: 30px;
         height: 30px;
-
         top: 6px;
         right: 6px;
-
         font-size: 12px;
     }
 
@@ -1890,47 +1723,127 @@ body {
     .modal-producto-info {
         padding: 20px 15px 22px;
     }
-
 }
+
+
+/* =========================================================
+   SCROLLBAR NAVIDEÑA
+========================================================= */
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--navidad-verde) #f3f0e8;
+}
+
+*::-webkit-scrollbar {
+    width: 8px;
+}
+
+*::-webkit-scrollbar-track {
+    background: #f3f0e8;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: var(--navidad-verde);
+    border-radius: 10px;
+    border: 2px solid #f3f0e8;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: var(--navidad-rojo);
+}
+
+
+/* =========================================================
+   ACCESIBILIDAD
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* =========================================================
+   FIN — DL LUXURY NAVIDAD PREMIUM
+========================================================= */
 
 
 
 /* =========================================================
-   DESCRIPCIÓN DEL PRODUCTO - MODAL
+   DL LUXURY — EFECTO DE NIEVE NAVIDEÑA
 ========================================================= */
 
-.modal-descripcion {
+body::after {
+    content: "";
+    position: fixed;
+    top: -100%;
+    left: 0;
     width: 100%;
-    margin-top: 18px;
-    color: #777;
-    font-size: 13px;
-    line-height: 1.7;
-    font-weight: 400;
-    word-break: break-word;
+    height: 300%;
+    pointer-events: none;
+    z-index: 9999;
+
+    background-image:
+        radial-gradient(3px 3px at 20px 30px, #ffffff 98%, transparent),
+        radial-gradient(2px 2px at 80px 120px, #ffffff 98%, transparent),
+        radial-gradient(3px 3px at 150px 80px, #ffffff 98%, transparent),
+        radial-gradient(2px 2px at 220px 180px, #ffffff 98%, transparent),
+        radial-gradient(4px 4px at 280px 40px, #ffffff 98%, transparent),
+        radial-gradient(2px 2px at 350px 150px, #ffffff 98%, transparent),
+        radial-gradient(3px 3px at 420px 90px, #ffffff 98%, transparent);
+
+    background-size: 450px 250px;
+    animation: nieveCayendo 12s linear infinite;
+    opacity: 0.85;
 }
 
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
-
-@media (max-width: 600px) {
-
-    .modal-descripcion {
-        margin-top: 15px;
-        font-size: 12px;
-        line-height: 1.6;
+@keyframes nieveCayendo {
+    from {
+        transform: translateY(0);
     }
 
+    to {
+        transform: translateY(250px);
+    }
 }
 
+/* Segunda capa: copos pequeños y más rápidos */
 
-@media (max-width: 420px) {
+body::before {
+    content: "";
+    position: fixed;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 300%;
+    pointer-events: none;
+    z-index: 9998;
 
-    .modal-descripcion {
-        margin-top: 13px;
-        font-size: 11px;
-        line-height: 1.6;
+    background-image:
+        radial-gradient(2px 2px at 40px 60px, #ffffff 98%, transparent),
+        radial-gradient(2px 2px at 180px 130px, #ffffff 98%, transparent),
+        radial-gradient(1px 1px at 300px 40px, #ffffff 98%, transparent),
+        radial-gradient(2px 2px at 390px 190px, #ffffff 98%, transparent);
+
+    background-size: 420px 220px;
+    animation: nieveCayendoRapida 8s linear infinite;
+    opacity: 0.65;
+}
+
+@keyframes nieveCayendoRapida {
+    from {
+        transform: translateY(0) translateX(0);
     }
 
+    to {
+        transform: translateY(220px) translateX(35px);
+    }
 }
