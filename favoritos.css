@@ -1,2292 +1,1849 @@
 /* =========================================================
    DL LUXURY
-
-   ACCESORIOS - TIENDA / VENTAS
-
-   SUPABASE + STORAGE + DESCUENTOS
-
-   ARCHIVO:
-   accesorios.js
-
-   CATEGORÍA:
-   Accesorios = categoria_id 5
-
-   STORAGE:
-   productos/accesorios
-
-   FUNCIONES:
-   - Carga de accesorios desde Supabase.
-   - Manejo de descuentos.
-   - Precio original y precio rebajado.
-   - Etiqueta de porcentaje de descuento.
-   - Favoritos.
-   - Carrito con precio final.
-   - Filtros y buscador.
-   - Filtro por género.
-   - Ordenamiento.
-   - Modal de producto.
-   - Protección contra doble clic.
-   - No redirige al agregar al carrito.
-
+   FAVORITOS — NAVIDAD PREMIUM
+   Fondo: santa56.jpeg
+   Colores: BLANCO · ROJO · VERDE · DORADO
+   Estructura original y responsive conservados
 ========================================================= */
 
-if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
 
-    console.warn(
-        "DL Luxury: accesorios.js ya fue cargado."
-    );
+/* =========================================================
+   VARIABLES NAVIDEÑAS
+========================================================= */
 
-} else {
+:root {
+    --navidad-rojo: #bd263b;
+    --navidad-rojo-oscuro: #941b2e;
+    --navidad-verde: #236442;
+    --navidad-verde-oscuro: #17452f;
+    --navidad-dorado: #c69a43;
+    --navidad-dorado-claro: #e2c77f;
 
-    window.__DL_LUXURY_ACCESORIOS_JS_LOADED__ = true;
+    --navidad-texto: #242821;
+    --navidad-gris: #777d75;
+    --navidad-borde: #e8e2d5;
+    --navidad-blanco: #ffffff;
+}
 
-    document.addEventListener("DOMContentLoaded", () => {
 
-        /* =====================================================
-           CONFIGURACIÓN SUPABASE
-        ===================================================== */
+/* =========================================================
+   RESET
+========================================================= */
 
-        const SUPABASE_URL =
-            "https://brnyvkqwkosgtpugxcge.supabase.co";
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        const SUPABASE_KEY =
-            "sb_publishable_Qdae9GUtmuosAPP4kemF3A_Vr4HFo0n";
+html {
+    scroll-behavior: smooth;
+}
 
-        const CATEGORIA_ACCESORIOS = 5;
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--navidad-texto);
 
-        const STORAGE_BUCKET = "productos";
+    background-color: #f7f5ee;
 
-        const STORAGE_CARPETA = "accesorios";
+    background-image:
+        linear-gradient(180deg,
+            rgba(255, 255, 255, .38),
+            rgba(255, 255, 255, .70)),
+        url("santa56.jpeg");
 
+    background-size: 75% auto;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
 
-        /* =====================================================
-           SUPABASE
-        ===================================================== */
 
-        if (!window.supabase) {
+/* =========================================================
+   APP
+========================================================= */
 
-            console.error(
-                "DL Luxury: Supabase no está cargado."
-            );
+.app {
+    width: 100%;
+    min-height: 100vh;
+    max-width: 1200px;
+    margin: 0 auto;
 
-            return;
-        }
+    background: rgba(255, 255, 255, .68);
 
-        const supabaseClient =
-            window.supabase.createClient(
-                SUPABASE_URL,
-                SUPABASE_KEY
-            );
+    position: relative;
+    overflow-x: hidden;
+}
 
-        window.accesoriosSupabase =
-            supabaseClient;
 
+/* =========================================================
+   ENCABEZADO
+========================================================= */
 
-        /* =====================================================
-           ELEMENTOS HTML
-        ===================================================== */
+.hearder {
+    width: 100%;
+    height: 75px;
 
-        const productosTienda =
-            document.getElementById(
-                "productosTienda"
-            );
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
-        const sinResultados =
-            document.getElementById(
-                "sinResultados"
-            );
+    padding: 0 30px;
 
-        const buscarProducto =
-            document.getElementById(
-                "buscarProducto"
-            );
+    background: rgba(255, 255, 255, .96);
+    color: var(--navidad-verde-oscuro);
 
-        const filtroCategoria =
-            document.getElementById(
-                "filtroCategoria"
-            );
+    border-bottom: 1px solid var(--navidad-borde);
 
-        const ordenarProductos =
-            document.getElementById(
-                "ordenarProductos"
-            );
+    position: relative;
+    z-index: 20;
 
-        const botonesGenero =
-            document.querySelectorAll(
-                ".genero-btn"
-            );
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .05);
+}
 
 
-        /* =====================================================
-           MODAL
-        ===================================================== */
+/* =========================================================
+   MENÚ
+========================================================= */
 
-        const modalProducto =
-            document.getElementById(
-                "modalProducto"
-            );
+.menu-btn {
+    width: 42px;
+    height: 42px;
 
-        const cerrarModalProducto =
-            document.getElementById(
-                "cerrarModalProducto"
-            );
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-        const modalProductoImagen =
-            document.getElementById(
-                "modalProductoImagen"
-            );
+    border: none;
+    background: transparent;
 
-        const modalProductoNombre =
-            document.getElementById(
-                "modalProductoNombre"
-            );
+    color: var(--navidad-verde);
 
-        const modalProductoDescripcion =
-            document.getElementById(
-                "modalProductoDescripcion"
-            );
+    font-size: 20px;
+    cursor: pointer;
 
-        const modalProductoPrecioOriginal =
-            document.getElementById(
-                "modalProductoPrecioOriginal"
-            );
+    transition: color .25s ease, transform .2s ease;
+}
 
-        const modalProductoPrecio =
-            document.getElementById(
-                "modalProductoPrecio"
-            );
+.menu-btn:hover {
+    color: var(--navidad-rojo);
+    transform: scale(1.05);
+}
 
-        const modalProductoDescuento =
-            document.getElementById(
-                "modalProductoDescuento"
-            );
+.menu-btn:active {
+    transform: scale(.95);
+}
 
-        const modalProductoStock =
-            document.getElementById(
-                "modalProductoStock"
-            );
 
-        const modalProductoComprar =
-            document.getElementById(
-                "modalProductoComprar"
-            );
+/* =========================================================
+   NOTIFICACIONES
+========================================================= */
 
-        const modalProductoFavorito =
-            document.getElementById(
-                "modalProductoFavorito"
-            );
+.notificacion {
+    width: 42px;
+    height: 42px;
 
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-        /* =====================================================
-           VARIABLES
-        ===================================================== */
+    position: relative;
 
-        let productos = [];
+    border: none;
+    background: transparent;
 
-        let productosFiltrados = [];
+    color: var(--navidad-verde);
 
-        let generoActual = "todos";
+    font-size: 19px;
+    cursor: pointer;
 
-        let productoModalActual = null;
+    transition: color .25s ease, transform .2s ease;
+}
 
-        let agregandoAlCarrito = false;
+.notificacion:hover {
+    color: var(--navidad-rojo);
+    transform: scale(1.05);
+}
 
+.notificacion:active {
+    transform: scale(.95);
+}
 
-        /* =====================================================
-           PROTECCIÓN GLOBAL CARRITO
-        ===================================================== */
 
-        if (
-            typeof window.__DL_LUXURY_ACCESORIOS_CART_LOCK__ ===
-            "undefined"
-        ) {
+/* =========================================================
+   PUNTO NOTIFICACIÓN
+========================================================= */
 
-            window.__DL_LUXURY_ACCESORIOS_CART_LOCK__ =
-                false;
-        }
+.notificacion span {
+    position: absolute;
+    top: 7px;
+    right: 7px;
 
+    width: 8px;
+    height: 8px;
 
-        /* =====================================================
-           SISTEMA DE DESCUENTOS
+    border-radius: 50%;
 
-           descuento:
-           Porcentaje de descuento guardado en Supabase.
+    background: var(--navidad-rojo);
+    border: 2px solid #fff;
+}
 
-           precio_final:
-           Precio rebajado guardado en Supabase.
 
-           Si precio_final no está disponible, se calcula
-           utilizando el porcentaje de descuento.
-        ===================================================== */
+/* =========================================================
+   CONTENIDO
+========================================================= */
 
-        function tieneDescuento(producto) {
+.content {
+    width: 100%;
+    padding: 35px 45px 110px;
+}
 
-            if (!producto) {
-                return false;
-            }
 
-            const precioOriginal =
-                Number(producto.precio) || 0;
+/* =========================================================
+   ENCABEZADO FAVORITOS
+========================================================= */
 
-            const descuento =
-                Number(producto.descuento) || 0;
+.favoritos-header {
+    width: 100%;
 
-            if (
-                precioOriginal <= 0 ||
-                descuento <= 0 ||
-                descuento >= 100
-            ) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
-                return false;
-            }
+    gap: 30px;
+    margin-bottom: 30px;
+}
 
-            const precioFinalGuardado =
-                Number(producto.precio_final) || 0;
+.favoritos-header>div:first-child {
+    flex: 1;
+}
 
-            if (
-                precioFinalGuardado > 0 &&
-                precioFinalGuardado < precioOriginal
-            ) {
 
-                return true;
-            }
+/* =========================================================
+   ETIQUETA
+========================================================= */
 
-            const precioCalculado =
-                precioOriginal -
-                (
-                    precioOriginal *
-                    descuento /
-                    100
-                );
+.favoritos-label {
+    display: inline-block;
+    margin-bottom: 8px;
 
-            return (
-                precioCalculado > 0 &&
-                precioCalculado < precioOriginal
-            );
-        }
+    color: var(--navidad-rojo);
 
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
 
-        function obtenerPrecioFinal(producto) {
 
-            if (!producto) {
-                return 0;
-            }
+/* =========================================================
+   TÍTULO
+========================================================= */
 
-            const precioOriginal =
-                Number(producto.precio) || 0;
+.favoritos-header h1 {
+    margin: 0;
 
-            if (!tieneDescuento(producto)) {
-                return precioOriginal;
-            }
+    color: var(--navidad-verde-oscuro);
 
-            const precioFinalGuardado =
-                Number(producto.precio_final) || 0;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.15;
+}
 
-            if (
-                precioFinalGuardado > 0 &&
-                precioFinalGuardado < precioOriginal
-            ) {
+.favoritos-header p {
+    margin-top: 10px;
 
-                return precioFinalGuardado;
-            }
+    color: var(--navidad-gris);
 
-            const descuento =
-                Number(producto.descuento) || 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
 
-            return Math.max(
-                0,
-                precioOriginal -
-                (
-                    precioOriginal *
-                    descuento /
-                    100
-                )
-            );
-        }
 
+/* =========================================================
+   CONTADOR
+========================================================= */
 
-        function obtenerPorcentajeDescuento(producto) {
+.favoritos-contador {
+    min-width: 75px;
+    height: 75px;
 
-            if (!tieneDescuento(producto)) {
-                return 0;
-            }
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
 
-            const precioOriginal =
-                Number(producto.precio) || 0;
+    gap: 4px;
 
-            const precioFinal =
-                obtenerPrecioFinal(producto);
+    border: 1px solid var(--navidad-borde);
+    border-radius: 12px;
 
-            if (
-                precioOriginal <= 0 ||
-                precioFinal >= precioOriginal
-            ) {
+    background: rgba(255, 255, 255, .96);
 
-                return 0;
-            }
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .06);
+}
 
-            return Math.round(
-                (
-                    (
-                        precioOriginal -
-                        precioFinal
-                    ) /
-                    precioOriginal
-                ) * 100
-            );
-        }
+.favoritos-contador i {
+    color: var(--navidad-rojo);
+    font-size: 20px;
+}
 
+.favoritos-contador span {
+    color: var(--navidad-verde-oscuro);
+    font-size: 16px;
+    font-weight: 800;
+}
 
-        /* =====================================================
-           FAVORITOS
-        ===================================================== */
 
-        function obtenerFavoritos() {
+/* =========================================================
+   BARRA
+========================================================= */
 
-            try {
+.favoritos-barra {
+    width: 100%;
 
-                const favoritos =
-                    JSON.parse(
-                        localStorage.getItem(
-                            "dlLuxuryFavoritos"
-                        )
-                    );
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
-                return Array.isArray(favoritos)
-                    ? favoritos
-                    : [];
+    gap: 20px;
+    padding: 15px 0;
+    margin-bottom: 25px;
 
-            } catch (error) {
+    border-top: 1px solid var(--navidad-borde);
+    border-bottom: 1px solid var(--navidad-borde);
+}
 
-                console.error(
-                    "Error leyendo favoritos:",
-                    error
-                );
 
-                return [];
-            }
-        }
+/* =========================================================
+   RESULTADOS
+========================================================= */
 
+.favoritos-resultados strong {
+    color: var(--navidad-verde-oscuro);
+    font-size: 13px;
+    font-weight: 700;
+}
 
-        function guardarFavoritos(favoritos) {
 
-            localStorage.setItem(
-                "dlLuxuryFavoritos",
-                JSON.stringify(favoritos)
-            );
-        }
+/* =========================================================
+   LIMPIAR
+========================================================= */
 
+.btn-limpiar {
+    height: 38px;
 
-        function esFavorito(id) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-            const favoritos =
-                obtenerFavoritos();
+    gap: 8px;
+    padding: 0 15px;
 
-            return favoritos.some(
-                favorito =>
-                    String(
-                        favorito.id ??
-                        favorito
-                    ) ===
-                    String(id)
-            );
-        }
+    border: 1px solid #e5d8d5;
+    border-radius: 7px;
 
+    background: #fff;
+    color: var(--navidad-rojo);
 
-        function alternarFavorito(producto) {
+    font-size: 12px;
+    font-weight: 700;
 
-            if (
-                !producto ||
-                !producto.id
-            ) {
+    cursor: pointer;
 
-                return;
-            }
+    transition: all .25s ease;
+}
 
-            if (
-                Number(producto.categoria_id) !==
-                CATEGORIA_ACCESORIOS
-            ) {
+.btn-limpiar:hover {
+    background: var(--navidad-rojo);
+    border-color: var(--navidad-rojo);
+    color: #fff;
 
-                console.warn(
-                    "DL Luxury: producto fuera de accesorios."
-                );
+    transform: translateY(-1px);
+}
 
-                return;
-            }
+.btn-limpiar:active {
+    transform: scale(.97);
+}
 
-            let favoritos =
-                obtenerFavoritos();
 
-            const indice =
-                favoritos.findIndex(
-                    favorito =>
-                        String(
-                            favorito.id ??
-                            favorito
-                        ) ===
-                        String(producto.id)
-                );
+/* =========================================================
+   CONTENEDOR
+   MISMO TAMAÑO QUE TIENDA
+========================================================= */
 
-            if (indice >= 0) {
+.favoritos-container {
+    width: 100%;
 
-                favoritos.splice(
-                    indice,
-                    1
-                );
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 
-                mostrarMensaje(
-                    "Producto eliminado de favoritos"
-                );
+    gap: 18px;
+}
 
-            } else {
 
-                const precioFinal =
-                    obtenerPrecioFinal(producto);
+/* =========================================================
+   TARJETA FAVORITO
+========================================================= */
 
-                favoritos.push({
+.favorito-card {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
 
-                    id:
-                        producto.id,
+    background: #fff;
 
-                    nombre:
-                        producto.nombre,
+    border: 1px solid var(--navidad-borde);
+    border-radius: 15px;
 
-                    descripcion:
-                        producto.descripcion || "",
+    transition: transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
+}
 
-                    precio:
-                        precioFinal,
+.favorito-card:hover {
+    transform: translateY(-4px);
 
-                    precio_original:
-                        Number(producto.precio) || 0,
+    border-color: var(--navidad-dorado-claro);
 
-                    precio_final:
-                        precioFinal,
+    box-shadow: 0 12px 30px rgba(31, 83, 54, .12);
+}
 
-                    descuento:
-                        obtenerPorcentajeDescuento(
-                            producto
-                        ),
 
-                    imagen:
-                        obtenerURLImagen(
-                            producto.imagen
-                        ),
+/* =========================================================
+   IMAGEN
+   MISMA PROPORCIÓN QUE TIENDA
+========================================================= */
 
-                    genero:
-                        producto.genero,
+.favorito-imagen {
+    width: 100%;
+    aspect-ratio: 1 / 1;
 
-                    categoria_id:
-                        CATEGORIA_ACCESORIOS
+    position: relative;
+    overflow: hidden;
 
-                });
+    background: #f8f7f2;
+}
 
-                mostrarMensaje(
-                    "Producto agregado a favoritos"
-                );
-            }
+.favorito-imagen img {
+    width: 100%;
+    height: 100%;
 
-            guardarFavoritos(
-                favoritos
-            );
+    display: block;
+    object-fit: contain;
 
-            actualizarCorazones();
+    transition: transform .45s ease;
+}
 
-            actualizarFavoritoModal();
-        }
+.favorito-card:hover .favorito-imagen img {
+    transform: scale(1.04);
+}
 
 
-        /* =====================================================
-           CARRITO
-        ===================================================== */
+/* =========================================================
+   QUITAR FAVORITO
+========================================================= */
 
-        function obtenerCarrito() {
+.favorito-quitar {
+    width: 36px;
+    height: 36px;
 
-            try {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-                const carrito =
-                    JSON.parse(
-                        localStorage.getItem(
-                            "dlLuxuryCarrito"
-                        )
-                    );
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
 
-                return Array.isArray(carrito)
-                    ? carrito
-                    : [];
+    border: 1px solid #eee5e0;
+    border-radius: 50%;
 
-            } catch (error) {
+    background: rgba(255, 255, 255, .96);
+    color: var(--navidad-rojo);
 
-                console.error(
-                    "Error leyendo carrito:",
-                    error
-                );
+    font-size: 14px;
+    cursor: pointer;
 
-                return [];
-            }
-        }
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .10);
 
+    transition: all .25s ease;
+}
 
-        function guardarCarrito(carrito) {
+.favorito-quitar:hover {
+    background: var(--navidad-rojo);
+    color: #fff;
+    border-color: var(--navidad-rojo);
 
-            localStorage.setItem(
-                "dlLuxuryCarrito",
-                JSON.stringify(carrito)
-            );
-        }
+    transform: scale(1.08);
+}
 
+.favorito-quitar:active {
+    transform: scale(.93);
+}
 
-        /* =====================================================
-           AGREGAR AL CARRITO
-        ===================================================== */
 
-        function agregarAlCarrito(producto) {
+/* =========================================================
+   INFORMACIÓN
+========================================================= */
 
-            if (
-                agregandoAlCarrito ||
-                window.__DL_LUXURY_ACCESORIOS_CART_LOCK__
-            ) {
+.favorito-info {
+    padding: 14px;
+}
 
-                return false;
-            }
 
-            if (
-                !producto ||
-                !producto.id
-            ) {
+/* =========================================================
+   CATEGORÍA
+========================================================= */
 
-                return false;
-            }
+.favorito-categoria {
+    display: block;
+    margin-bottom: 6px;
 
-            if (
-                Number(producto.categoria_id) !==
-                CATEGORIA_ACCESORIOS
-            ) {
+    color: var(--navidad-verde);
 
-                console.warn(
-                    "DL Luxury: el producto no pertenece a accesorios."
-                );
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
 
-                return false;
-            }
 
-            agregandoAlCarrito = true;
+/* =========================================================
+   NOMBRE
+========================================================= */
 
-            window.__DL_LUXURY_ACCESORIOS_CART_LOCK__ =
-                true;
+.favorito-info h3 {
+    margin: 0;
+    min-height: 38px;
 
-            try {
+    color: #20251f;
 
-                const stock =
-                    Number(producto.stock) || 0;
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 1.3;
+}
 
-                if (stock <= 0) {
 
-                    mostrarMensaje(
-                        "Este producto está agotado"
-                    );
+/* =========================================================
+   DESCRIPCIÓN
+========================================================= */
 
-                    return false;
-                }
+.favorito-descripcion {
+    margin-top: 7px;
 
-                let carrito =
-                    obtenerCarrito();
+    color: #777d75;
 
-                const indice =
-                    carrito.findIndex(
-                        item =>
-                            String(item.id) ===
-                            String(producto.id)
-                    );
+    font-size: 12px;
+    line-height: 1.5;
 
-                const precioFinal =
-                    obtenerPrecioFinal(producto);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
 
-                const precioOriginal =
-                    Number(producto.precio) || 0;
+    overflow: hidden;
+}
 
-                const porcentajeDescuento =
-                    obtenerPorcentajeDescuento(
-                        producto
-                    );
 
-                if (indice >= 0) {
+/* =========================================================
+   PRECIO
+========================================================= */
 
-                    const cantidadActual =
-                        Number(
-                            carrito[indice].cantidad
-                        ) || 0;
+.favorito-precio {
+    display: block;
+    margin-top: 10px;
 
-                    if (
-                        cantidadActual >= stock
-                    ) {
+    color: var(--navidad-rojo);
 
-                        mostrarMensaje(
-                            "No hay más stock disponible"
-                        );
+    font-size: 17px;
+    font-weight: 900;
+}
 
-                        return false;
-                    }
 
-                    carrito[indice].cantidad =
-                        cantidadActual + 1;
+/* =========================================================
+   STOCK
+========================================================= */
 
-                    /* ACTUALIZAR PRECIOS */
+.favorito-stock {
+    display: block;
+    margin-top: 6px;
 
-                    carrito[indice].precio =
-                        precioFinal;
+    color: var(--navidad-verde);
 
-                    carrito[indice].precio_original =
-                        precioOriginal;
+    font-size: 10px;
+    font-weight: 700;
+}
 
-                    carrito[indice].precio_final =
-                        precioFinal;
+.favorito-stock.agotado {
+    color: #d62839;
+}
 
-                    carrito[indice].descuento =
-                        porcentajeDescuento;
 
-                } else {
+/* =========================================================
+   BOTÓN NORMAL DE LA TARJETA
+========================================================= */
 
-                    carrito.push({
+.favorito-ver {
+    width: 100%;
+    height: 42px;
 
-                        id:
-                            producto.id,
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-                        nombre:
-                            producto.nombre,
+    margin-top: 12px;
 
-                        descripcion:
-                            producto.descripcion || "",
+    border: none;
+    border-radius: 9px;
 
-                        precio:
-                            precioFinal,
+    background: var(--navidad-verde);
 
-                        precio_original:
-                            precioOriginal,
+    color: #fff;
 
-                        precio_final:
-                            precioFinal,
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
 
-                        descuento:
-                            porcentajeDescuento,
+    cursor: pointer;
 
-                        imagen:
-                            obtenerURLImagen(
-                                producto.imagen
-                            ),
+    transition: all .25s ease;
+}
 
-                        stock:
-                            stock,
+.favorito-ver:hover {
+    background: var(--navidad-dorado);
+    color: #fff;
 
-                        genero:
-                            producto.genero || "",
+    transform: translateY(-1px);
+}
 
-                        categoria_id:
-                            CATEGORIA_ACCESORIOS,
+.favorito-ver:active {
+    transform: scale(.98);
+}
 
-                        cantidad:
-                            1
-                    });
-                }
 
-                guardarCarrito(
-                    carrito
-                );
+/* =========================================================
+   BOTÓN AGREGAR AL CARRITO
+========================================================= */
 
-                actualizarContadorCarrito();
+.favorito-card .favorito-comprar {
+    width: 100%;
+    min-height: 42px;
 
-                mostrarMensaje(
-                    "Producto agregado al carrito"
-                );
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-                return true;
+    gap: 7px;
+    margin-top: 12px;
+    padding: 11px 15px;
 
-            } finally {
+    border: none;
+    border-radius: 9px;
 
-                setTimeout(
-                    () => {
+    background: var(--navidad-rojo);
+    color: #fff;
 
-                        agregandoAlCarrito =
-                            false;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+    text-align: center;
 
-                        window.__DL_LUXURY_ACCESORIOS_CART_LOCK__ =
-                            false;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
 
-                    },
-                    500
-                );
-            }
-        }
+    box-shadow: none;
 
+    transition: all .25s ease;
+}
 
-        /* =====================================================
-           CONTADOR CARRITO
-        ===================================================== */
+.favorito-card .favorito-comprar i {
+    font-size: 14px;
+    color: #fff;
+    line-height: 1;
+}
 
-        function actualizarContadorCarrito() {
+.favorito-card .favorito-comprar:hover {
+    background: var(--navidad-verde);
+    color: #fff;
 
-            const contador =
-                document.getElementById(
-                    "contadorCarrito"
-                );
+    transform: translateY(-2px);
 
-            if (!contador) {
-                return;
-            }
+    box-shadow: 0 6px 15px rgba(31, 83, 54, .18);
+}
 
-            const carrito =
-                obtenerCarrito();
+.favorito-card .favorito-comprar:hover i {
+    color: #fff;
+}
 
-            const cantidad =
-                carrito.reduce(
-                    (total, item) =>
-                        total +
-                        (
-                            Number(item.cantidad) || 0
-                        ),
-                    0
-                );
+.favorito-card .favorito-comprar:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
 
-            contador.textContent =
-                cantidad;
+.favorito-card .favorito-comprar:disabled {
+    background: #d5d5d5;
+    color: #777;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
 
-            contador.style.display =
-                cantidad > 0
-                    ? "flex"
-                    : "none";
-        }
+.favorito-card .favorito-comprar:disabled i {
+    color: #777;
+}
 
 
-        /* =====================================================
-           URL IMAGEN
-        ===================================================== */
+/* =========================================================
+   SIN FAVORITOS
+========================================================= */
 
-        function obtenerURLImagen(imagen) {
+.sin-favoritos {
+    width: 100%;
 
-            const PLACEHOLDER =
-                "https://placehold.co/600x700?text=Sin+imagen";
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
 
-            if (!imagen) {
-                return PLACEHOLDER;
-            }
+    padding: 80px 20px;
+    text-align: center;
+}
 
-            let valor =
-                String(imagen).trim();
+.sin-favoritos.visible {
+    display: flex;
+}
 
-            if (!valor) {
-                return PLACEHOLDER;
-            }
 
-            if (
-                valor.startsWith("http://") ||
-                valor.startsWith("https://")
-            ) {
+/* =========================================================
+   ICONO SIN FAVORITOS
+========================================================= */
 
-                return valor;
-            }
+.sin-favoritos-icon {
+    width: 85px;
+    height: 85px;
 
-            let ruta = valor;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-            ruta =
-                ruta.replace(/^\/+/, "");
+    margin-bottom: 22px;
 
-            const marcadorStorage =
-                "/storage/v1/object/public/";
+    border-radius: 50%;
 
-            if (
-                ruta.includes(marcadorStorage)
-            ) {
+    background: #fff1f1;
+    color: var(--navidad-rojo);
 
-                ruta =
-                    ruta.split(
-                        marcadorStorage
-                    )[1];
-            }
+    font-size: 30px;
+}
 
-            ruta =
-                ruta.replace(/^\/+/, "");
 
-            if (
-                ruta.startsWith(
-                    `${STORAGE_BUCKET}/`
-                )
-            ) {
+/* =========================================================
+   TEXTO SIN FAVORITOS
+========================================================= */
 
-                ruta =
-                    ruta.substring(
-                        `${STORAGE_BUCKET}/`.length
-                    );
-            }
+.sin-favoritos h2 {
+    margin: 0;
 
-            if (
-                !ruta.includes("/")
-            ) {
+    color: var(--navidad-verde-oscuro);
 
-                ruta =
-                    `${STORAGE_CARPETA}/${ruta}`;
-            }
+    font-size: 22px;
+    font-weight: 800;
+}
 
-            if (
-                ruta.startsWith(
-                    "productos/accesorios/"
-                )
-            ) {
+.sin-favoritos p {
+    max-width: 430px;
+    margin-top: 10px;
 
-                ruta =
-                    ruta.substring(
-                        "productos/".length
-                    );
-            }
+    color: #777d75;
 
-            if (
-                !ruta.startsWith(
-                    `${STORAGE_CARPETA}/`
-                )
-            ) {
+    font-size: 13px;
+    line-height: 1.6;
+}
 
-                ruta =
-                    `${STORAGE_CARPETA}/${ruta}`;
-            }
 
-            return (
-                `${SUPABASE_URL}/storage/v1/object/public/` +
-                `${STORAGE_BUCKET}/${ruta}`
-            );
-        }
+/* =========================================================
+   IR A TIENDA
+========================================================= */
 
+.btn-ir-tienda {
+    height: 45px;
 
-        /* =====================================================
-           CARGAR PRODUCTOS
-        ===================================================== */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
-        async function cargarProductos() {
+    gap: 8px;
+    margin-top: 25px;
+    padding: 0 22px;
 
-            if (!productosTienda) {
+    border-radius: 8px;
 
-                console.error(
-                    "No existe #productosTienda"
-                );
+    background: var(--navidad-rojo);
+    color: #fff;
 
-                return;
-            }
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
 
-            productosTienda.innerHTML = `
-                <div style="
-                    grid-column:1/-1;
-                    padding:40px 20px;
-                    text-align:center;
-                    color:#777;
-                ">
-                    Cargando accesorios...
-                </div>
-            `;
+    transition: all .25s ease;
+}
 
-            try {
+.btn-ir-tienda:hover {
+    background: var(--navidad-verde);
+    color: #fff;
 
-                const {
-                    data,
-                    error
-                } =
-                    await supabaseClient
-                        .from("productos")
-                        .select(`
-                            id,
-                            nombre,
-                            genero,
-                            descripcion,
-                            precio,
-                            descuento,
-                            precio_final,
-                            stock,
-                            imagen,
-                            activo,
-                            categoria_id,
-                            creado_en
-                        `)
-                        .eq(
-                            "categoria_id",
-                            CATEGORIA_ACCESORIOS
-                        )
-                        .eq(
-                            "activo",
-                            true
-                        )
-                        .order(
-                            "creado_en",
-                            {
-                                ascending: false
-                            }
-                        );
+    transform: translateY(-2px);
+}
 
-                if (error) {
-                    throw error;
-                }
+.btn-ir-tienda:active {
+    transform: scale(.97);
+}
 
-                productos =
-                    Array.isArray(data)
-                        ? data.filter(
-                            producto =>
-                                Number(
-                                    producto.categoria_id
-                                ) ===
-                                CATEGORIA_ACCESORIOS
-                        )
-                        : [];
 
-                productosFiltrados =
-                    [...productos];
+/* =========================================================
+   NAVEGACIÓN INFERIOR
+========================================================= */
 
-                mostrarProductos();
+.bottom-nav {
+    width: 100%;
+    height: 72px;
 
-            } catch (error) {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
 
-                console.error(
-                    "Error cargando accesorios:",
-                    error
-                );
+    position: fixed;
+    bottom: 0;
+    left: 50%;
 
-                productos = [];
+    transform: translateX(-50%);
 
-                productosFiltrados = [];
+    max-width: 1200px;
+    z-index: 100;
 
-                productosTienda.innerHTML = `
-                    <div style="
-                        grid-column:1/-1;
-                        padding:50px 20px;
-                        text-align:center;
-                        color:#d00000;
-                    ">
-                        <i
-                            class="fa-solid fa-triangle-exclamation"
-                            style="
-                                display:block;
-                                font-size:35px;
-                                margin-bottom:12px;
-                            "
-                        ></i>
+    background: rgba(255, 255, 255, .98);
 
-                        <strong>
-                            No se pudieron cargar los accesorios
-                        </strong>
+    border-top: 1px solid var(--navidad-borde);
 
-                        <p style="
-                            margin-top:8px;
-                            font-size:13px;
-                            color:#777;
-                        ">
-                            Revisa tu conexión e
-                            inténtalo nuevamente.
-                        </p>
-                    </div>
-                `;
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, .08);
+}
 
-                if (sinResultados) {
 
-                    sinResultados.style.display =
-                        "none";
-                }
-            }
-        }
+/* =========================================================
+   NAV ITEMS
+========================================================= */
 
+.nav-item {
+    min-width: 70px;
+    height: 100%;
 
-        /* =====================================================
-           NORMALIZAR GÉNERO
-        ===================================================== */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
 
-        function normalizarGenero(valor) {
+    position: relative;
+    gap: 5px;
 
-            let texto =
-                String(valor || "todos")
-                    .trim()
-                    .toLowerCase()
-                    .normalize("NFD")
-                    .replace(
-                        /[\u0300-\u036f]/g,
-                        ""
-                    );
+    color: #858b83;
 
-            if (
-                texto === "para el" ||
-                texto === "hombre" ||
-                texto === "masculino" ||
-                texto === "men"
-            ) {
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none;
 
-                return "hombre";
-            }
+    transition: color .25s ease, transform .2s ease;
+}
 
-            if (
-                texto === "para ella" ||
-                texto === "mujer" ||
-                texto === "femenino" ||
-                texto === "women"
-            ) {
+.nav-item i {
+    font-size: 17px;
+}
 
-                return "mujer";
-            }
+.nav-item:hover {
+    color: var(--navidad-rojo);
+}
 
-            if (
-                texto === "unisex"
-            ) {
+.nav-item.active {
+    color: var(--navidad-verde);
+}
 
-                return "unisex";
-            }
+.nav-item:active {
+    transform: scale(.95);
+}
 
-            return "todos";
-        }
 
+/* =========================================================
+   CONTADOR CARRITO
+========================================================= */
 
-        /* =====================================================
-           FILTROS
-        ===================================================== */
+.nav-item.cart {
+    position: relative;
+}
 
-        function aplicarFiltros() {
+.nav-item.cart b {
+    min-width: 17px;
+    height: 17px;
 
-            let resultado =
-                [...productos];
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
+    position: absolute;
+    top: 10px;
+    left: 50%;
 
-            /* =================================================
-               GÉNERO
-            ================================================= */
+    margin-left: 6px;
 
-            if (
-                generoActual !== "todos"
-            ) {
+    border-radius: 50%;
 
-                resultado =
-                    resultado.filter(
-                        producto => {
+    background: var(--navidad-rojo);
+    color: #fff;
 
-                            const generoProducto =
-                                normalizarGenero(
-                                    producto.genero
-                                );
+    font-size: 9px;
+    font-weight: 800;
+}
 
-                            if (
-                                generoActual === "hombre"
-                            ) {
 
-                                return (
-                                    generoProducto === "hombre" ||
-                                    generoProducto === "unisex"
-                                );
-                            }
+/* =========================================================
+   MODAL PRODUCTO
+========================================================= */
 
-                            if (
-                                generoActual === "mujer"
-                            ) {
+.modal-producto {
+    width: 100%;
+    height: 100%;
 
-                                return (
-                                    generoProducto === "mujer" ||
-                                    generoProducto === "unisex"
-                                );
-                            }
+    display: none;
+    align-items: center;
+    justify-content: center;
 
-                            if (
-                                generoActual === "unisex"
-                            ) {
+    position: fixed;
+    inset: 0;
 
-                                return (
-                                    generoProducto === "unisex"
-                                );
-                            }
+    z-index: 1000;
+    padding: 25px;
 
-                            return true;
-                        }
-                    );
-            }
+    background: rgba(20, 35, 25, .72);
 
+    backdrop-filter: blur(4px);
+}
 
-            /* =================================================
-               BUSCADOR
-            ================================================= */
+.modal-producto.activo {
+    display: flex;
+}
 
-            const texto =
-                buscarProducto
-                    ? buscarProducto.value
-                        .trim()
-                        .toLowerCase()
-                    : "";
 
-            if (texto) {
+/* =========================================================
+   CONTENIDO MODAL
+========================================================= */
 
-                resultado =
-                    resultado.filter(
-                        producto => {
+.modal-producto-contenido {
+    width: 100%;
+    max-width: 850px;
 
-                            const nombre =
-                                String(
-                                    producto.nombre || ""
-                                ).toLowerCase();
+    max-height: 90vh;
 
-                            const descripcion =
-                                String(
-                                    producto.descripcion || ""
-                                ).toLowerCase();
+    display: grid;
+    grid-template-columns: 1fr 1fr;
 
-                            const genero =
-                                String(
-                                    producto.genero || ""
-                                ).toLowerCase();
+    position: relative;
+    overflow: hidden;
 
-                            return (
-                                nombre.includes(texto) ||
-                                descripcion.includes(texto) ||
-                                genero.includes(texto)
-                            );
-                        }
-                    );
-            }
+    border: 1px solid var(--navidad-dorado-claro);
+    border-radius: 14px;
 
+    background: #fff;
 
-            /* =================================================
-               CATEGORÍA
-            ================================================= */
+    box-shadow: 0 25px 70px rgba(0, 0, 0, .30);
 
-            if (
-                filtroCategoria &&
-                filtroCategoria.value &&
-                filtroCategoria.value !== "todos"
-            ) {
+    animation: aparecerModal .25s ease;
+}
 
-                if (
-                    filtroCategoria.value !== "accesorios"
-                ) {
 
-                    resultado = [];
-                }
-            }
+/* =========================================================
+   ANIMACIÓN
+========================================================= */
 
+@keyframes aparecerModal {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.97);
+    }
 
-            /* =================================================
-               ORDEN
-            ================================================= */
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
 
-            const orden =
-                ordenarProductos
-                    ? ordenarProductos.value
-                    : "";
 
-            switch (orden) {
+/* =========================================================
+   CERRAR MODAL
+========================================================= */
 
-                case "precio-menor":
+.modal-cerrar {
+    width: 38px;
+    height: 38px;
 
-                    resultado.sort(
-                        (a, b) =>
-                            obtenerPrecioFinal(a) -
-                            obtenerPrecioFinal(b)
-                    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-                    break;
+    position: absolute;
+    top: 15px;
+    right: 15px;
 
+    z-index: 5;
 
-                case "precio-mayor":
+    border: 1px solid var(--navidad-borde);
+    border-radius: 50%;
 
-                    resultado.sort(
-                        (a, b) =>
-                            obtenerPrecioFinal(b) -
-                            obtenerPrecioFinal(a)
-                    );
+    background: rgba(255, 255, 255, .96);
+    color: var(--navidad-rojo);
 
-                    break;
+    font-size: 16px;
+    cursor: pointer;
 
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .12);
 
-                case "nombre-az":
+    transition: all .25s ease;
+}
 
-                    resultado.sort(
-                        (a, b) =>
-                            String(
-                                a.nombre || ""
-                            ).localeCompare(
-                                String(
-                                    b.nombre || ""
-                                ),
-                                "es",
-                                {
-                                    sensitivity: "base"
-                                }
-                            )
-                    );
+.modal-cerrar:hover {
+    background: var(--navidad-rojo);
+    color: #fff;
 
-                    break;
+    transform: rotate(90deg);
+}
 
+.modal-cerrar:active {
+    transform: rotate(90deg) scale(.92);
+}
 
-                case "nombre-za":
 
-                    resultado.sort(
-                        (a, b) =>
-                            String(
-                                b.nombre || ""
-                            ).localeCompare(
-                                String(
-                                    a.nombre || ""
-                                ),
-                                "es",
-                                {
-                                    sensitivity: "base"
-                                }
-                            )
-                    );
+/* =========================================================
+   IMAGEN MODAL
+========================================================= */
 
-                    break;
+.modal-producto-imagen {
+    width: 100%;
+    min-height: 500px;
 
+    overflow: hidden;
 
-                case "nuevo":
+    background: #f8f6ef;
+}
 
-                    resultado.sort(
-                        (a, b) =>
-                            new Date(
-                                b.creado_en || 0
-                            ) -
-                            new Date(
-                                a.creado_en || 0
-                            )
-                    );
+.modal-producto-imagen img {
+    width: 100%;
+    height: 100%;
 
-                    break;
+    display: block;
+    object-fit: contain;
+}
 
 
-                case "stock":
+/* =========================================================
+   INFORMACIÓN MODAL
+========================================================= */
 
-                    resultado.sort(
-                        (a, b) =>
-                            Number(b.stock || 0) -
-                            Number(a.stock || 0)
-                    );
+.modal-producto-info {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
 
-                    break;
-            }
+    padding: 45px 40px;
+}
 
-            productosFiltrados =
-                resultado;
-        }
 
+/* =========================================================
+   CATEGORÍA MODAL
+========================================================= */
 
-        /* =====================================================
-           MOSTRAR PRODUCTOS
-        ===================================================== */
+.modal-categoria {
+    display: block;
+    margin-bottom: 10px;
 
-        function mostrarProductos() {
+    color: var(--navidad-verde);
 
-            aplicarFiltros();
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
 
-            productosTienda.innerHTML = "";
 
-            if (
-                productosFiltrados.length === 0
-            ) {
+/* =========================================================
+   NOMBRE MODAL
+========================================================= */
 
-                if (sinResultados) {
+.modal-producto-info h2 {
+    margin: 0;
 
-                    sinResultados.style.display =
-                        "block";
-                }
+    color: var(--navidad-verde-oscuro);
 
-                return;
-            }
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.2;
+}
 
-            if (sinResultados) {
 
-                sinResultados.style.display =
-                    "none";
-            }
+/* =========================================================
+   DESCRIPCIÓN MODAL
+========================================================= */
 
-            productosFiltrados.forEach(
-                producto => {
+.modal-descripcion {
+    width: 100%;
+    margin-top: 18px;
 
-                    productosTienda.appendChild(
-                        crearTarjetaProducto(producto)
-                    );
-                }
-            );
+    color: #777d75;
 
-            actualizarCorazones();
-        }
+    font-size: 13px;
+    line-height: 1.7;
+    font-weight: 400;
 
+    word-break: break-word;
+}
 
-        /* =====================================================
-           CREAR TARJETA
-        ===================================================== */
 
-        function crearTarjetaProducto(producto) {
+/* =========================================================
+   PRECIOS MODAL
+========================================================= */
 
-            const tarjeta =
-                document.createElement("article");
+.modal-precios {
+    display: flex;
+    align-items: center;
 
-            tarjeta.className =
-                "producto-card";
+    gap: 10px;
+    margin-top: 22px;
+}
 
-            tarjeta.dataset.id =
-                producto.id;
+.modal-precio {
+    color: var(--navidad-rojo);
 
-            const stock =
-                Number(producto.stock) || 0;
+    font-size: 25px;
+    font-weight: 800;
+}
 
-            const precioOriginal =
-                Number(producto.precio) || 0;
 
-            const precioFinal =
-                obtenerPrecioFinal(producto);
+/* =========================================================
+   STOCK MODAL
+========================================================= */
 
-            const tieneOferta =
-                tieneDescuento(producto);
+.modal-stock {
+    margin-top: 10px;
 
-            const porcentajeDescuento =
-                obtenerPorcentajeDescuento(producto);
+    color: #777d75;
+    font-size: 12px;
+}
 
-            const imagen =
-                obtenerURLImagen(producto.imagen);
+.modal-stock strong {
+    color: var(--navidad-verde-oscuro);
+}
 
-            const favorito =
-                esFavorito(producto.id);
 
-            let textoStock = "";
+/* =========================================================
+   BOTÓN AGREGAR AL CARRITO MODAL
+========================================================= */
 
-            let claseStock = "";
+.modal-btn-carrito {
+    width: 100%;
+    height: 52px;
 
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-            if (stock <= 0) {
+    gap: 10px;
+    margin-top: 25px;
+    padding: 0 20px;
 
-                textoStock = "Agotado";
+    border: 1px solid var(--navidad-rojo);
+    border-radius: 10px;
 
-                claseStock = "agotado";
+    background: var(--navidad-rojo);
+    color: #fff;
 
-            } else if (stock <= 3) {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 800;
 
-                textoStock =
-                    `Poco stock · ${stock} disponibles`;
+    cursor: pointer;
 
-                claseStock = "poco-stock";
+    transition: all .25s ease;
+}
 
-            } else {
+.modal-btn-carrito i {
+    color: var(--navidad-dorado-claro);
+    font-size: 15px;
 
-                textoStock =
-                    `${stock} disponibles`;
+    transition: all .25s ease;
+}
 
-                claseStock = "disponible";
-            }
+.modal-btn-carrito:hover {
+    background: var(--navidad-verde);
+    border-color: var(--navidad-verde);
+    color: #fff;
 
+    transform: translateY(-2px);
 
-            const generoTexto =
-                obtenerTextoGenero(producto.genero);
+    box-shadow: 0 8px 20px rgba(35, 100, 66, .20);
+}
 
+.modal-btn-carrito:hover i {
+    color: #fff;
+    transform: translateX(-2px);
+}
 
-            /* DESCRIPCIÓN */
+.modal-btn-carrito:active {
+    background: var(--navidad-verde-oscuro);
+    border-color: var(--navidad-verde-oscuro);
 
-            const descripcion =
-                producto.descripcion &&
-                    String(producto.descripcion).trim()
-                    ? String(producto.descripcion).trim()
-                    : "Sin descripción disponible.";
+    transform: translateY(1px) scale(.98);
+}
 
+.modal-btn-carrito:focus-visible {
+    outline: 2px solid var(--navidad-dorado);
+    outline-offset: 3px;
+}
 
-            /* PRECIO */
 
-            let contenidoPrecio = "";
+/* =========================================================
+   BOTÓN QUITAR FAVORITO DEL MODAL
+========================================================= */
 
-            if (
-                tieneOferta &&
-                porcentajeDescuento > 0
-            ) {
+.modal-btn-favorito {
+    width: 100%;
+    height: 48px;
 
-                contenidoPrecio = `
-                    <div class="producto-precio-oferta">
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-                        <span class="precio-original">
-                            ${formatearPrecio(precioOriginal)}
-                        </span>
+    gap: 8px;
+    margin-top: 10px;
 
-                        <span class="precio-descuento">
-                            ${formatearPrecio(precioFinal)}
-                        </span>
+    border: 1px solid var(--navidad-borde);
+    border-radius: 10px;
 
-                        <span class="producto-etiqueta-descuento">
-                            -${porcentajeDescuento}%
-                        </span>
+    background: #fff;
+    color: #555;
 
-                    </div>
-                `;
+    font-size: 13px;
+    font-weight: 700;
 
-            } else {
+    cursor: pointer;
 
-                contenidoPrecio = `
-                    <div class="producto-precio">
-                        ${formatearPrecio(precioOriginal)}
-                    </div>
-                `;
-            }
+    transition: all .25s ease;
+}
 
+.modal-btn-favorito i {
+    color: var(--navidad-rojo);
+}
 
-            tarjeta.innerHTML = `
-                <div class="producto-imagen-container">
+.modal-btn-favorito:hover {
+    background: #fff1f1;
+    border-color: var(--navidad-rojo);
+    color: var(--navidad-rojo);
 
-                    <img
-                        class="producto-imagen"
-                        src="${escaparHTML(imagen)}"
-                        alt="${escaparHTML(
-                producto.nombre || "Accesorio"
-            )}"
-                        loading="lazy"
-                        onerror="
-                            this.onerror=null;
-                            this.src='https://placehold.co/600x700?text=Sin+imagen';
-                        "
-                    >
+    transform: translateY(-1px);
+}
 
-                    <button
-                        type="button"
-                        class="btn-favorito ${favorito
-                    ? "favorito-activo"
-                    : ""
-                }"
-                        data-id="${escaparHTML(producto.id)}"
-                        aria-label="${favorito
-                    ? "Quitar de favoritos"
-                    : "Agregar a favoritos"
-                }"
-                    >
-                        <i class="${favorito
-                    ? "fa-solid fa-heart"
-                    : "fa-regular fa-heart"
-                }"></i>
-                    </button>
+.modal-btn-favorito:active {
+    transform: scale(.98);
+}
 
-                </div>
 
-                <div class="producto-info">
+/* =========================================================
+   RESPONSIVE 1000px
+   3 PRODUCTOS
+========================================================= */
 
-                    <span class="producto-genero">
-                        ${escaparHTML(generoTexto)}
-                    </span>
+@media (max-width: 1000px) {
+    .favoritos-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
 
-                    <h3 class="producto-nombre">
-                        ${escaparHTML(
-                    producto.nombre || "Sin nombre"
-                )}
-                    </h3>
 
-                    <p class="producto-descripcion">
-                        ${escaparHTML(descripcion)}
-                    </p>
+/* =========================================================
+   RESPONSIVE 900px
+========================================================= */
 
-                    ${contenidoPrecio}
+@media (max-width: 900px) {
+    .content {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
 
-                    <div class="producto-stock ${claseStock}">
-                        ${escaparHTML(textoStock)}
-                    </div>
+    .modal-producto-contenido {
+        max-width: 760px;
+    }
 
-                    <button
-                        type="button"
-                        class="btn-comprar"
-                        data-id="${escaparHTML(producto.id)}"
-                        ${stock <= 0 ? "disabled" : ""}
-                    >
-                        ${stock <= 0
-                    ? "Agotado"
-                    : "Agregar al carrito"
-                }
-                    </button>
+    .modal-producto-info {
+        padding: 35px 30px;
+    }
 
-                </div>
-            `;
+    .modal-producto-info h2 {
+        font-size: 26px;
+    }
+}
 
 
-            /* =================================================
-               CLICK TARJETA
-            ================================================= */
+/* =========================================================
+   RESPONSIVE 800px
+   2 PRODUCTOS
+========================================================= */
 
-            tarjeta.addEventListener(
-                "click",
-                event => {
+@media (max-width: 800px) {
+    body {
+        background-size: 100% auto;
+        background-position: center top;
+        background-attachment: scroll;
+    }
 
-                    if (
-                        event.target.closest(".btn-favorito")
-                    ) {
+    .favoritos-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
 
-                        return;
-                    }
+    .modal-producto-contenido {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        max-height: 92vh;
+        overflow-y: auto;
+    }
 
-                    if (
-                        event.target.closest(".btn-comprar")
-                    ) {
+    .modal-producto-imagen {
+        min-height: 350px;
+        max-height: 400px;
+    }
 
-                        return;
-                    }
+    .modal-producto-info {
+        padding: 30px;
+    }
+}
 
-                    abrirModalProducto(producto);
-                }
-            );
 
+/* =========================================================
+   RESPONSIVE 700px
+========================================================= */
 
-            /* =================================================
-               FAVORITO
-            ================================================= */
+@media (max-width: 700px) {
+    .hearder {
+        height: 68px;
+        padding: 0 20px;
+    }
 
-            const botonFavorito =
-                tarjeta.querySelector(".btn-favorito");
+    .content {
+        padding: 28px 20px 100px;
+    }
 
-            if (botonFavorito) {
+    .favoritos-header h1 {
+        font-size: 29px;
+    }
 
-                botonFavorito.addEventListener(
-                    "click",
-                    event => {
+    .favoritos-contador {
+        min-width: 65px;
+        height: 65px;
+    }
 
-                        event.preventDefault();
+    .bottom-nav {
+        height: 68px;
+    }
 
-                        event.stopPropagation();
+    .nav-item {
+        min-width: 60px;
+    }
+}
 
-                        alternarFavorito(producto);
-                    }
-                );
-            }
 
+/* =========================================================
+   RESPONSIVE 600px
+========================================================= */
 
-            /* =================================================
-               BOTÓN AGREGAR AL CARRITO
+@media (max-width: 600px) {
+    body {
+        background-size: 150% auto;
+        background-position: center top;
+    }
 
-               NO REDIRIGE A carrito.html
-            ================================================= */
+    .favoritos-header {
+        align-items: flex-start;
+    }
 
-            const botonComprar =
-                tarjeta.querySelector(".btn-comprar");
+    .favoritos-header p {
+        font-size: 13px;
+    }
 
-            if (botonComprar) {
+    .favoritos-barra {
+        align-items: center;
+    }
 
-                botonComprar.addEventListener(
-                    "click",
-                    event => {
+    .btn-limpiar {
+        padding: 0 12px;
+    }
 
-                        event.preventDefault();
+    .favorito-info {
+        padding: 10px;
+    }
 
-                        event.stopPropagation();
+    .favorito-precio {
+        font-size: 15px;
+    }
 
-                        if (stock <= 0) {
-                            return;
-                        }
+    .favorito-card .favorito-comprar {
+        min-height: 38px;
+        padding: 10px 12px;
+        font-size: 10px;
+    }
 
-                        agregarAlCarrito(producto);
-                    }
-                );
-            }
+    .modal-producto {
+        padding: 15px;
+    }
 
-            return tarjeta;
-        }
+    .modal-producto-contenido {
+        border-radius: 12px;
+    }
 
+    .modal-producto-imagen {
+        min-height: 300px;
+        max-height: 340px;
+    }
 
-        /* =====================================================
-           GÉNERO
-        ===================================================== */
+    .modal-producto-info {
+        padding: 25px 22px 28px;
+    }
 
-        function obtenerTextoGenero(genero) {
+    .modal-producto-info h2 {
+        font-size: 23px;
+    }
 
-            const valor =
-                normalizarGenero(genero);
+    .modal-descripcion {
+        margin-top: 15px;
+        font-size: 12px;
+        line-height: 1.6;
+    }
 
-            if (valor === "hombre") {
+    .modal-precio {
+        font-size: 22px;
+    }
+}
 
-                return "Accesorios para él";
-            }
 
-            if (valor === "mujer") {
+/* =========================================================
+   RESPONSIVE 500px
+   MISMO GRID QUE TIENDA
+========================================================= */
 
-                return "Accesorios para ella";
-            }
+@media (max-width: 500px) {
+    .content {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
 
-            if (valor === "unisex") {
+    .favoritos-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
 
-                return "Accesorios unisex";
-            }
+    .favorito-card {
+        border-radius: 12px;
+    }
 
-            return genero
-                ? String(genero)
-                : "Accesorios";
-        }
+    .favorito-info {
+        padding: 10px;
+    }
 
+    .favorito-info h3 {
+        font-size: 12px;
+        min-height: 32px;
+    }
 
-        /* =====================================================
-           MODAL PRODUCTO
-        ===================================================== */
+    .favorito-categoria {
+        font-size: 8px;
+    }
 
-        function abrirModalProducto(producto) {
+    .favorito-descripcion {
+        font-size: 10px;
+    }
 
-            if (!modalProducto) {
-                return;
-            }
+    .favorito-precio {
+        font-size: 15px;
+    }
 
-            if (
-                !producto ||
-                Number(producto.categoria_id) !==
-                CATEGORIA_ACCESORIOS
-            ) {
+    .favorito-stock {
+        font-size: 9px;
+    }
 
-                return;
-            }
+    .favorito-card .favorito-comprar {
+        min-height: 38px;
+        margin-top: 10px;
+        padding: 9px 8px;
+        font-size: 9px;
+    }
 
-            productoModalActual =
-                producto;
+    .favorito-card .favorito-comprar i {
+        font-size: 12px;
+    }
 
+    .favorito-quitar {
+        width: 34px;
+        height: 34px;
+        top: 7px;
+        right: 7px;
+        font-size: 13px;
+    }
+}
 
-            const imagen =
-                obtenerURLImagen(producto.imagen);
 
-            const precioOriginal =
-                Number(producto.precio) || 0;
+/* =========================================================
+   RESPONSIVE 420px
+========================================================= */
 
-            const precioFinal =
-                obtenerPrecioFinal(producto);
+@media (max-width: 420px) {
+    .content {
+        padding: 25px 14px 100px;
+    }
 
-            const stock =
-                Number(producto.stock) || 0;
+    .favoritos-header {
+        gap: 15px;
+    }
 
-            const tieneOferta =
-                tieneDescuento(producto);
+    .favoritos-header h1 {
+        font-size: 25px;
+    }
 
-            const porcentajeDescuento =
-                obtenerPorcentajeDescuento(producto);
+    .favoritos-header p {
+        font-size: 12px;
+    }
 
+    .favoritos-contador {
+        min-width: 58px;
+        height: 58px;
+    }
 
-            /* IMAGEN */
+    .favoritos-contador i {
+        font-size: 17px;
+    }
 
-            if (modalProductoImagen) {
+    .favoritos-contador span {
+        font-size: 14px;
+    }
 
-                modalProductoImagen.src =
-                    imagen;
+    .favoritos-container {
+        gap: 10px;
+    }
 
-                modalProductoImagen.alt =
-                    producto.nombre || "Accesorio";
+    .favorito-categoria {
+        font-size: 8px;
+    }
 
-                modalProductoImagen.onerror =
-                    function () {
+    .favorito-info h3 {
+        font-size: 12px;
+    }
 
-                        this.onerror = null;
+    .favorito-descripcion {
+        font-size: 10px;
+    }
 
-                        this.src =
-                            "https://placehold.co/600x700?text=Sin+imagen";
-                    };
-            }
+    .favorito-precio {
+        font-size: 14px;
+    }
 
+    .favorito-stock {
+        font-size: 9px;
+    }
 
-            /* NOMBRE */
+    .favorito-card .favorito-comprar {
+        min-height: 36px;
+        padding: 8px 6px;
+        font-size: 9px;
+    }
 
-            if (modalProductoNombre) {
+    .favorito-quitar {
+        width: 32px;
+        height: 32px;
+        top: 7px;
+        right: 7px;
+    }
 
-                modalProductoNombre.textContent =
-                    producto.nombre || "Sin nombre";
-            }
+    .bottom-nav {
+        height: 64px;
+    }
 
+    .nav-item {
+        min-width: 52px;
+        gap: 3px;
+        font-size: 9px;
+    }
 
-            /* DESCRIPCIÓN */
+    .nav-item i {
+        font-size: 15px;
+    }
 
-            if (modalProductoDescripcion) {
+    .nav-item.cart b {
+        top: 7px;
+    }
 
-                const descripcion =
-                    producto.descripcion &&
-                        String(producto.descripcion).trim()
-                        ? String(producto.descripcion).trim()
-                        : "Sin descripción disponible.";
+    .modal-producto-imagen {
+        min-height: 260px;
+        max-height: 290px;
+    }
 
-                modalProductoDescripcion.textContent =
-                    descripcion;
+    .modal-producto-info {
+        padding: 22px 18px 24px;
+    }
 
-                modalProductoDescripcion.style.display =
-                    "block";
-            }
+    .modal-producto-info h2 {
+        font-size: 21px;
+    }
 
+    .modal-btn-carrito {
+        height: 49px;
+        font-size: 13px;
+    }
 
-            /* =================================================
-               PRECIO Y DESCUENTO
-            ================================================= */
+    .modal-btn-favorito {
+        height: 45px;
+        font-size: 12px;
+    }
 
-            if (modalProductoPrecio) {
+    .modal-descripcion {
+        margin-top: 13px;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+}
 
-                modalProductoPrecio.textContent =
-                    formatearPrecio(precioFinal);
-            }
 
+/* =========================================================
+   RESPONSIVE 360px
+   SE MANTIENEN 2 PRODUCTOS POR FILA
+========================================================= */
 
-            if (modalProductoPrecioOriginal) {
+@media (max-width: 360px) {
+    .favoritos-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
 
-                if (
-                    tieneOferta &&
-                    porcentajeDescuento > 0
-                ) {
+    .favorito-imagen {
+        aspect-ratio: 1 / 1;
+    }
 
-                    modalProductoPrecioOriginal.textContent =
-                        formatearPrecio(precioOriginal);
+    .favorito-info {
+        padding: 8px;
+    }
 
-                    modalProductoPrecioOriginal.style.display =
-                        "block";
+    .favorito-info h3 {
+        font-size: 11px;
+        min-height: 30px;
+    }
 
-                } else {
+    .favorito-categoria {
+        font-size: 7px;
+        letter-spacing: .3px;
+    }
 
-                    modalProductoPrecioOriginal.style.display =
-                        "none";
-                }
-            }
+    .favorito-descripcion {
+        font-size: 9px;
+    }
 
+    .favorito-precio {
+        font-size: 14px;
+    }
 
-            if (modalProductoDescuento) {
+    .favorito-stock {
+        font-size: 8px;
+    }
 
-                if (
-                    tieneOferta &&
-                    porcentajeDescuento > 0
-                ) {
+    .favorito-card .favorito-comprar {
+        min-height: 34px;
+        padding: 7px 4px;
+        font-size: 8px;
+    }
 
-                    modalProductoDescuento.textContent =
-                        `-${porcentajeDescuento}%`;
+    .favorito-card .favorito-comprar i {
+        font-size: 10px;
+    }
 
-                    modalProductoDescuento.style.display =
-                        "block";
+    .favorito-quitar {
+        width: 30px;
+        height: 30px;
+        top: 6px;
+        right: 6px;
+        font-size: 12px;
+    }
 
-                } else {
+    .favoritos-header h1 {
+        font-size: 23px;
+    }
 
-                    modalProductoDescuento.style.display =
-                        "none";
-                }
-            }
+    .favoritos-label {
+        font-size: 9px;
+    }
 
+    .favoritos-header p {
+        font-size: 11px;
+    }
 
-            /* STOCK */
+    .favoritos-contador {
+        min-width: 52px;
+        height: 52px;
+    }
 
-            if (modalProductoStock) {
+    .favoritos-contador i {
+        font-size: 15px;
+    }
 
-                if (stock <= 0) {
+    .favoritos-contador span {
+        font-size: 13px;
+    }
 
-                    modalProductoStock.textContent =
-                        "Agotado";
+    .favoritos-barra {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 
-                    modalProductoStock.style.color =
-                        "#d00000";
+    .btn-limpiar {
+        width: 100%;
+    }
 
-                } else if (stock <= 3) {
+    .modal-producto {
+        padding: 10px;
+    }
 
-                    modalProductoStock.textContent =
-                        `Poco stock · ${stock} disponibles`;
+    .modal-producto-imagen {
+        min-height: 230px;
+        max-height: 250px;
+    }
 
-                    modalProductoStock.style.color =
-                        "#d97706";
+    .modal-producto-info {
+        padding: 20px 15px 22px;
+    }
+}
 
-                } else {
 
-                    modalProductoStock.textContent =
-                        `${stock} disponibles`;
+/* =========================================================
+   SCROLLBAR NAVIDEÑA
+========================================================= */
 
-                    modalProductoStock.style.color =
-                        "#188038";
-                }
-            }
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--navidad-verde) #f3f0e8;
+}
 
+*::-webkit-scrollbar {
+    width: 8px;
+}
 
-            /* BOTÓN CARRITO */
+*::-webkit-scrollbar-track {
+    background: #f3f0e8;
+}
 
-            if (modalProductoComprar) {
+*::-webkit-scrollbar-thumb {
+    background: var(--navidad-verde);
+    border-radius: 10px;
+    border: 2px solid #f3f0e8;
+}
 
-                modalProductoComprar.disabled =
-                    stock <= 0;
+*::-webkit-scrollbar-thumb:hover {
+    background: var(--navidad-rojo);
+}
 
-                modalProductoComprar.textContent =
-                    stock <= 0
-                        ? "Agotado"
-                        : "Agregar al carrito";
-            }
 
+/* =========================================================
+   ACCESIBILIDAD
+========================================================= */
 
-            /* FAVORITO */
+@media (prefers-reduced-motion: reduce) {
 
-            actualizarFavoritoModal();
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
 
 
-            /* ABRIR */
+/* =========================================================
+   FIN — DL LUXURY NAVIDAD PREMIUM
+========================================================= */
 
-            modalProducto.classList.add("activo");
 
-            document.body.classList.add("modal-abierto");
-        }
 
+/* =========================================================
+   DL LUXURY — EFECTO DE NIEVE NAVIDEÑA
+========================================================= */
 
-        /* =====================================================
-           CERRAR MODAL
-        ===================================================== */
+body::after {
+    content: "";
+    position: fixed;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 300%;
+    pointer-events: none;
+    z-index: 9999;
 
-        function cerrarModal() {
+    background-image:
+        radial-gradient(3px 3px at 20px 30px, #ffffff 98%, transparent),
+        radial-gradient(2px 2px at 80px 120px, #ffffff 98%, transparent),
+        radial-gradient(3px 3px at 150px 80px, #ffffff 98%, transparent),
+        radial-gradient(2px 2px at 220px 180px, #ffffff 98%, transparent),
+        radial-gradient(4px 4px at 280px 40px, #ffffff 98%, transparent),
+        radial-gradient(2px 2px at 350px 150px, #ffffff 98%, transparent),
+        radial-gradient(3px 3px at 420px 90px, #ffffff 98%, transparent);
 
-            if (!modalProducto) {
-                return;
-            }
+    background-size: 450px 250px;
+    animation: nieveCayendo 12s linear infinite;
+    opacity: 0.85;
+}
 
-            modalProducto.classList.remove("activo");
+@keyframes nieveCayendo {
+    from {
+        transform: translateY(0);
+    }
 
-            document.body.classList.remove("modal-abierto");
+    to {
+        transform: translateY(250px);
+    }
+}
 
-            productoModalActual = null;
-        }
+/* Segunda capa: copos pequeños y más rápidos */
 
+body::before {
+    content: "";
+    position: fixed;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 300%;
+    pointer-events: none;
+    z-index: 9998;
 
-        /* =====================================================
-           FAVORITO MODAL
-        ===================================================== */
+    background-image:
+        radial-gradient(2px 2px at 40px 60px, #ffffff 98%, transparent),
+        radial-gradient(2px 2px at 180px 130px, #ffffff 98%, transparent),
+        radial-gradient(1px 1px at 300px 40px, #ffffff 98%, transparent),
+        radial-gradient(2px 2px at 390px 190px, #ffffff 98%, transparent);
 
-        function actualizarFavoritoModal() {
+    background-size: 420px 220px;
+    animation: nieveCayendoRapida 8s linear infinite;
+    opacity: 0.65;
+}
 
-            if (
-                !modalProductoFavorito ||
-                !productoModalActual
-            ) {
+@keyframes nieveCayendoRapida {
+    from {
+        transform: translateY(0) translateX(0);
+    }
 
-                return;
-            }
-
-            const favorito =
-                esFavorito(productoModalActual.id);
-
-            if (favorito) {
-
-                modalProductoFavorito.innerHTML = `
-                    <i class="fa-solid fa-heart"></i>
-                    Quitar de favoritos
-                `;
-
-                modalProductoFavorito.style.color =
-                    "#e00000";
-
-            } else {
-
-                modalProductoFavorito.innerHTML = `
-                    <i class="fa-regular fa-heart"></i>
-                    Agregar a favoritos
-                `;
-
-                modalProductoFavorito.style.color =
-                    "#111";
-            }
-        }
-
-
-        /* =====================================================
-           ACTUALIZAR CORAZONES
-        ===================================================== */
-
-        function actualizarCorazones() {
-
-            document
-                .querySelectorAll(".btn-favorito")
-                .forEach(
-                    boton => {
-
-                        const id =
-                            boton.dataset.id;
-
-                        const activo =
-                            esFavorito(id);
-
-                        boton.classList.toggle(
-                            "favorito-activo",
-                            activo
-                        );
-
-                        boton.innerHTML =
-                            activo
-                                ? `<i class="fa-solid fa-heart"></i>`
-                                : `<i class="fa-regular fa-heart"></i>`;
-
-                        boton.setAttribute(
-                            "aria-label",
-                            activo
-                                ? "Quitar de favoritos"
-                                : "Agregar a favoritos"
-                        );
-                    }
-                );
-        }
-
-
-        /* =====================================================
-           EVENTOS MODAL
-        ===================================================== */
-
-        if (cerrarModalProducto) {
-
-            cerrarModalProducto.addEventListener(
-                "click",
-                cerrarModal
-            );
-        }
-
-
-        if (modalProducto) {
-
-            modalProducto.addEventListener(
-                "click",
-                event => {
-
-                    if (
-                        event.target === modalProducto
-                    ) {
-
-                        cerrarModal();
-                    }
-                }
-            );
-        }
-
-
-        document.addEventListener(
-            "keydown",
-            event => {
-
-                if (
-                    event.key === "Escape" &&
-                    modalProducto &&
-                    modalProducto.classList.contains("activo")
-                ) {
-
-                    cerrarModal();
-                }
-            }
-        );
-
-
-        /* =====================================================
-           AGREGAR AL CARRITO DESDE MODAL
-
-           NO REDIRIGE A carrito.html
-        ===================================================== */
-
-        if (modalProductoComprar) {
-
-            modalProductoComprar.addEventListener(
-                "click",
-                event => {
-
-                    event.preventDefault();
-
-                    event.stopPropagation();
-
-                    if (!productoModalActual) {
-                        return;
-                    }
-
-                    agregarAlCarrito(
-                        productoModalActual
-                    );
-                }
-            );
-        }
-
-
-        /* =====================================================
-           FAVORITO MODAL
-        ===================================================== */
-
-        if (modalProductoFavorito) {
-
-            modalProductoFavorito.addEventListener(
-                "click",
-                event => {
-
-                    event.preventDefault();
-
-                    event.stopPropagation();
-
-                    if (!productoModalActual) {
-                        return;
-                    }
-
-                    alternarFavorito(
-                        productoModalActual
-                    );
-                }
-            );
-        }
-
-
-        /* =====================================================
-           BOTONES GÉNERO
-        ===================================================== */
-
-        botonesGenero.forEach(
-            boton => {
-
-                boton.addEventListener(
-                    "click",
-                    () => {
-
-                        botonesGenero.forEach(
-                            otroBoton => {
-
-                                otroBoton.classList.remove(
-                                    "active"
-                                );
-                            }
-                        );
-
-                        boton.classList.add("active");
-
-
-                        generoActual =
-                            normalizarGenero(
-                                boton.dataset.genero ||
-                                boton.textContent ||
-                                "todos"
-                            );
-
-                        mostrarProductos();
-                    }
-                );
-            }
-        );
-
-
-        /* =====================================================
-           BUSCADOR
-        ===================================================== */
-
-        if (buscarProducto) {
-
-            buscarProducto.addEventListener(
-                "input",
-                () => {
-
-                    mostrarProductos();
-                }
-            );
-        }
-
-
-        /* =====================================================
-           FILTRO CATEGORÍA
-        ===================================================== */
-
-        if (filtroCategoria) {
-
-            filtroCategoria.addEventListener(
-                "change",
-                () => {
-
-                    mostrarProductos();
-                }
-            );
-        }
-
-
-        /* =====================================================
-           ORDENAR
-        ===================================================== */
-
-        if (ordenarProductos) {
-
-            ordenarProductos.addEventListener(
-                "change",
-                () => {
-
-                    mostrarProductos();
-                }
-            );
-        }
-
-
-        /* =====================================================
-           FORMATEAR PRECIO
-        ===================================================== */
-
-        function formatearPrecio(precio) {
-
-            const numero =
-                Number(precio) || 0;
-
-            return numero.toLocaleString(
-                "es-GT",
-                {
-                    style: "currency",
-                    currency: "GTQ",
-                    minimumFractionDigits: 2
-                }
-            );
-        }
-
-
-        /* =====================================================
-           ESCAPAR HTML
-        ===================================================== */
-
-        function escaparHTML(valor) {
-
-            return String(valor ?? "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
-        }
-
-
-        /* =====================================================
-           MENSAJES
-        ===================================================== */
-
-        function mostrarMensaje(mensaje) {
-
-            let contenedor =
-                document.querySelector(
-                    ".mensaje-accesorios"
-                );
-
-            if (!contenedor) {
-
-                contenedor =
-                    document.createElement("div");
-
-                contenedor.className =
-                    "mensaje-accesorios";
-
-                contenedor.style.position =
-                    "fixed";
-
-                contenedor.style.left =
-                    "50%";
-
-                contenedor.style.bottom =
-                    "90px";
-
-                contenedor.style.transform =
-                    "translateX(-50%) translateY(20px)";
-
-                contenedor.style.zIndex =
-                    "999999";
-
-                contenedor.style.padding =
-                    "12px 18px";
-
-                contenedor.style.background =
-                    "#050505";
-
-                contenedor.style.color =
-                    "#fff";
-
-                contenedor.style.borderRadius =
-                    "9px";
-
-                contenedor.style.fontSize =
-                    "13px";
-
-                contenedor.style.fontWeight =
-                    "600";
-
-                contenedor.style.boxShadow =
-                    "0 8px 25px rgba(0,0,0,.2)";
-
-                contenedor.style.opacity =
-                    "0";
-
-                contenedor.style.pointerEvents =
-                    "none";
-
-                contenedor.style.transition =
-                    "all .25s ease";
-
-                document.body.appendChild(
-                    contenedor
-                );
-            }
-
-            contenedor.textContent =
-                mensaje;
-
-            contenedor.style.opacity =
-                "1";
-
-            contenedor.style.transform =
-                "translateX(-50%) translateY(0)";
-
-            clearTimeout(
-                contenedor._timer
-            );
-
-            contenedor._timer =
-                setTimeout(
-                    () => {
-
-                        contenedor.style.opacity =
-                            "0";
-
-                        contenedor.style.transform =
-                            "translateX(-50%) translateY(20px)";
-
-                    },
-                    2200
-                );
-        }
-
-
-        /* =====================================================
-           CARGA INICIAL
-        ===================================================== */
-
-        actualizarContadorCarrito();
-
-        cargarProductos();
-
-
-        /* =====================================================
-           SUPABASE LISTO
-        ===================================================== */
-
-        window.accesoriosSupabaseListo =
-            true;
-
-        document.dispatchEvent(
-            new CustomEvent(
-                "accesoriosSupabaseListo"
-            )
-        );
-
-
-        /* =====================================================
-           FUNCIONES GLOBALES
-        ===================================================== */
-
-        window.accesorios = {
-
-            recargar:
-                cargarProductos,
-
-            obtenerProductos:
-                () => [
-                    ...productos
-                ],
-
-            obtenerFiltrados:
-                () => [
-                    ...productosFiltrados
-                ],
-
-            abrirProducto:
-                abrirModalProducto,
-
-            cerrarProducto:
-                cerrarModal,
-
-            agregarCarrito:
-                agregarAlCarrito,
-
-            alternarFavorito:
-                alternarFavorito,
-
-            actualizarCarrito:
-                actualizarContadorCarrito,
-
-            tieneDescuento:
-                tieneDescuento,
-
-            obtenerPrecioFinal:
-                obtenerPrecioFinal,
-
-            obtenerPorcentajeDescuento:
-                obtenerPorcentajeDescuento
-        };
-
-    });
-
+    to {
+        transform: translateY(220px) translateX(35px);
+    }
 }
