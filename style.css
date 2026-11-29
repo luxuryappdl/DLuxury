@@ -3144,3 +3144,1710 @@ body.modal-abierto {
     }
 
 }
+
+
+
+
+
+
+/* =========================================================
+   DL LUXURY — NAVIDAD PREMIUM
+   Diseño original conservado
+   Fondos navideños + modal premium
+   ========================================================= */
+
+:root {
+    --navidad-negro: #080b08;
+    --navidad-oscuro: #101810;
+    --navidad-marron: #183322;
+    --navidad-dorado: #d8b56a;
+    --navidad-dorado-claro: #f0d7a0;
+    --navidad-rojo: #a51d27;
+    --navidad-texto: #f2e4ca;
+}
+
+html {
+    background: var(--navidad-negro);
+}
+
+body {
+    background: var(--navidad-negro);
+    color: var(--navidad-texto);
+}
+
+.app {
+    background: var(--navidad-negro);
+    color: var(--navidad-texto);
+}
+
+.content {
+    background: var(--navidad-negro);
+}
+
+/* =========================================================
+   1. SLIDER PRINCIPAL
+========================================================= */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: #102018;
+    background-image:
+        linear-gradient(90deg,
+            rgba(5, 10, 6, 0.76) 0%,
+            rgba(5, 10, 6, 0.43) 43%,
+            rgba(5, 10, 6, 0.12) 100%),
+        url("santa1.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(216, 181, 106, 0.42);
+    border-radius: 15px;
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.48),
+        inset 0 0 30px rgba(0, 0, 0, 0.25);
+}
+
+.hero-slider,
+.hero-slide,
+.hero-silder,
+.hero-slide.active,
+.hero-silder.active {
+    background: transparent;
+}
+
+.hero-text {
+    position: relative;
+    z-index: 5;
+}
+
+.hero-text p {
+    color: var(--navidad-dorado-claro);
+    text-shadow: 0 2px 5px #000;
+}
+
+.hero-text h1 {
+    color: #f5dfb4;
+    text-shadow: 0 3px 5px rgba(0, 0, 0, .95), 0 0 18px rgba(0, 0, 0, .8);
+}
+
+.hero-text h3 {
+    color: var(--navidad-dorado);
+    text-shadow: 0 2px 5px #000;
+}
+
+.hero-text small {
+    color: #f2e4ca;
+    text-shadow: 0 2px 5px #000;
+}
+
+.hero-btn,
+.hero-text button {
+    background: rgba(15, 10, 8, 0.92);
+    color: var(--navidad-dorado-claro);
+    border: 1px solid var(--navidad-dorado);
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .4);
+    transition: background .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+
+.hero-btn:hover,
+.hero-text button:hover {
+    background: var(--navidad-dorado);
+    color: #0b160d;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
+    transform: translateY(-2px);
+}
+
+.hero-productos {
+    background: transparent;
+}
+
+.hero-productos img {
+    object-fit: contain;
+    object-position: center;
+    max-width: 100%;
+    max-height: 100%;
+    filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .38));
+}
+
+.slider-dots span {
+    background: rgba(240, 215, 160, .55);
+}
+
+.slider-dots span.active {
+    background: var(--navidad-dorado);
+}
+
+/* =========================================================
+   2. CATEGORÍAS
+========================================================= */
+
+.categorias-section {
+    position: relative;
+    isolation: isolate;
+    margin-top: 20px;
+    padding: 16px 4px 18px;
+    background-color: #101b12;
+    background-image:
+        linear-gradient(180deg,
+            rgba(7, 14, 9, .20) 0%,
+            rgba(7, 14, 9, .35) 48%,
+            rgba(7, 14, 9, .62) 100%),
+        url("santa2.jpeg");
+    background-size: cover;
+    background-position: center 100%;
+    background-repeat: no-repeat;
+    border-radius: 12px;
+}
+
+.section-title h2 {
+    color: var(--navidad-dorado-claro);
+    text-shadow: 0 2px 5px rgba(0, 0, 0, .95), 0 0 12px rgba(0, 0, 0, .7);
+}
+
+.section-title a {
+    color: var(--navidad-dorado);
+    text-shadow: 0 2px 4px #000;
+}
+
+.section-title a:hover {
+    color: #fff0ce;
+}
+
+.categories {
+    gap: 10px;
+    align-items: stretch;
+}
+
+.category {
+    position: relative;
+    background: linear-gradient(145deg, rgba(24, 66, 39, .96), rgba(8, 24, 14, .97));
+    border: 1px solid rgba(216, 181, 106, .48);
+    border-radius: 12px;
+    box-shadow: 0 5px 13px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(210, 240, 215, .12);
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.category:hover {
+    transform: translateY(-3px);
+    border-color: var(--navidad-dorado);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .5), 0 0 10px rgba(216, 181, 106, .12);
+}
+
+.cat-image {
+    background: #f0e6d4;
+    border: 1px solid rgba(255, 226, 176, .3);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.cat-image img,
+.category>img {
+    object-fit: contain !important;
+    object-position: center !important;
+}
+
+.category span {
+    color: #fff0d5;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, .8);
+}
+
+.category span::after {
+    background: var(--navidad-dorado);
+}
+
+.category.active {
+    border-color: var(--navidad-dorado);
+    box-shadow: 0 0 0 1px rgba(216, 181, 106, .2), 0 7px 20px rgba(0, 0, 0, .45);
+}
+
+/* =========================================================
+   3. OFERTAS ESPECIALES
+========================================================= */
+
+.ofertas-section {
+    position: relative;
+    isolation: isolate;
+    margin-top: 22px;
+    padding: 18px 12px 22px;
+    background-color: #101810;
+    background-image:
+        linear-gradient(180deg,
+            rgba(6, 13, 8, .52) 0%,
+            rgba(6, 13, 8, .60) 55%,
+            rgba(6, 13, 8, .78) 100%),
+        url("santa3.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(216, 181, 106, .2);
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .38);
+}
+
+.ofertas-header span {
+    color: var(--navidad-dorado);
+    text-shadow: 0 2px 5px #000;
+}
+
+.ofertas-header h2 {
+    color: #f3dfbb;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, .95), 0 0 12px rgba(0, 0, 0, .5);
+}
+
+.ofertas-header p {
+    color: #e8d9c4;
+    text-shadow: 0 2px 4px #000;
+}
+
+.ofertas-header a {
+    color: var(--navidad-dorado-claro);
+    text-shadow: 0 2px 4px #000;
+}
+
+.ofertas-header a:hover {
+    color: #fff;
+}
+
+.ofertas-container .oferta-card {
+    background: rgba(10, 22, 13, .96);
+    color: #fff0d8 !important;
+    border: 1px solid rgba(216, 181, 106, .38);
+    border-radius: 13px;
+    box-shadow: 0 7px 18px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(220, 240, 220, .05);
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.ofertas-container .oferta-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--navidad-dorado);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .52);
+}
+
+.oferta-imagen {
+    background: rgba(8, 15, 9, .55);
+}
+
+.oferta-imagen img {
+    object-fit: contain;
+    object-position: center;
+}
+
+.oferta-descuento {
+    background: #17432b;
+    color: #ffe4ae;
+    border: 1px solid rgba(216, 181, 106, .45);
+}
+
+.oferta-favorito {
+    background: #e9d5b1;
+    color: #0c160e;
+    border: 1px solid rgba(216, 181, 106, .45);
+}
+
+.oferta-favorito:hover {
+    background: var(--navidad-dorado);
+    color: #102018;
+}
+
+.oferta-favorito.favorito {
+    color: #a51d27;
+    background: #f3e4cf;
+}
+
+/* =========================================================
+   4. MODALES GENERALES
+========================================================= */
+
+.modal-overlay,
+.popup-overlay,
+.fondo-modal {
+    background: rgba(0, 0, 0, .86) !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.modal-content,
+.modal-container,
+.modal-dialog,
+.popup-content,
+.contenido-modal,
+.modal-box {
+    position: relative;
+    background:
+        radial-gradient(ellipse at top right, rgba(165, 29, 39, .23), transparent 48%),
+        linear-gradient(145deg, #14251a 0%, #0d170f 58%, #050805 100%) !important;
+    color: var(--navidad-texto) !important;
+    border: 1px solid rgba(216, 181, 106, .58) !important;
+    border-radius: 15px !important;
+    box-shadow: 0 25px 75px rgba(0, 0, 0, .9), 0 0 28px rgba(165, 29, 39, .28) !important;
+    overflow: hidden;
+}
+
+.modal-content::before,
+.popup-content::before,
+.contenido-modal::before,
+.modal-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #123b27, #d8b56a, #a51d27, transparent);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.modal-header,
+.popup-header,
+.modal-titulo {
+    background: linear-gradient(135deg, rgba(18, 59, 35, .96), rgba(8, 18, 11, .98)) !important;
+    color: var(--navidad-dorado-claro) !important;
+    border-bottom: 1px solid rgba(216, 181, 106, .32) !important;
+}
+
+.modal-content h1,
+.modal-content h2,
+.modal-content h3,
+.modal-header h1,
+.modal-header h2,
+.modal-header h3,
+.popup-content h1,
+.popup-content h2,
+.popup-content h3,
+.contenido-modal h1,
+.contenido-modal h2,
+.contenido-modal h3 {
+    color: var(--navidad-dorado-claro) !important;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 5px #000, 0 0 12px rgba(165, 29, 39, .42);
+}
+
+.modal-content p,
+.modal-content label,
+.modal-content small,
+.popup-content p,
+.popup-content label,
+.contenido-modal p {
+    color: #e4d5c3;
+}
+
+.modal-content input,
+.modal-content select,
+.modal-content textarea,
+.popup-content input,
+.popup-content select,
+.popup-content textarea,
+.contenido-modal input,
+.contenido-modal select,
+.contenido-modal textarea {
+    background: #0b120d !important;
+    color: #f2e4ca !important;
+    border: 1px solid #425b45 !important;
+    border-radius: 8px !important;
+    outline: none;
+}
+
+.modal-content input:focus,
+.modal-content select:focus,
+.modal-content textarea:focus,
+.popup-content input:focus,
+.popup-content select:focus,
+.popup-content textarea:focus,
+.contenido-modal input:focus,
+.contenido-modal select:focus,
+.contenido-modal textarea:focus {
+    border-color: var(--navidad-dorado) !important;
+    box-shadow: 0 0 0 3px rgba(216, 181, 106, .13) !important;
+}
+
+.modal-content input::placeholder,
+.modal-content textarea::placeholder,
+.popup-content input::placeholder,
+.popup-content textarea::placeholder {
+    color: #9f8978;
+}
+
+
+
+
+.content li {
+    color: #f0e1cd;
+}
+
+.section-title h2,
+.ofertas-header h2 {
+    color: #ffe6b2 !important;
+    text-shadow: 0 2px 5px #000, 0 0 12px rgba(18, 75, 42, .65) !important;
+}
+
+.hero-text h1 {
+    color: #fff0d0 !important;
+    text-shadow: 0 3px 7px #000, 0 0 18px rgba(10, 45, 25, .85) !important;
+}
+
+.hero-text h3,
+.hero-text p,
+.hero-text small {
+    color: #fff0d5 !important;
+    text-shadow: 0 2px 5px #000 !important;
+}
+
+.category span {
+    color: #fff4df !important;
+    text-shadow: 0 2px 5px #000, 0 0 5px rgba(0, 0, 0, .9) !important;
+}
+
+/* =====================================================
+   9. TEXTO DE OFERTAS — LEGIBILIDAD
+===================================================== */
+
+.ofertas-section .ofertas-container .oferta-card,
+.ofertas-section .ofertas-container .oferta-card * {
+    color: #fff0d8 !important;
+    -webkit-text-fill-color: #fff0d8 !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .85);
+}
+
+.ofertas-section .ofertas-container .oferta-card h1,
+.ofertas-section .ofertas-container .oferta-card h2,
+.ofertas-section .ofertas-container .oferta-card h3,
+.ofertas-section .ofertas-container .oferta-card h4,
+.ofertas-section .ofertas-container .oferta-card p,
+.ofertas-section .ofertas-container .oferta-card label,
+.ofertas-section .ofertas-container .oferta-card small {
+    color: #fff4e2 !important;
+    -webkit-text-fill-color: #fff4e2 !important;
+}
+
+/* Precio anterior */
+
+.ofertas-section .ofertas-container .oferta-card .precio-original,
+.ofertas-section .ofertas-container .oferta-card .precio-anterior,
+.ofertas-section .ofertas-container .oferta-card .modal-precio-original {
+    color: #d8c6b3 !important;
+    -webkit-text-fill-color: #d8c6b3 !important;
+    text-decoration: line-through;
+}
+
+/* Precio final */
+
+.ofertas-section .ofertas-container .oferta-card .precio-final,
+.ofertas-section .ofertas-container .oferta-card .precio-actual,
+.ofertas-section .ofertas-container .oferta-card .oferta-precio,
+.ofertas-section .ofertas-container .oferta-card .modal-precio-final {
+    color: #ffd477 !important;
+    -webkit-text-fill-color: #ffd477 !important;
+    font-weight: 800 !important;
+}
+
+/* Descuento */
+
+.ofertas-section .ofertas-container .oferta-card .oferta-descuento {
+    color: #fff4df !important;
+    -webkit-text-fill-color: #fff4df !important;
+    background: linear-gradient(135deg, #a51d27, #123b27) !important;
+    text-shadow: 0 1px 3px #000 !important;
+}
+
+/* Favoritos */
+
+.ofertas-section .ofertas-container .oferta-card .oferta-favorito,
+.ofertas-section .ofertas-container .oferta-card .oferta-favorito * {
+    color: #28120d !important;
+    -webkit-text-fill-color: #28120d !important;
+    text-shadow: none !important;
+}
+
+/* Encabezado de ofertas */
+
+.ofertas-header span,
+.ofertas-header h2,
+.ofertas-header p,
+.ofertas-header a {
+    color: #fff0d8 !important;
+    -webkit-text-fill-color: #fff0d8 !important;
+    text-shadow: 0 2px 4px #000 !important;
+}
+
+.ofertas-header a:hover {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+}
+
+/* =========================================================
+   10. RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+    .hero {
+        background-position: center;
+    }
+
+    .hero-slide,
+    .hero-silder {
+        padding: 24px;
+    }
+
+    .hero-text {
+        width: 52%;
+    }
+
+    .hero-productos {
+        width: 48%;
+    }
+
+    .hero-productos img {
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+    .categories {
+        gap: 10px;
+    }
+
+    .categorias-section {
+        background-size: cover;
+        background-position: center 100%;
+    }
+
+    .ofertas-section {
+        padding: 16px 10px 20px;
+    }
+}
+
+/* =========================================================
+   11. RESPONSIVE — CELULARES
+========================================================= */
+
+@media (max-width: 600px) {
+    .content {
+        padding: 10px 8px 95px;
+    }
+
+    .hero {
+        height: 190px;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        border-radius: 12px;
+    }
+
+    .hero-slide,
+    .hero-silder {
+        padding: 12px 11px;
+        align-items: center;
+    }
+
+    .hero-text {
+        width: 53%;
+        z-index: 5;
+    }
+
+    .hero-text p {
+        margin-bottom: 3px;
+        font-size: 11px;
+    }
+
+    .hero-text h1 {
+        font-size: clamp(21px, 6vw, 30px);
+        line-height: 1;
+        letter-spacing: -.5px;
+    }
+
+    .hero-text h3 {
+        margin-top: 5px;
+        font-size: 11px;
+    }
+
+    .hero-text small {
+        margin-top: 7px;
+        font-size: 9px;
+        line-height: 1.35;
+    }
+
+    .hero-btn,
+    .hero-text button {
+        margin-top: 9px;
+        padding: 7px 10px;
+        font-size: 10px;
+    }
+
+    .hero-productos {
+        width: 47%;
+        height: 100%;
+    }
+
+    .hero-productos img {
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        object-position: center;
+        border-radius: 0 !important;
+        background: transparent !important;
+    }
+
+    .slider-dots {
+        bottom: 7px;
+        gap: 5px;
+    }
+
+    .slider-dots span {
+        width: 6px;
+        height: 6px;
+    }
+
+    .slider-dots span.active {
+        width: 17px;
+        height: 6px;
+    }
+
+    .categorias-section {
+        margin-top: 12px;
+        padding: 10px 4px 12px;
+        background-size: auto 135%;
+        background-position: center bottom;
+        background-repeat: no-repeat;
+        border-radius: 10px;
+    }
+
+    .section-title {
+        margin-bottom: 10px;
+        gap: 8px;
+    }
+
+    .section-title h2 {
+        font-size: 23px;
+    }
+
+    .section-title a {
+        font-size: 12px;
+    }
+
+    .categories {
+        gap: 7px;
+        padding: 2px 0 5px;
+    }
+
+    .category {
+        width: calc((100% - 21px) / 4);
+        min-width: 0;
+        height: 98px;
+        flex: 0 0 calc((100% - 21px) / 4);
+        padding: 5px 2px;
+        border-radius: 9px;
+    }
+
+    .cat-image {
+        width: 100%;
+        max-width: 65px;
+        height: 58px;
+        margin-bottom: 4px;
+        border-radius: 6px;
+    }
+
+    .cat-image img,
+    .category>img {
+        width: 100% !important;
+        height: 100% !important;
+        max-width: 58px !important;
+        max-height: 58px !important;
+        object-fit: contain !important;
+    }
+
+    .category>img {
+        margin: 0 auto 4px;
+    }
+
+    .category span {
+        font-size: 9px;
+        line-height: 11px;
+    }
+
+    .category span::after {
+        width: 24px;
+        height: 2px;
+        margin-top: 4px;
+    }
+
+    .ofertas-section {
+        margin-top: 14px;
+        padding: 12px 8px 18px;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        border-radius: 12px;
+    }
+
+    .ofertas-header {
+        gap: 8px;
+        margin-bottom: 12px;
+        align-items: flex-start;
+    }
+
+    .ofertas-header span {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .ofertas-header h2 {
+        font-size: 21px;
+        line-height: 1.15;
+    }
+
+    .ofertas-header p {
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    .ofertas-header a {
+        font-size: 11px;
+    }
+
+    .ofertas-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .ofertas-container .oferta-card {
+        border-radius: 10px;
+    }
+
+    .oferta-imagen {
+        height: 125px;
+    }
+
+    .oferta-descuento {
+        top: 7px;
+        left: 7px;
+        min-height: 22px;
+        padding: 4px 6px;
+        font-size: 9px;
+    }
+
+    .oferta-favorito {
+        top: 7px;
+        right: 7px;
+        width: 31px;
+        height: 31px;
+    }
+
+    .oferta-favorito i {
+        font-size: 16px;
+    }
+
+    .modal-content,
+    .modal-container,
+    .modal-dialog,
+    .popup-content,
+    .contenido-modal,
+    .modal-box {
+        max-width: calc(100vw - 24px);
+        border-radius: 12px !important;
+    }
+
+    #modalOferta .modal-producto-contenido {
+        border-radius: 14px !important;
+        border-color: rgba(216, 181, 106, .55) !important;
+    }
+
+    #modalOferta .modal-producto-imagen {
+        border-right: none;
+        border-bottom: 1px solid rgba(216, 181, 106, .18);
+    }
+
+    #modalOferta .modal-producto-info h2 {
+        font-size: 29px !important;
+    }
+
+    #modalOferta .modal-producto-categoria {
+        font-size: 18px !important;
+    }
+
+    #modalOferta .modal-precio-final {
+        font-size: 25px !important;
+    }
+}
+
+/* =========================================================
+   12. CELULARES MUY ESTRECHOS
+========================================================= */
+
+@media (max-width: 360px) {
+    .hero {
+        height: 175px;
+    }
+
+    .hero-text h1 {
+        font-size: 21px;
+    }
+
+    .hero-text small {
+        font-size: 8px;
+    }
+
+    .category {
+        height: 91px;
+    }
+
+    .category span {
+        font-size: 8px;
+    }
+
+    .oferta-imagen {
+        height: 110px;
+    }
+}
+
+/* =========================================================
+   FIN DEL TEMA NAVIDAD PREMIUM
+========================================================= */
+
+/* =========================================================
+   BOTÓN AGREGAR AL CARRITO — NAVIDAD DL LUXURY
+========================================================= */
+
+.modal-btn-carrito {
+    background: linear-gradient(135deg,
+            #a51d27 0%,
+            #17432b 55%,
+            #0b1c11 100%) !important;
+
+    color: #ffffff !important;
+    border: 1px solid #f1c875 !important;
+    border-radius: 10px !important;
+
+    font-weight: 800 !important;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.55),
+        0 0 12px rgba(18, 75, 42, 0.25);
+
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.modal-btn-carrito:hover {
+    background: linear-gradient(135deg,
+            #c52a35,
+            #17432b 60%,
+            #0b1c11) !important;
+
+    color: #ffffff !important;
+    border-color: #ffe3a0 !important;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 20px rgba(0, 0, 0, 0.65),
+        0 0 20px rgba(216, 181, 106, 0.4);
+}
+
+.modal-btn-carrito:active {
+    transform: scale(0.97);
+}
+
+/* =========================================================
+   DL LUXURY — NAVIDAD PROMO PREMIUM
+   Negro profundo · Verde pino · Rojo elegante · Dorado
+   Ubicación: debajo del menú y encima del slider
+========================================================= */
+
+/* CONTENEDOR PRINCIPAL */
+
+.navidad-logo-promo {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    width: calc(100% - 30px);
+    max-width: 650px;
+    min-height: 76px;
+    margin: 15px auto 18px;
+    padding: 12px 18px;
+
+    box-sizing: border-box;
+
+    background:
+        radial-gradient(ellipse at 50% 120%,
+            rgba(18, 75, 42, 0.30),
+            transparent 65%),
+        linear-gradient(135deg,
+            #080b08 0%,
+            #10251a 45%,
+            #080b08 100%);
+
+    border: 1px solid rgba(216, 181, 106, 0.85);
+    border-radius: 12px;
+
+    color: #f8e7c0;
+    font-family: 'Cinzel', Georgia, serif;
+    text-align: center;
+
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, 0.45),
+        0 0 12px rgba(18, 75, 42, 0.15),
+        inset 0 0 18px rgba(10, 45, 25, 0.10);
+
+    animation: navidadEntrada 0.7s ease both;
+}
+
+/* BORDE INTERIOR DORADO */
+
+.navidad-logo-promo::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+
+    border: 1px solid rgba(216, 181, 106, 0.20);
+    border-radius: 8px;
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* BRILLO AMBIENTAL */
+
+.navidad-logo-promo::after {
+    content: "";
+    position: absolute;
+
+    top: -70%;
+    left: -45%;
+
+    width: 35%;
+    height: 240%;
+
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 230, 178, 0.10),
+            transparent);
+
+    transform: rotate(25deg);
+    animation: navidadBrillo 6s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+/* ICONOS NAVIDEÑOS */
+
+.navidad-logo-promo .navidad-icon {
+    position: relative;
+    flex-shrink: 0;
+
+    color: #d8b56a;
+    font-size: 27px;
+
+    filter: drop-shadow(0 0 5px rgba(216, 181, 106, 0.25));
+
+    animation: navidadFantasma 3s ease-in-out infinite;
+}
+
+/* COLUMNA DE TEXTO */
+
+.navidad-logo-promo .navidad-promo-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 1px;
+    min-width: 0;
+}
+
+/* TEXTO SUPERIOR */
+
+.navidad-logo-promo .navidad-promo-label {
+    color: #e8d5b0;
+
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    line-height: 1.4;
+}
+
+/* TEXTO DESTACADO */
+
+.navidad-logo-promo strong {
+    display: block;
+
+    color: #d8b56a;
+
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: clamp(14px, 2.5vw, 21px);
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    line-height: 1.35;
+    white-space: nowrap;
+
+    text-shadow:
+        0 0 5px rgba(216, 181, 106, 0.35),
+        0 0 15px rgba(18, 75, 42, 0.18);
+}
+
+/* TEXTO NAVIDAD */
+
+.navidad-logo-promo .navidad-promo-subtitle {
+    color: #d8b56a;
+
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.5;
+}
+
+/* ENTRADA SUAVE */
+
+@keyframes navidadEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* REFLEJO DORADO */
+
+@keyframes navidadBrillo {
+
+    0%,
+    65% {
+        left: -45%;
+    }
+
+    100% {
+        left: 130%;
+    }
+}
+
+/* ICONO FLOTANTE */
+
+@keyframes navidadFantasma {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+/* EFECTO AL PASAR EL CURSOR */
+
+@media (hover: hover) {
+    .navidad-logo-promo:hover {
+        border-color: #f3d28b;
+
+        box-shadow:
+            0 6px 22px rgba(0, 0, 0, 0.55),
+            0 0 18px rgba(18, 75, 42, 0.22),
+            inset 0 0 20px rgba(10, 45, 25, 0.15);
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — TABLETS Y CELULARES
+========================================================= */
+
+@media (max-width: 600px) {
+    .navidad-logo-promo {
+        width: calc(100% - 22px);
+        min-height: 65px;
+
+        gap: 9px;
+        margin: 10px auto 13px;
+        padding: 10px 12px;
+
+        border-radius: 10px;
+    }
+
+    .navidad-logo-promo::before {
+        inset: 3px;
+        border-radius: 7px;
+    }
+
+    .navidad-logo-promo .navidad-icon {
+        font-size: 21px;
+    }
+
+    .navidad-logo-promo .navidad-promo-label {
+        font-size: 8px;
+        letter-spacing: 1.8px;
+    }
+
+    .navidad-logo-promo strong {
+        font-size: 15px;
+        letter-spacing: 0.5px;
+    }
+
+    .navidad-logo-promo .navidad-promo-subtitle {
+        font-size: 8px;
+        letter-spacing: 1.4px;
+    }
+}
+
+/* CELULARES PEQUEÑOS */
+
+@media (max-width: 380px) {
+    .navidad-logo-promo {
+        width: calc(100% - 16px);
+        min-height: 59px;
+
+        gap: 6px;
+        margin: 8px auto 11px;
+        padding: 8px 7px;
+    }
+
+    .navidad-logo-promo .navidad-icon {
+        font-size: 17px;
+    }
+
+    .navidad-logo-promo .navidad-promo-label {
+        font-size: 7px;
+        letter-spacing: 1.2px;
+    }
+
+    .navidad-logo-promo strong {
+        font-size: 13px;
+        letter-spacing: 0;
+    }
+
+    .navidad-logo-promo .navidad-promo-subtitle {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+}
+
+/* ACCESIBILIDAD: REDUCIR ANIMACIONES */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .navidad-logo-promo,
+    .navidad-logo-promo::after,
+    .navidad-logo-promo .navidad-icon {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =========================================================
+   FIN — DL LUXURY NAVIDAD PREMIUM
+========================================================= */
+
+
+
+
+/* =========================================================
+   DL LUXURY — NAVIDAD PREMIUM 2026
+   ROJO CEREZA · VINO · NEGRO · BLANCO NIEVE
+   Diseño elegante y equilibrado
+   Imágenes y estructura originales conservadas
+========================================================= */
+
+:root {
+    --navidad-negro: #171316;
+    --navidad-oscuro: #28171c;
+    --navidad-vino: #641b30;
+    --navidad-rojo: #c62845;
+    --navidad-rojo-claro: #e33d58;
+    --navidad-dorado: #c9a66b;
+    --navidad-dorado-claro: #ead8b8;
+    --navidad-blanco: #fffaf7;
+    --navidad-crema: #f8f0eb;
+    --navidad-texto: #302329;
+}
+
+/* =========================================================
+   1. FONDOS PRINCIPALES
+========================================================= */
+
+html,
+body,
+.app,
+.content {
+    background-color: #fffaf8 !important;
+    color: var(--navidad-texto);
+}
+
+body {
+    background-image:
+        radial-gradient(ellipse at top,
+            rgba(198, 40, 69, .07),
+            transparent 55%),
+        linear-gradient(180deg,
+            #fffaf8 0%,
+            #f9f1ed 55%,
+            #fffaf8 100%) !important;
+}
+
+/* =========================================================
+   2. SLIDER — SANTA1.JPEG
+========================================================= */
+
+.hero {
+    background-color: #35151f !important;
+
+    background-image:
+        linear-gradient(90deg,
+            rgba(28, 10, 17, .78) 0%,
+            rgba(65, 17, 34, .48) 48%,
+            rgba(28, 10, 17, .12) 100%),
+        url("santa1.jpeg") !important;
+
+    border: 1px solid rgba(201, 166, 107, .65) !important;
+    box-shadow: 0 12px 30px rgba(65, 20, 35, .13);
+}
+
+.hero-text h1 {
+    color: #fffaf7 !important;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, .35);
+}
+
+.hero-text h3,
+.hero-text p,
+.hero-text small {
+    color: #f8e9e6 !important;
+}
+
+.hero-btn,
+.hero-text button {
+    background: linear-gradient(135deg,
+            #d52d4c,
+            #8d1835) !important;
+
+    color: white !important;
+    border: 1px solid var(--navidad-dorado) !important;
+    box-shadow: 0 5px 14px rgba(100, 27, 48, .24);
+}
+
+.hero-btn:hover,
+.hero-text button:hover {
+    background: linear-gradient(135deg,
+            #ed4963,
+            #a51d3b) !important;
+
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(165, 29, 53, .3);
+}
+
+/* =========================================================
+   3. CATEGORÍAS — SANTA2.JPEG
+========================================================= */
+
+.categorias-section {
+    background-color: #fffaf7 !important;
+
+    background-image:
+        linear-gradient(180deg,
+            rgba(255, 250, 247, .76),
+            rgba(255, 247, 243, .84)),
+        url("santa2.jpeg") !important;
+
+    background-size: cover;
+    background-position: center;
+
+    border: 1px solid rgba(201, 166, 107, .35) !important;
+    box-shadow: 0 8px 24px rgba(70, 25, 40, .07);
+}
+
+.section-title h2 {
+    color: #681c32 !important;
+}
+
+.section-title a {
+    color: #a51d3b !important;
+}
+
+.category {
+    background: linear-gradient(145deg,
+            #ffffff,
+            #f8eceb) !important;
+
+    border: 1px solid rgba(165, 29, 53, .19) !important;
+
+    box-shadow:
+        0 5px 16px rgba(50, 15, 28, .08),
+        inset 0 1px 0 rgba(255, 255, 255, .9);
+}
+
+.category:hover {
+    background: linear-gradient(145deg,
+            #fff,
+            #f7e1e3) !important;
+
+    border-color: var(--navidad-dorado) !important;
+
+    box-shadow: 0 9px 22px rgba(100, 27, 48, .15);
+    transform: translateY(-3px);
+}
+
+.category span {
+    color: #4a202c !important;
+}
+
+.category span::after {
+    background: var(--navidad-rojo) !important;
+}
+
+.category.active {
+    background: linear-gradient(145deg,
+            #fff0f1,
+            #f8dfe3) !important;
+
+    border-color: var(--navidad-rojo) !important;
+    box-shadow: 0 0 0 2px rgba(198, 40, 69, .1);
+}
+
+/* =========================================================
+   4. OFERTAS — SANTA3.JPEG
+========================================================= */
+
+.ofertas-section {
+    background-color: #fffaf7 !important;
+
+    background-image:
+        linear-gradient(180deg,
+            rgba(255, 250, 247, .82),
+            rgba(250, 238, 235, .88)),
+        url("santa3.jpeg") !important;
+
+    background-size: cover;
+    background-position: center;
+
+    border: 1px solid rgba(201, 166, 107, .38) !important;
+    box-shadow: 0 8px 24px rgba(70, 25, 40, .07);
+}
+
+.ofertas-header span,
+.ofertas-header h2,
+.ofertas-header p {
+    color: #4a202c !important;
+}
+
+.ofertas-header a {
+    color: #a51d3b !important;
+}
+
+.ofertas-container .oferta-card {
+    background: linear-gradient(145deg,
+            #ffffff,
+            #f9eeee) !important;
+
+    color: #3c2029 !important;
+
+    border: 1px solid rgba(165, 29, 53, .2) !important;
+
+    box-shadow: 0 6px 18px rgba(50, 15, 28, .09);
+}
+
+.ofertas-container .oferta-card:hover {
+    border-color: var(--navidad-dorado) !important;
+    box-shadow: 0 10px 24px rgba(100, 27, 48, .14);
+    transform: translateY(-3px);
+}
+
+.oferta-imagen {
+    background: #f5e9e8 !important;
+}
+
+.oferta-descuento {
+    background: linear-gradient(135deg,
+            #e33d58,
+            #9e1837) !important;
+
+    color: white !important;
+    border: 1px solid var(--navidad-dorado) !important;
+    box-shadow: 0 3px 10px rgba(100, 27, 48, .2);
+}
+
+/* =========================================================
+   5. MODALES — BLANCO, VINO Y DETALLES DORADOS
+========================================================= */
+
+.modal-content,
+.modal-container,
+.modal-dialog,
+.popup-content,
+.contenido-modal,
+.modal-box {
+    background:
+        radial-gradient(ellipse at top right,
+            rgba(198, 40, 69, .055),
+            transparent 48%),
+        linear-gradient(145deg,
+            #ffffff,
+            #fff7f4 70%,
+            #f8eeeb) !important;
+
+    color: #38242b !important;
+
+    border: 1px solid rgba(165, 29, 53, .22) !important;
+
+    box-shadow: 0 18px 50px rgba(40, 10, 22, .2);
+}
+
+.modal-content::before,
+.popup-content::before,
+.contenido-modal::before,
+.modal-box::before {
+    background: linear-gradient(90deg,
+            transparent,
+            #a51d35,
+            #c9a66b,
+            #a51d35,
+            transparent) !important;
+}
+
+.modal-header,
+.popup-header,
+.modal-titulo {
+    background: linear-gradient(135deg,
+            #7c1d38,
+            #421522) !important;
+
+    color: #fffaf7 !important;
+    border-color: rgba(201, 166, 107, .45) !important;
+}
+
+.modal-content h1,
+.modal-content h2,
+.modal-content h3,
+.modal-header h1,
+.modal-header h2,
+.modal-header h3,
+.popup-content h1,
+.popup-content h2,
+.popup-content h3 {
+    color: #6c1b34 !important;
+}
+
+/* Campos */
+
+.modal-content input,
+.modal-content select,
+.modal-content textarea,
+.popup-content input,
+.popup-content select,
+.popup-content textarea,
+.contenido-modal input,
+.contenido-modal select,
+.contenido-modal textarea {
+    background: #ffffff !important;
+    color: #38242b !important;
+    border: 1px solid #e3c9cc !important;
+}
+
+.modal-content input:focus,
+.modal-content select:focus,
+.modal-content textarea:focus,
+.popup-content input:focus,
+.popup-content select:focus,
+.popup-content textarea:focus {
+    border-color: #c62845 !important;
+    box-shadow: 0 0 0 3px rgba(198, 40, 69, .12) !important;
+}
+
+/* =========================================================
+   6. BOTÓN AGREGAR AL CARRITO
+========================================================= */
+
+.modal-btn-carrito {
+    background: linear-gradient(135deg,
+            #d52d4c,
+            #8d1835) !important;
+
+    color: #ffffff !important;
+    border: 1px solid var(--navidad-dorado) !important;
+    box-shadow: 0 5px 14px rgba(100, 27, 48, .17);
+}
+
+.modal-btn-carrito:hover {
+    background: linear-gradient(135deg,
+            #ed4963,
+            #a51d3b) !important;
+
+    color: white !important;
+    border-color: #d9bd8c !important;
+    box-shadow: 0 8px 22px rgba(165, 29, 53, .27) !important;
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   7. BANNER PROMOCIONAL
+========================================================= */
+
+.navidad-logo-promo {
+    background:
+        radial-gradient(ellipse at 50% 120%,
+            rgba(198, 40, 69, .18),
+            transparent 65%),
+        linear-gradient(135deg,
+            #fffaf7,
+            #f4e5e5 48%,
+            #fff8f1) !important;
+
+    border: 1px solid rgba(201, 166, 107, .75) !important;
+    color: #531a2b !important;
+
+    box-shadow: 0 8px 22px rgba(70, 25, 40, .09);
+}
+
+.navidad-logo-promo::before {
+    border-color: rgba(165, 29, 53, .18) !important;
+}
+
+.navidad-logo-promo .navidad-icon {
+    color: #a51d3b !important;
+    filter: drop-shadow(0 3px 5px rgba(165, 29, 53, .15));
+}
+
+.navidad-logo-promo .navidad-promo-label,
+.navidad-logo-promo strong,
+.navidad-logo-promo .navidad-promo-subtitle {
+    color: #641b30 !important;
+    text-shadow: none !important;
+}
+
+/* =========================================================
+   8. NIEVE NAVIDEÑA
+   Copos suaves para no saturar el diseño.
+========================================================= */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 300%;
+    pointer-events: none;
+    z-index: 9998;
+    display: block;
+}
+
+/* Copos pequeños */
+
+body::before {
+    opacity: .52;
+
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #ffffff 98%, transparent),
+        radial-gradient(2px 2px at 80px 120px, #ffffff 98%, transparent),
+        radial-gradient(3px 3px at 150px 70px, #ead8b8 98%, transparent),
+        radial-gradient(2px 2px at 230px 190px, #ffffff 98%, transparent),
+        radial-gradient(3px 3px at 310px 40px, #ffffff 98%, transparent),
+        radial-gradient(2px 2px at 390px 150px, #ead8b8 98%, transparent),
+        radial-gradient(2px 2px at 470px 90px, #ffffff 98%, transparent),
+        radial-gradient(3px 3px at 550px 220px, #ffffff 98%, transparent);
+
+    background-size: 600px 300px;
+
+    animation: dlNievePequena 18s linear infinite;
+}
+
+/* Copos grandes */
+
+body::after {
+    opacity: .35;
+
+    background-image:
+        radial-gradient(4px 4px at 100px 50px, #ffffff 98%, transparent),
+        radial-gradient(5px 5px at 250px 160px, #ead8b8 98%, transparent),
+        radial-gradient(3px 3px at 400px 90px, #ffffff 98%, transparent),
+        radial-gradient(5px 5px at 550px 220px, #ffffff 98%, transparent),
+        radial-gradient(4px 4px at 700px 130px, #ffffff 98%, transparent);
+
+    background-size: 800px 300px;
+
+    animation: dlNieveGrande 28s linear infinite;
+}
+
+@keyframes dlNievePequena {
+    from {
+        transform: translate3d(0, -30%, 0);
+    }
+
+    to {
+        transform: translate3d(35px, 30%, 0);
+    }
+}
+
+@keyframes dlNieveGrande {
+    from {
+        transform: translate3d(0, -30%, 0);
+    }
+
+    to {
+        transform: translate3d(-55px, 30%, 0);
+    }
+}
+
+/* =========================================================
+   9. DETALLES FINALES
+========================================================= */
+
+::selection {
+    background: #a51d3b;
+    color: #ffffff;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg,
+            #d52d4c,
+            #641b30) !important;
+}
+
+button,
+.btn {
+    transition: all .25s ease;
+}
+
+/* Ajustes móviles */
+
+@media (max-width: 600px) {
+    body::before {
+        opacity: .4;
+    }
+
+    body::after {
+        opacity: .25;
+    }
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body::before,
+    body::after {
+        animation: none !important;
+    }
+}
+
+/* =========================================================
+   FIN — DL LUXURY NAVIDAD PREMIUM 2026
+========================================================= */
