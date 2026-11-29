@@ -790,3 +790,64 @@ a {
     }
 
 }
+
+/* =========================================================
+   DL LUXURY - DESCUENTOS GORRAS
+========================================================= */
+
+.producto-precio-oferta {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 7px;
+    width: 100%;
+}
+
+.producto-precio-oferta .precio-original {
+    color: #888;
+    font-size: 12px;
+    text-decoration: line-through;
+    white-space: nowrap;
+}
+
+.producto-precio-oferta .precio-descuento {
+    color: #d8b56a;
+    font-size: 17px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.producto-etiqueta-descuento {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 4px 7px;
+    background: #080808;
+    color: #ffffff;
+    border: 1px solid #d8b56a;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+    .producto-precio-oferta {
+        gap: 5px;
+    }
+
+    .producto-precio-oferta .precio-original {
+        font-size: 10px;
+    }
+
+    .producto-precio-oferta .precio-descuento {
+        font-size: 15px;
+    }
+
+    .producto-etiqueta-descuento {
+        padding: 4px 6px;
+        font-size: 9px;
+    }
+}
