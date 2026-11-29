@@ -1,8 +1,28 @@
 /* =========================================================
-   DL LUXURY
-   CARRITO
-   CSS COMPLETO
+   DL LUXURY — CARRITO NAVIDAD PREMIUM
+   Fondo: santa6.jpeg
+   Colores: BLANCO · ROJO · VERDE · DORADO
+   Estructura original y responsive conservados
 ========================================================= */
+
+
+/* =========================================================
+   VARIABLES NAVIDEÑAS
+========================================================= */
+
+:root {
+    --navidad-rojo: #bd263b;
+    --navidad-rojo-oscuro: #941b2e;
+    --navidad-verde: #236442;
+    --navidad-verde-oscuro: #17452f;
+    --navidad-dorado: #c69a43;
+    --navidad-dorado-claro: #e2c77f;
+
+    --navidad-texto: #242821;
+    --navidad-gris: #777d75;
+    --navidad-borde: #e8e2d5;
+    --navidad-blanco: #ffffff;
+}
 
 
 /* =========================================================
@@ -17,12 +37,27 @@
 
 html {
     scroll-behavior: smooth;
+    background: #f7f5ee;
 }
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #f3f3f3;
-    color: #222;
+    color: var(--navidad-texto);
+    background-color: #f7f5ee;
+
+    background-image:
+        linear-gradient(180deg,
+            rgba(255, 255, 255, .38),
+            rgba(255, 255, 255, .70)),
+        url("santa6.jpeg");
+
+    background-size: 75% auto;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    min-height: 100vh;
+    position: relative;
 }
 
 
@@ -35,7 +70,9 @@ body {
     min-height: 100vh;
     max-width: 1200px;
     margin: 0 auto;
-    background: #fff;
+
+    background: rgba(255, 255, 255, .68);
+
     position: relative;
     overflow-x: hidden;
 }
@@ -48,34 +85,46 @@ body {
 .hearder {
     width: 100%;
     height: 75px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     padding: 0 30px;
-    background: #050505;
-    color: #fff;
+
+    background: rgba(255, 255, 255, .96);
+    color: var(--navidad-verde-oscuro);
+
     position: relative;
     z-index: 20;
+
+    border-bottom: 1px solid var(--navidad-borde);
+
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .05);
 }
 
 .carrito-volver {
     width: 42px;
     height: 42px;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #fff;
+
+    color: var(--navidad-verde);
     text-decoration: none;
+
     border-radius: 50%;
+
     transition:
-        background 0.25s ease,
-        color 0.25s ease,
-        transform 0.2s ease;
+        background .25s ease,
+        color .25s ease,
+        transform .2s ease;
 }
 
 .carrito-volver:hover {
-    background: #c69a2b;
-    color: #111;
+    background: var(--navidad-rojo);
+    color: #fff;
     transform: translateX(-2px);
 }
 
@@ -85,7 +134,9 @@ body {
 
 .carrito-header-titulo span {
     display: block;
-    color: #c69a2b;
+
+    color: var(--navidad-rojo);
+
     font-size: 9px;
     font-weight: 800;
     letter-spacing: 3px;
@@ -93,7 +144,9 @@ body {
 
 .carrito-header-titulo h1 {
     margin-top: 3px;
-    color: #fff;
+
+    color: var(--navidad-verde-oscuro);
+
     font-size: 18px;
     font-weight: 800;
 }
@@ -101,10 +154,12 @@ body {
 .carrito-header-icono {
     width: 42px;
     height: 42px;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #c69a2b;
+
+    color: var(--navidad-rojo);
     font-size: 18px;
 }
 
@@ -116,6 +171,7 @@ body {
 .content {
     width: 100%;
     padding: 35px 45px 110px;
+    background: transparent;
 }
 
 
@@ -125,9 +181,11 @@ body {
 
 .carrito-intro {
     width: 100%;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     gap: 30px;
     margin-bottom: 30px;
 }
@@ -135,21 +193,28 @@ body {
 .carrito-label {
     display: inline-block;
     margin-bottom: 8px;
-    color: #c69a2b;
+
+    color: var(--navidad-rojo);
+
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 2px;
 }
 
 .carrito-intro h2 {
-    color: #111;
+    color: var(--navidad-verde-oscuro);
+
     font-size: 32px;
     font-weight: 800;
+
+    text-shadow: none;
 }
 
 .carrito-intro p {
     margin-top: 8px;
-    color: #777;
+
+    color: var(--navidad-gris);
+
     font-size: 14px;
     line-height: 1.5;
 }
@@ -162,31 +227,35 @@ body {
 .carrito-contador {
     min-width: 85px;
     height: 85px;
+
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
+
     gap: 2px;
-    border: 1px solid #e5e5e5;
+
+    border: 1px solid var(--navidad-borde);
     border-radius: 14px;
-    background: #fff;
-    box-shadow:
-        0 5px 18px rgba(0, 0, 0, 0.05);
+
+    background: rgba(255, 255, 255, .96);
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .06);
 }
 
 .carrito-contador i {
-    color: #c69a2b;
+    color: var(--navidad-rojo);
     font-size: 19px;
 }
 
 .carrito-contador strong {
-    color: #111;
+    color: var(--navidad-verde-oscuro);
     font-size: 17px;
     font-weight: 900;
 }
 
 .carrito-contador span {
-    color: #888;
+    color: var(--navidad-gris);
     font-size: 9px;
 }
 
@@ -197,8 +266,10 @@ body {
 
 .carrito-layout {
     width: 100%;
+
     display: grid;
     grid-template-columns: minmax(0, 1fr) 330px;
+
     gap: 25px;
     align-items: start;
 }
@@ -221,17 +292,20 @@ body {
 .carrito-barra {
     width: 100%;
     min-height: 55px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     gap: 15px;
     padding: 12px 0;
-    border-top: 1px solid #eee;
-    border-bottom: 1px solid #eee;
+
+    border-top: 1px solid var(--navidad-borde);
+    border-bottom: 1px solid var(--navidad-borde);
 }
 
 .carrito-barra strong {
-    color: #333;
+    color: var(--navidad-verde-oscuro);
     font-size: 13px;
 }
 
@@ -244,25 +318,31 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+
     gap: 7px;
     min-height: 35px;
     padding: 0 13px;
-    border: 1px solid #ddd;
+
+    border: 1px solid #e5d8d5;
     border-radius: 7px;
+
     background: #fff;
-    color: #666;
+    color: var(--navidad-rojo);
+
     font-size: 11px;
     font-weight: 700;
+
     cursor: pointer;
+
     transition:
-        background 0.25s ease,
-        color 0.25s ease,
-        border-color 0.25s ease;
+        background .25s ease,
+        color .25s ease,
+        border-color .25s ease;
 }
 
 .btn-vaciar:hover {
-    background: #111;
-    border-color: #111;
+    background: var(--navidad-rojo);
+    border-color: var(--navidad-rojo);
     color: #fff;
 }
 
@@ -282,12 +362,17 @@ body {
 
 .carrito-item {
     width: 100%;
+
     display: grid;
     grid-template-columns: 100px minmax(0, 1fr) auto;
+
     gap: 15px;
     align-items: center;
+
     padding: 18px 0;
-    border-bottom: 1px solid #eeeeee;
+
+    border-bottom: 1px solid var(--navidad-borde);
+    background: transparent;
 }
 
 
@@ -298,14 +383,19 @@ body {
 .carrito-item-imagen {
     width: 100px;
     height: 100px;
+
     overflow: hidden;
+
     border-radius: 10px;
-    background: #f5f5f5;
+
+    background: #f8f7f2;
+    border: 1px solid var(--navidad-borde);
 }
 
 .carrito-item-imagen img {
     width: 100%;
     height: 100%;
+
     display: block;
     object-fit: contain;
 }
@@ -322,7 +412,9 @@ body {
 .carrito-item-categoria {
     display: block;
     margin-bottom: 5px;
-    color: #c69a2b;
+
+    color: var(--navidad-verde);
+
     font-size: 9px;
     font-weight: 800;
     letter-spacing: 1px;
@@ -331,7 +423,9 @@ body {
 
 .carrito-item-info h3 {
     margin: 0;
-    color: #111;
+
+    color: #20251f;
+
     font-size: 15px;
     font-weight: 800;
     line-height: 1.3;
@@ -339,19 +433,25 @@ body {
 
 .carrito-item-descripcion {
     margin-top: 5px;
-    color: #888;
+
+    color: var(--navidad-gris);
+
     font-size: 11px;
     line-height: 1.5;
+
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
+
     overflow: hidden;
 }
 
 .carrito-item-precio {
     display: block;
     margin-top: 8px;
-    color: #111;
+
+    color: var(--navidad-rojo);
+
     font-size: 14px;
     font-weight: 900;
 }
@@ -374,10 +474,13 @@ body {
 
 .cantidad-control {
     height: 36px;
+
     display: flex;
     align-items: center;
-    border: 1px solid #ddd;
+
+    border: 1px solid var(--navidad-borde);
     border-radius: 8px;
+
     overflow: hidden;
     background: #fff;
 }
@@ -385,28 +488,36 @@ body {
 .cantidad-btn {
     width: 32px;
     height: 100%;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     border: none;
-    background: #fff;
-    color: #333;
+
+    background: #f8f6ef;
+    color: var(--navidad-verde-oscuro);
+
     font-size: 12px;
     cursor: pointer;
+
     transition:
-        background 0.2s ease,
-        color 0.2s ease;
+        background .2s ease,
+        color .2s ease;
 }
 
 .cantidad-btn:hover {
-    background: #111;
+    background: var(--navidad-rojo);
     color: #fff;
 }
 
 .cantidad-numero {
     min-width: 30px;
+
     text-align: center;
-    color: #111;
+
+    color: var(--navidad-texto);
+
     font-size: 12px;
     font-weight: 800;
 }
@@ -422,7 +533,7 @@ body {
 }
 
 .carrito-item-total strong {
-    color: #111;
+    color: var(--navidad-verde-oscuro);
     font-size: 15px;
     font-weight: 900;
 }
@@ -435,23 +546,31 @@ body {
 .btn-eliminar-item {
     width: 34px;
     height: 34px;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    border: none;
+
+    border: 1px solid #eee5e0;
     border-radius: 50%;
-    background: #f5f5f5;
-    color: #777;
+
+    background: rgba(255, 255, 255, .96);
+    color: var(--navidad-rojo);
+
     cursor: pointer;
+
     transition:
-        background 0.25s ease,
-        color 0.25s ease,
-        transform 0.2s ease;
+        background .25s ease,
+        color .25s ease,
+        border-color .25s ease,
+        transform .2s ease;
 }
 
 .btn-eliminar-item:hover {
-    background: #111;
+    background: var(--navidad-rojo);
+    border-color: var(--navidad-rojo);
     color: #fff;
+
     transform: scale(1.05);
 }
 
@@ -463,11 +582,14 @@ body {
 .carrito-resumen {
     width: 100%;
     padding: 25px;
-    border: 1px solid #e5e5e5;
+
+    border: 1px solid var(--navidad-borde);
     border-radius: 14px;
-    background: #fff;
-    box-shadow:
-        0 8px 25px rgba(0, 0, 0, 0.05);
+
+    background: rgba(255, 255, 255, .96);
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .06);
+
     position: sticky;
     top: 20px;
 }
@@ -475,14 +597,17 @@ body {
 .resumen-header span {
     display: block;
     margin-bottom: 5px;
-    color: #c69a2b;
+
+    color: var(--navidad-rojo);
+
     font-size: 9px;
     font-weight: 800;
     letter-spacing: 2px;
 }
 
 .resumen-header h2 {
-    color: #111;
+    color: var(--navidad-verde-oscuro);
+
     font-size: 22px;
     font-weight: 800;
 }
@@ -496,17 +621,18 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     gap: 15px;
     margin-top: 18px;
 }
 
 .resumen-linea span {
-    color: #777;
+    color: var(--navidad-gris);
     font-size: 12px;
 }
 
 .resumen-linea strong {
-    color: #111;
+    color: var(--navidad-texto);
     font-size: 12px;
     font-weight: 800;
 }
@@ -519,8 +645,10 @@ body {
 .resumen-separador {
     width: 100%;
     height: 1px;
+
     margin: 20px 0;
-    background: #eeeeee;
+
+    background: var(--navidad-borde);
 }
 
 
@@ -532,17 +660,20 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     gap: 15px;
 }
 
 .resumen-total span {
-    color: #111;
+    color: var(--navidad-verde-oscuro);
+
     font-size: 14px;
     font-weight: 800;
 }
 
 .resumen-total strong {
-    color: #111;
+    color: var(--navidad-rojo);
+
     font-size: 21px;
     font-weight: 900;
 }
@@ -555,38 +686,46 @@ body {
 .btn-finalizar {
     width: 100%;
     height: 50px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     gap: 9px;
     margin-top: 22px;
-    border: 1px solid #111;
+
+    border: 1px solid var(--navidad-rojo);
     border-radius: 9px;
-    background: #111;
+
+    background: var(--navidad-rojo);
     color: #fff;
+
     font-size: 13px;
     font-weight: 800;
+
     cursor: pointer;
+
     transition:
-        background 0.25s ease,
-        border-color 0.25s ease,
-        color 0.25s ease,
-        transform 0.2s ease;
+        background .25s ease,
+        border-color .25s ease,
+        color .25s ease,
+        transform .2s ease;
 }
 
 .btn-finalizar i {
-    color: #c69a2b;
+    color: var(--navidad-dorado-claro);
 }
 
 .btn-finalizar:hover {
-    background: #c69a2b;
-    border-color: #c69a2b;
-    color: #111;
+    background: var(--navidad-verde);
+    border-color: var(--navidad-verde);
+    color: #fff;
+
     transform: translateY(-2px);
 }
 
 .btn-finalizar:hover i {
-    color: #111;
+    color: #fff;
 }
 
 
@@ -596,7 +735,9 @@ body {
 
 .resumen-nota {
     margin-top: 13px;
-    color: #999;
+
+    color: var(--navidad-gris);
+
     font-size: 10px;
     line-height: 1.6;
     text-align: center;
@@ -609,33 +750,60 @@ body {
 
 .carrito-vacio {
     width: 100%;
+
     display: none;
     align-items: center;
     justify-content: center;
     flex-direction: column;
+
     padding: 75px 20px;
+
     text-align: center;
+
+    background: rgba(255, 255, 255, .90);
+
+    border: 1px solid var(--navidad-borde);
+    border-radius: 14px;
 }
 
 .carrito-vacio.visible {
     display: flex;
 }
 
+
+/* =========================================================
+   ICONO CARRITO VACÍO
+========================================================= */
+
 .carrito-vacio-icono {
     width: 80px;
     height: 80px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     margin-bottom: 20px;
+
+    border: 1px solid var(--navidad-borde);
     border-radius: 50%;
-    background: #f7f7f7;
-    color: #c69a2b;
+
+    background: #fff1f1;
+    color: var(--navidad-rojo);
+
     font-size: 28px;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .06);
 }
 
+
+/* =========================================================
+   TEXTO CARRITO VACÍO
+========================================================= */
+
 .carrito-vacio h3 {
-    color: #111;
+    color: var(--navidad-verde-oscuro);
+
     font-size: 21px;
     font-weight: 800;
 }
@@ -643,76 +811,105 @@ body {
 .carrito-vacio p {
     max-width: 400px;
     margin-top: 9px;
-    color: #777;
+
+    color: var(--navidad-gris);
+
     font-size: 13px;
     line-height: 1.6;
 }
 
+
+/* =========================================================
+   IR A TIENDA
+========================================================= */
+
 .btn-ir-tienda {
     height: 44px;
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
     gap: 8px;
     margin-top: 22px;
     padding: 0 20px;
+
+    border: 1px solid var(--navidad-rojo);
     border-radius: 8px;
-    background: #111;
+
+    background: var(--navidad-rojo);
     color: #fff;
+
     text-decoration: none;
+
     font-size: 12px;
     font-weight: 800;
+
     transition:
-        background 0.25s ease,
-        color 0.25s ease,
-        transform 0.2s ease;
+        background .25s ease,
+        color .25s ease,
+        transform .2s ease;
 }
 
 .btn-ir-tienda:hover {
-    background: #c69a2b;
-    color: #111;
+    background: var(--navidad-verde);
+    border-color: var(--navidad-verde);
+    color: #fff;
+
     transform: translateY(-2px);
 }
 
 
 /* =========================================================
    NAVEGACIÓN INFERIOR
+   BLANCA COMO FAVORITOS
 ========================================================= */
 
 .bottom-nav {
     width: 100%;
     height: 72px;
+
     display: flex;
     align-items: center;
     justify-content: space-around;
+
     position: fixed;
     bottom: 0;
     left: 50%;
+
     transform: translateX(-50%);
+
     max-width: 1200px;
     z-index: 100;
-    background: #050505;
-    border-top: 1px solid #202020;
-    box-shadow:
-        0 -5px 20px rgba(0, 0, 0, 0.12);
+
+    background: rgba(255, 255, 255, .98);
+
+    border-top: 1px solid var(--navidad-borde);
+
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, .08);
 }
 
 .nav-item {
     min-width: 70px;
     height: 100%;
+
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
+
     position: relative;
     gap: 5px;
-    color: #999;
+
+    color: #858b83;
+
     font-size: 10px;
     font-weight: 700;
     text-decoration: none;
+
     transition:
-        color 0.25s ease,
-        transform 0.2s ease;
+        color .25s ease,
+        transform .2s ease;
 }
 
 .nav-item i {
@@ -720,15 +917,15 @@ body {
 }
 
 .nav-item:hover {
-    color: #fff;
+    color: var(--navidad-rojo);
 }
 
 .nav-item.active {
-    color: #c69a2b;
+    color: var(--navidad-verde);
 }
 
 .nav-item:active {
-    transform: scale(0.95);
+    transform: scale(.95);
 }
 
 
@@ -743,16 +940,22 @@ body {
 .nav-item.cart b {
     min-width: 17px;
     height: 17px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     position: absolute;
     top: 10px;
     left: 50%;
+
     margin-left: 6px;
+
     border-radius: 50%;
-    background: #c69a2b;
-    color: #111;
+
+    background: var(--navidad-rojo);
+    color: #fff;
+
     font-size: 9px;
     font-weight: 800;
 }
@@ -760,6 +963,7 @@ body {
 
 /* =========================================================
    RESPONSIVE 900px
+   DIMENSIONES ORIGINALES CONSERVADAS
 ========================================================= */
 
 @media (max-width: 900px) {
@@ -786,6 +990,12 @@ body {
 
 @media (max-width: 800px) {
 
+    body {
+        background-size: 100% auto;
+        background-position: center top;
+        background-attachment: scroll;
+    }
+
     .carrito-layout {
         grid-template-columns: 1fr;
     }
@@ -802,6 +1012,13 @@ body {
 ========================================================= */
 
 @media (max-width: 600px) {
+
+    body {
+        background-size: 100% auto;
+        background-position: center top;
+        background-attachment: scroll;
+        background-repeat: no-repeat;
+    }
 
     .hearder {
         height: 68px;
@@ -881,6 +1098,11 @@ body {
 ========================================================= */
 
 @media (max-width: 420px) {
+
+    body {
+        background-size: 150% auto;
+        background-position: center top;
+    }
 
     .content {
         padding: 25px 14px 95px;
@@ -996,3 +1218,137 @@ body {
     }
 
 }
+
+
+/* =========================================================
+   SCROLLBAR NAVIDEÑA
+========================================================= */
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--navidad-verde) #f3f0e8;
+}
+
+*::-webkit-scrollbar {
+    width: 8px;
+}
+
+*::-webkit-scrollbar-track {
+    background: #f3f0e8;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: var(--navidad-verde);
+    border-radius: 10px;
+    border: 2px solid #f3f0e8;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: var(--navidad-rojo);
+}
+
+
+/* =========================================================
+   EFECTO DE NIEVE NAVIDEÑA
+========================================================= */
+
+body::after {
+    content: "";
+    position: fixed;
+    top: -100%;
+    left: 0;
+
+    width: 100%;
+    height: 300%;
+
+    pointer-events: none;
+    z-index: 9999;
+
+    background-image:
+        radial-gradient(3px 3px at 20px 30px, rgba(255, 255, 255, .95) 98%, transparent),
+        radial-gradient(2px 2px at 80px 120px, rgba(255, 255, 255, .95) 98%, transparent),
+        radial-gradient(3px 3px at 150px 80px, rgba(255, 255, 255, .95) 98%, transparent),
+        radial-gradient(2px 2px at 220px 180px, rgba(255, 255, 255, .95) 98%, transparent),
+        radial-gradient(4px 4px at 280px 40px, rgba(255, 255, 255, .95) 98%, transparent),
+        radial-gradient(2px 2px at 350px 150px, rgba(255, 255, 255, .95) 98%, transparent),
+        radial-gradient(3px 3px at 420px 90px, rgba(255, 255, 255, .95) 98%, transparent);
+
+    background-size: 450px 250px;
+    background-repeat: repeat;
+
+    animation: nieveCayendo 12s linear infinite;
+    opacity: .85;
+}
+
+@keyframes nieveCayendo {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(250px);
+    }
+}
+
+
+/* =========================================================
+   SEGUNDA CAPA DE NIEVE
+========================================================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    top: -100%;
+    left: 0;
+
+    width: 100%;
+    height: 300%;
+
+    pointer-events: none;
+    z-index: 9998;
+
+    background-image:
+        radial-gradient(2px 2px at 40px 60px, rgba(255, 255, 255, .95) 98%, transparent),
+        radial-gradient(2px 2px at 180px 130px, rgba(255, 255, 255, .95) 98%, transparent),
+        radial-gradient(1px 1px at 300px 40px, rgba(255, 255, 255, .95) 98%, transparent),
+        radial-gradient(2px 2px at 390px 190px, rgba(255, 255, 255, .95) 98%, transparent);
+
+    background-size: 420px 220px;
+    background-repeat: repeat;
+
+    animation: nieveCayendoRapida 8s linear infinite;
+    opacity: .65;
+}
+
+@keyframes nieveCayendoRapida {
+    from {
+        transform: translateY(0) translateX(0);
+    }
+
+    to {
+        transform: translateY(220px) translateX(35px);
+    }
+}
+
+
+/* =========================================================
+   MOVIMIENTO REDUCIDO
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+}
+
+
+/* =========================================================
+   FIN — DL LUXURY CARRITO NAVIDAD PREMIUM
+========================================================= */
