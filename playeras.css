@@ -1,20 +1,47 @@
 /* =========================================================
    DL LUXURY - PLAYERAS
-   TIENDA / VENTAS
+   NAVIDAD PREMIUM
+   Fondo: santa4.jpeg
 
-   DISEÑO:
-   - Tarjetas compactas
-   - Botón negro
-   - Botón dorado al pasar mouse / presionar
-   - Corazón negro
-   - Corazón rojo al marcar
+   - Estética navideña elegante
+   - Negro, rojo vino, blanco nieve y dorado
+   - Imagen de fondo conservada
+   - Nieve blanca cayendo
+   - Tarjetas premium
+   - Botones rojo navideño
+   - Corazones favoritos
    - Menú inferior uniforme
+   - Responsive para móviles
 ========================================================= */
 
 
 /* =========================================================
    CONFIGURACIÓN GENERAL
 ========================================================= */
+:root {
+    --navidad-negro: #080609;
+    --navidad-superficie: #14090d;
+    --navidad-superficie-2: #210b12;
+
+    /* ROJO NAVIDEÑO BRILLANTE */
+    --navidad-rojo: #ed1238;
+    --navidad-rojo-brillante: #ff1744;
+    --navidad-rojo-oscuro: #a80025;
+
+    /* DORADO FESTIVO */
+    --navidad-dorado: #f4c542;
+    --navidad-dorado-claro: #ffe8a3;
+
+    /* NIEVE */
+    --navidad-blanco: #ffffff;
+    --navidad-nieve: #eaf6ff;
+
+    --navidad-texto: #fffafa;
+    --navidad-texto-secundario: #d0c1c5;
+
+    --navidad-borde: rgba(255, 23, 68, 0.38);
+    --navidad-brillo: rgba(255, 23, 68, 0.30);
+}
 
 * {
     margin: 0;
@@ -26,15 +53,96 @@ html {
     scroll-behavior: smooth;
     max-width: 100%;
     overflow-x: hidden;
+    background: var(--navidad-negro);
 }
 
 body {
+    position: relative;
+    isolation: isolate;
+
     font-family: Arial, Helvetica, sans-serif;
-    background: #f3f3f3;
-    color: #111;
+
+    background-color: var(--navidad-negro);
+
+    background-image:
+        linear-gradient(180deg,
+            rgba(5, 6, 9, 0.43) 0%,
+            rgba(6, 7, 10, 0.62) 45%,
+            rgba(5, 6, 9, 0.86) 100%),
+        url("santa4.jpeg");
+
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color: var(--navidad-texto);
+
     min-height: 100vh;
     max-width: 100%;
     overflow-x: hidden;
+}
+
+/* CAPA DE AMBIENTE NAVIDEÑO */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(ellipse at 12% 15%,
+            rgba(157, 20, 43, 0.19),
+            transparent 38%),
+        radial-gradient(ellipse at 88% 35%,
+            rgba(216, 181, 106, 0.10),
+            transparent 40%),
+        linear-gradient(90deg,
+            rgba(0, 0, 0, 0.15),
+            transparent 40%,
+            rgba(0, 0, 0, 0.15));
+}
+
+/* NIEVE BLANCA CAYENDO */
+
+body::after {
+    content: "";
+
+    position: fixed;
+    inset: -100px 0 0;
+
+    z-index: 8000;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(3px 3px at 20px 30px, #fff 98%, transparent),
+        radial-gradient(2px 2px at 80px 120px, #fff 98%, transparent),
+        radial-gradient(3px 3px at 150px 70px, #f4f8ff 98%, transparent),
+        radial-gradient(2px 2px at 220px 180px, #fff 98%, transparent),
+        radial-gradient(4px 4px at 300px 40px, #fff 98%, transparent),
+        radial-gradient(2px 2px at 380px 150px, #eaf3ff 98%, transparent),
+        radial-gradient(3px 3px at 450px 90px, #fff 98%, transparent),
+        radial-gradient(2px 2px at 520px 210px, #fff 98%, transparent);
+
+    background-size: 550px 250px;
+
+    opacity: 0.72;
+
+    animation: nieveNavidena 13s linear infinite;
+}
+
+@keyframes nieveNavidena {
+    0% {
+        transform: translate3d(0, -100px, 0);
+    }
+
+    100% {
+        transform: translate3d(-35px, 100vh, 0);
+    }
 }
 
 body.modal-abierto {
@@ -47,11 +155,19 @@ body.modal-abierto {
 ========================================================= */
 
 .app {
+    position: relative;
+
     width: 100%;
     max-width: 1200px;
     min-height: 100vh;
+
     margin: 0 auto;
-    background: #fff;
+
+    background: rgba(8, 9, 12, 0.34);
+
+    box-shadow:
+        0 0 60px rgba(0, 0, 0, 0.38),
+        0 0 100px rgba(143, 16, 37, 0.08);
 }
 
 
@@ -60,7 +176,10 @@ body.modal-abierto {
 ========================================================= */
 
 .tienda {
+    position: relative;
+
     width: 100%;
+
     padding: 30px 40px 105px;
 }
 
@@ -76,17 +195,25 @@ body.modal-abierto {
 
 .tienda-header h1 {
     margin: 0 0 7px;
+
     font-size: 34px;
     font-weight: 800;
     line-height: 1.15;
-    color: #111;
+
+    color: #fff;
+
+    text-shadow:
+        0 0 8px rgba(216, 181, 106, 0.30),
+        0 0 24px rgba(143, 16, 37, 0.25);
 }
 
 .tienda-header p {
     margin: 0;
+
     font-size: 14px;
     line-height: 1.5;
-    color: #777;
+
+    color: #d1c9c7;
 }
 
 
@@ -98,6 +225,7 @@ body.modal-abierto {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+
     width: 100%;
     margin-bottom: 18px;
 }
@@ -108,9 +236,10 @@ body.modal-abierto {
     justify-content: center;
     gap: 7px;
 
-    border: 1px solid #ddd;
-    background: #fff;
-    color: #333;
+    border: 1px solid rgba(216, 181, 106, 0.30);
+
+    background: rgba(13, 13, 16, 0.90);
+    color: #d5ceca;
 
     padding: 9px 17px;
     border-radius: 9px;
@@ -126,7 +255,8 @@ body.modal-abierto {
         background 0.2s ease,
         border-color 0.2s ease,
         color 0.2s ease,
-        transform 0.15s ease;
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
 }
 
 .genero-btn i {
@@ -134,8 +264,12 @@ body.modal-abierto {
 }
 
 .genero-btn:hover {
-    border-color: #111;
-    color: #111;
+    border-color: var(--navidad-dorado);
+
+    background: rgba(100, 12, 30, 0.80);
+    color: #fff;
+
+    box-shadow: 0 0 12px rgba(216, 181, 106, 0.15);
 }
 
 .genero-btn:active {
@@ -143,9 +277,14 @@ body.modal-abierto {
 }
 
 .genero-btn.active {
-    background: #050505;
-    border-color: #050505;
+    background: linear-gradient(135deg, #640d20, #a31932);
+
+    border-color: var(--navidad-dorado);
     color: #fff;
+
+    box-shadow:
+        0 0 12px rgba(180, 20, 48, 0.24),
+        inset 0 0 10px rgba(255, 255, 255, 0.04);
 }
 
 
@@ -155,19 +294,22 @@ body.modal-abierto {
 
 .buscador-tienda {
     position: relative;
+
     width: 100%;
     margin-bottom: 16px;
 }
 
 .buscador-tienda i {
     position: absolute;
+
     top: 50%;
     left: 16px;
+
     z-index: 2;
 
     transform: translateY(-50%);
 
-    color: #999;
+    color: var(--navidad-dorado);
     font-size: 13px;
 
     pointer-events: none;
@@ -181,29 +323,35 @@ body.modal-abierto {
 
     padding: 0 16px 0 42px;
 
-    border: 1px solid #ddd;
+    border: 1px solid rgba(216, 181, 106, 0.32);
     border-radius: 9px;
 
     outline: none;
 
-    background: #fff;
-    color: #111;
+    background: rgba(12, 12, 15, 0.95);
+    color: #fff;
 
     font-family: inherit;
     font-size: 13px;
 
     transition:
         border-color 0.2s ease,
-        box-shadow 0.2s ease;
+        box-shadow 0.2s ease,
+        background 0.2s ease;
 }
 
 .buscador-tienda input:focus {
-    border-color: #111;
-    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+    border-color: var(--navidad-dorado);
+
+    background: rgba(15, 13, 16, 0.98);
+
+    box-shadow:
+        0 0 0 2px rgba(216, 181, 106, 0.10),
+        0 0 18px rgba(143, 16, 37, 0.16);
 }
 
 .buscador-tienda input::placeholder {
-    color: #999;
+    color: #a69b9b;
 }
 
 
@@ -226,24 +374,33 @@ body.modal-abierto {
 
     padding: 0 13px;
 
-    border: 1px solid #ddd;
+    border: 1px solid rgba(216, 181, 106, 0.32);
     border-radius: 9px;
 
     outline: none;
 
-    background: #fff;
-    color: #222;
+    background: #100f12;
+    color: #f1e9e5;
 
     font-family: inherit;
     font-size: 13px;
 
     cursor: pointer;
 
-    transition: border-color 0.2s ease;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .tienda-controles select:focus {
-    border-color: #111;
+    border-color: var(--navidad-dorado);
+
+    box-shadow: 0 0 12px rgba(216, 181, 106, 0.15);
+}
+
+.tienda-controles select option {
+    background: #100f12;
+    color: #f5f2f0;
 }
 
 
@@ -254,8 +411,7 @@ body.modal-abierto {
 .productos-tienda {
     display: grid;
 
-    grid-template-columns:
-        repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 
     gap: 16px;
 
@@ -275,10 +431,14 @@ body.modal-abierto {
 
     overflow: hidden;
 
-    border: 1px solid #e5e5e5;
+    border: 1px solid var(--navidad-borde);
     border-radius: 12px;
 
-    background: #fff;
+    background: rgba(13, 13, 16, 0.96);
+
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, 0.38),
+        inset 0 0 20px rgba(216, 181, 106, 0.035);
 
     transition:
         transform 0.25s ease,
@@ -289,10 +449,11 @@ body.modal-abierto {
 .producto-card:hover {
     transform: translateY(-3px);
 
-    border-color: #ddd;
+    border-color: rgba(216, 181, 106, 0.70);
 
     box-shadow:
-        0 8px 22px rgba(0, 0, 0, 0.08);
+        0 9px 25px rgba(0, 0, 0, 0.52),
+        0 0 18px rgba(143, 16, 37, 0.20);
 }
 
 
@@ -308,7 +469,22 @@ body.modal-abierto {
 
     overflow: hidden;
 
-    background: #f7f7f7;
+    background: #151418;
+}
+
+.producto-imagen-container::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(180deg,
+            rgba(0, 0, 0, 0.04),
+            transparent 45%,
+            rgba(0, 0, 0, 0.22));
 }
 
 .producto-imagen {
@@ -330,8 +506,6 @@ body.modal-abierto {
 
 /* =========================================================
    CORAZÓN FAVORITO
-   NORMAL = NEGRO
-   MARCADO = ROJO
 ========================================================= */
 
 .btn-favorito {
@@ -349,28 +523,33 @@ body.modal-abierto {
     width: 34px;
     height: 34px;
 
-    border: none;
+    border: 1px solid rgba(216, 181, 106, 0.48);
     border-radius: 50%;
 
-    background: rgba(255, 255, 255, 0.96);
-    color: #050505;
+    background: rgba(10, 10, 13, 0.94);
+    color: #eee;
 
     font-size: 15px;
 
     cursor: pointer;
 
-    box-shadow:
-        0 2px 8px rgba(0, 0, 0, 0.10);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
 
     transition:
         transform 0.2s ease,
         color 0.2s ease,
-        background 0.2s ease;
+        background 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .btn-favorito:hover {
     transform: scale(1.08);
-    color: #050505;
+
+    color: #ff3658;
+
+    background: #260b13;
+
+    box-shadow: 0 0 12px rgba(220, 0, 45, 0.22);
 }
 
 .btn-favorito:active {
@@ -378,11 +557,15 @@ body.modal-abierto {
 }
 
 .btn-favorito.favorito-activo {
-    color: #e00000;
+    color: #ff3658;
+
+    background: rgba(75, 7, 22, 0.97);
+
+    box-shadow: 0 0 13px rgba(230, 0, 45, 0.25);
 }
 
 .btn-favorito.favorito-activo:hover {
-    color: #e00000;
+    color: #ff7185;
 }
 
 .btn-favorito i {
@@ -397,6 +580,10 @@ body.modal-abierto {
 .producto-info {
     width: 100%;
     padding: 13px;
+
+    background: linear-gradient(180deg,
+            rgba(19, 18, 21, 0.98),
+            rgba(10, 10, 13, 0.99));
 }
 
 .producto-genero {
@@ -404,30 +591,32 @@ body.modal-abierto {
 
     margin-bottom: 6px;
 
-    color: #888;
+    color: var(--navidad-dorado);
 
     font-size: 9px;
     font-weight: 700;
 
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.7px;
 }
 
 .producto-nombre {
     margin: 0 0 6px;
 
-    color: #111;
+    color: #fff;
 
     font-size: 15px;
     font-weight: 700;
 
     line-height: 1.25;
+
+    overflow-wrap: anywhere;
 }
 
 .producto-descripcion {
     margin: 0 0 9px;
 
-    color: #777;
+    color: #bdb6b6;
 
     font-size: 11px;
     line-height: 1.4;
@@ -447,10 +636,12 @@ body.modal-abierto {
 .producto-precio {
     margin-bottom: 8px;
 
-    color: #111;
+    color: var(--navidad-dorado-claro);
 
     font-size: 18px;
     font-weight: 800;
+
+    text-shadow: 0 0 10px rgba(216, 181, 106, 0.15);
 }
 
 
@@ -466,23 +657,20 @@ body.modal-abierto {
 }
 
 .producto-stock.disponible {
-    color: #188038;
+    color: #9ed6ae;
 }
 
 .producto-stock.poco-stock {
-    color: #d97706;
+    color: #f2c77e;
 }
 
 .producto-stock.agotado {
-    color: #d00000;
+    color: #ff536c;
 }
 
 
 /* =========================================================
    BOTÓN COMPRAR
-   NORMAL = NEGRO
-   HOVER = DORADO
-   ACTIVE = DORADO
 ========================================================= */
 
 .btn-comprar {
@@ -491,10 +679,10 @@ body.modal-abierto {
     width: 100%;
     min-height: 38px;
 
-    border: none;
+    border: 1px solid #a91a36;
     border-radius: 8px;
 
-    background: #050505;
+    background: linear-gradient(135deg, #570b1b, #9e1530);
     color: #fff;
 
     font-family: inherit;
@@ -507,42 +695,44 @@ body.modal-abierto {
         background 0.2s ease,
         color 0.2s ease,
         transform 0.15s ease,
-        box-shadow 0.2s ease;
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
 }
 
 .btn-comprar:hover {
-    background: #d4af37;
-    color: #050505;
+    background: linear-gradient(135deg, #a81432, #d92748);
+
+    border-color: var(--navidad-dorado);
+    color: #fff;
 
     box-shadow:
-        0 5px 12px rgba(212, 175, 55, 0.30);
+        0 0 15px rgba(221, 0, 43, 0.30),
+        0 0 8px rgba(216, 181, 106, 0.12);
 }
 
 .btn-comprar:active {
-    background: #d4af37;
-    color: #050505;
+    background: #b51b38;
+    color: #fff;
 
     transform: scale(0.97);
 
-    box-shadow:
-        0 3px 8px rgba(212, 175, 55, 0.35);
+    box-shadow: 0 0 12px rgba(221, 0, 43, 0.28);
 }
 
 .btn-comprar:disabled {
-    background: #d5d5d5;
-    color: #888;
+    background: #302b30;
+    border-color: #51434a;
+    color: #958b90;
 
     cursor: not-allowed;
 
     transform: none;
-
     box-shadow: none;
 }
 
 
 /* =========================================================
    CLASES ANTIGUAS
-   COMPATIBILIDAD CON PRODUCTOS EXISTENTES
 ========================================================= */
 
 .producto-tienda {
@@ -553,10 +743,14 @@ body.modal-abierto {
 
     overflow: hidden;
 
-    border: 1px solid #e5e5e5;
+    border: 1px solid var(--navidad-borde);
     border-radius: 12px;
 
-    background: #fff;
+    background: rgba(13, 13, 16, 0.96);
+
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, 0.38),
+        inset 0 0 20px rgba(216, 181, 106, 0.035);
 
     transition:
         transform 0.25s ease,
@@ -567,11 +761,17 @@ body.modal-abierto {
 .producto-tienda:hover {
     transform: translateY(-3px);
 
-    border-color: #ddd;
+    border-color: rgba(216, 181, 106, 0.70);
 
     box-shadow:
-        0 8px 22px rgba(0, 0, 0, 0.08);
+        0 9px 25px rgba(0, 0, 0, 0.52),
+        0 0 18px rgba(143, 16, 37, 0.20);
 }
+
+
+/* =========================================================
+   IMAGEN ANTIGUA
+========================================================= */
 
 .producto-tienda-imagen {
     position: relative;
@@ -581,7 +781,21 @@ body.modal-abierto {
 
     overflow: hidden;
 
-    background: #f7f7f7;
+    background: #151418;
+}
+
+.producto-tienda-imagen::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    background: linear-gradient(180deg,
+            rgba(0, 0, 0, 0.04),
+            transparent 55%,
+            rgba(0, 0, 0, 0.22));
 }
 
 .producto-tienda-imagen img {
@@ -620,28 +834,33 @@ body.modal-abierto {
     width: 34px;
     height: 34px;
 
-    border: none;
+    border: 1px solid rgba(216, 181, 106, 0.48);
     border-radius: 50%;
 
-    background: rgba(255, 255, 255, 0.96);
-    color: #050505;
+    background: rgba(10, 10, 13, 0.94);
+    color: #eee;
 
     font-size: 15px;
 
     cursor: pointer;
 
-    box-shadow:
-        0 2px 8px rgba(0, 0, 0, 0.10);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
 
     transition:
         transform 0.2s ease,
         color 0.2s ease,
-        background 0.2s ease;
+        background 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .producto-favorito:hover {
     transform: scale(1.08);
-    color: #050505;
+
+    color: #ff3658;
+
+    background: #260b13;
+
+    box-shadow: 0 0 12px rgba(220, 0, 45, 0.22);
 }
 
 .producto-favorito:active {
@@ -649,11 +868,15 @@ body.modal-abierto {
 }
 
 .producto-favorito.favorito-activo {
-    color: #e00000;
+    color: #ff3658;
+
+    background: rgba(75, 7, 22, 0.97);
+
+    box-shadow: 0 0 13px rgba(230, 0, 45, 0.25);
 }
 
 .producto-favorito.favorito-activo:hover {
-    color: #e00000;
+    color: #ff7185;
 }
 
 
@@ -664,21 +887,27 @@ body.modal-abierto {
 .producto-tienda-info {
     width: 100%;
     padding: 13px;
+
+    background: linear-gradient(180deg,
+            rgba(19, 18, 21, 0.98),
+            rgba(10, 10, 13, 0.99));
 }
 
 .producto-tienda-info h3 {
     margin: 0 0 6px;
 
-    color: #111;
+    color: #fff;
 
     font-size: 15px;
     font-weight: 700;
 
     line-height: 1.25;
+
+    overflow-wrap: anywhere;
 }
 
 .producto-tienda-precio {
-    color: #111;
+    color: var(--navidad-dorado-claro);
 
     font-size: 18px;
     font-weight: 800;
@@ -693,7 +922,7 @@ body.modal-abierto {
 }
 
 .producto-tienda-precio-anterior {
-    color: #999;
+    color: #a69c9c;
 
     font-size: 12px;
 
@@ -701,7 +930,7 @@ body.modal-abierto {
 }
 
 .producto-tienda-precio-final {
-    color: #111;
+    color: var(--navidad-dorado-claro);
 
     font-size: 18px;
     font-weight: 800;
@@ -712,9 +941,10 @@ body.modal-abierto {
 
     padding: 4px 6px;
 
+    border: 1px solid rgba(216, 181, 106, 0.42);
     border-radius: 5px;
 
-    background: #111;
+    background: #761126;
     color: #fff;
 
     font-size: 9px;
@@ -732,10 +962,10 @@ body.modal-abierto {
     width: 100%;
     min-height: 38px;
 
-    border: none;
+    border: 1px solid #a91a36;
     border-radius: 8px;
 
-    background: #050505;
+    background: linear-gradient(135deg, #570b1b, #9e1530);
     color: #fff;
 
     font-family: inherit;
@@ -748,32 +978,34 @@ body.modal-abierto {
         background 0.2s ease,
         color 0.2s ease,
         transform 0.15s ease,
-        box-shadow 0.2s ease;
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
 }
 
 .btn-agregar-carrito:hover {
-    background: #d4af37;
-    color: #050505;
+    background: linear-gradient(135deg, #a81432, #d92748);
 
-    box-shadow:
-        0 5px 12px rgba(212, 175, 55, 0.30);
+    border-color: var(--navidad-dorado);
+    color: #fff;
+
+    box-shadow: 0 0 15px rgba(221, 0, 43, 0.30);
 }
 
 .btn-agregar-carrito:active {
-    background: #d4af37;
-    color: #050505;
+    background: #b51b38;
+    color: #fff;
 
     transform: scale(0.97);
 }
 
 .btn-agregar-carrito:disabled {
-    background: #d5d5d5;
-    color: #888;
+    background: #302b30;
+    border-color: #51434a;
+    color: #958b90;
 
     cursor: not-allowed;
 
     transform: none;
-
     box-shadow: none;
 }
 
@@ -791,7 +1023,7 @@ body.modal-abierto {
 
     text-align: center;
 
-    color: #777;
+    color: #bdb6b6;
 }
 
 .sin-resultados i {
@@ -799,21 +1031,23 @@ body.modal-abierto {
 
     margin-bottom: 13px;
 
-    color: #bbb;
+    color: var(--navidad-dorado);
 
     font-size: 38px;
+
+    text-shadow: 0 0 15px rgba(216, 181, 106, 0.24);
 }
 
 .sin-resultados h3 {
     margin-bottom: 6px;
 
-    color: #333;
+    color: #fff;
 
     font-size: 17px;
 }
 
 .sin-resultados p {
-    color: #777;
+    color: #bdb6b6;
 
     font-size: 13px;
 }
@@ -839,7 +1073,13 @@ body.modal-abierto {
 
     padding: 20px;
 
-    background: rgba(0, 0, 0, 0.72);
+    background:
+        radial-gradient(ellipse at center,
+            rgba(116, 12, 34, 0.22),
+            transparent 65%),
+        rgba(0, 0, 0, 0.88);
+
+    backdrop-filter: blur(5px);
 }
 
 .modal-producto.activo {
@@ -859,12 +1099,14 @@ body.modal-abierto {
 
     overflow: hidden;
 
+    border: 1px solid rgba(216, 181, 106, 0.48);
     border-radius: 18px;
 
-    background: #fff;
+    background: #111014;
 
     box-shadow:
-        0 20px 60px rgba(0, 0, 0, 0.30);
+        0 20px 60px rgba(0, 0, 0, 0.7),
+        0 0 35px rgba(143, 16, 37, 0.22);
 }
 
 
@@ -887,28 +1129,31 @@ body.modal-abierto {
     width: 40px;
     height: 40px;
 
-    border: none;
+    border: 1px solid rgba(216, 181, 106, 0.40);
     border-radius: 50%;
 
-    background: rgba(255, 255, 255, 0.95);
-    color: #111;
+    background: rgba(15, 13, 16, 0.96);
+    color: #f5f2f0;
 
     font-size: 18px;
 
     cursor: pointer;
 
-    box-shadow:
-        0 2px 10px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.38);
 
     transition:
         background 0.2s ease,
         color 0.2s ease,
-        transform 0.15s ease;
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
 }
 
 .modal-cerrar:hover {
-    background: #111;
+    background: #8f1025;
+    border-color: var(--navidad-dorado);
     color: #fff;
+
+    box-shadow: 0 0 14px rgba(216, 181, 106, 0.22);
 }
 
 .modal-cerrar:active {
@@ -927,7 +1172,7 @@ body.modal-abierto {
 
     overflow: hidden;
 
-    background: #f5f5f5;
+    background: #0c0b0e;
 }
 
 .modal-producto-imagen img {
@@ -951,6 +1196,12 @@ body.modal-abierto {
     padding: 50px 40px 40px;
 
     overflow-y: auto;
+
+    background:
+        radial-gradient(ellipse at top right,
+            rgba(143, 16, 37, 0.14),
+            transparent 60%),
+        #111014;
 }
 
 .modal-producto-categoria {
@@ -958,24 +1209,26 @@ body.modal-abierto {
 
     margin-bottom: 12px;
 
-    color: #777;
+    color: var(--navidad-dorado);
 
     font-size: 12px;
     font-weight: 700;
 
     text-transform: uppercase;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.8px;
 }
 
 .modal-producto-info h2 {
     margin: 0 0 18px;
 
-    color: #111;
+    color: #fff;
 
     font-size: 30px;
     font-weight: 800;
 
     line-height: 1.2;
+
+    text-shadow: 0 0 14px rgba(216, 181, 106, 0.16);
 }
 
 
@@ -994,7 +1247,7 @@ body.modal-abierto {
 }
 
 .modal-precio-original {
-    color: #999;
+    color: #a69c9c;
 
     font-size: 15px;
 
@@ -1002,18 +1255,21 @@ body.modal-abierto {
 }
 
 .modal-precio-final {
-    color: #111;
+    color: var(--navidad-dorado-claro);
 
     font-size: 28px;
     font-weight: 800;
+
+    text-shadow: 0 0 12px rgba(216, 181, 106, 0.18);
 }
 
 .modal-descuento {
     padding: 5px 8px;
 
+    border: 1px solid rgba(216, 181, 106, 0.42);
     border-radius: 5px;
 
-    background: #111;
+    background: #761126;
     color: #fff;
 
     font-size: 11px;
@@ -1028,7 +1284,7 @@ body.modal-abierto {
 .modal-producto-stock {
     margin-bottom: 20px;
 
-    color: #333;
+    color: #d3cecc;
 
     font-size: 14px;
     font-weight: 600;
@@ -1045,10 +1301,10 @@ body.modal-abierto {
     width: 100%;
     min-height: 48px;
 
-    border: none;
+    border: 1px solid #b51b38;
     border-radius: 10px;
 
-    background: #050505;
+    background: linear-gradient(135deg, #570b1b, #a71936);
     color: #fff;
 
     font-family: inherit;
@@ -1061,34 +1317,37 @@ body.modal-abierto {
         background 0.2s ease,
         color 0.2s ease,
         transform 0.15s ease,
-        box-shadow 0.2s ease;
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
 }
 
 .modal-btn-carrito:hover {
-    background: #d4af37;
-    color: #050505;
+    background: linear-gradient(135deg, #a81432, #d92748);
+
+    border-color: var(--navidad-dorado);
+    color: #fff;
 
     transform: translateY(-1px);
 
     box-shadow:
-        0 6px 15px rgba(212, 175, 55, 0.30);
+        0 0 18px rgba(221, 0, 43, 0.30);
 }
 
 .modal-btn-carrito:active {
-    background: #d4af37;
-    color: #050505;
+    background: #b51b38;
+    color: #fff;
 
     transform: scale(0.97);
 }
 
 .modal-btn-carrito:disabled {
-    background: #d5d5d5;
-    color: #888;
+    background: #302b30;
+    border-color: #51434a;
+    color: #958b90;
 
     cursor: not-allowed;
 
     transform: none;
-
     box-shadow: none;
 }
 
@@ -1105,11 +1364,11 @@ body.modal-abierto {
 
     margin-top: 10px;
 
-    border: 1px solid #ddd;
+    border: 1px solid rgba(216, 181, 106, 0.40);
     border-radius: 10px;
 
-    background: #fff;
-    color: #111;
+    background: rgba(17, 15, 18, 0.96);
+    color: #eee5ee;
 
     font-family: inherit;
     font-size: 14px;
@@ -1120,18 +1379,69 @@ body.modal-abierto {
     transition:
         border-color 0.2s ease,
         color 0.2s ease,
-        background 0.2s ease;
+        background 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .modal-btn-favorito:hover {
-    border-color: #111;
-    color: #e00000;
+    border-color: #d92748;
+
+    background: #280b14;
+    color: #ff7185;
+
+    box-shadow: 0 0 12px rgba(190, 0, 40, 0.15);
+}
+
+
+/* =========================================================
+   DESCRIPCIÓN DEL PRODUCTO - MODAL
+========================================================= */
+
+.modal-producto-descripcion {
+    width: 100%;
+
+    margin: 0 0 22px;
+    padding: 15px 16px;
+
+    border: 1px solid rgba(216, 181, 106, 0.27);
+    border-radius: 10px;
+
+    background: rgba(24, 21, 24, 0.96);
+    color: #d0c7c7;
+
+    font-size: 14px;
+    line-height: 1.7;
+    font-weight: 400;
+}
+
+.modal-producto-descripcion-titulo {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--navidad-dorado-claro);
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.modal-producto-descripcion p {
+    margin: 0;
+
+    color: #d0c7c7;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.modal-producto-descripcion.sin-descripcion {
+    color: #a69c9c;
+    font-style: italic;
 }
 
 
 /* =========================================================
    BOTTOM NAV
-   MENÚ INFERIOR UNIFORME
 ========================================================= */
 
 .bottom-nav {
@@ -1152,10 +1462,16 @@ body.modal-abierto {
 
     transform: translateX(-50%);
 
-    background: #050505;
+    border-top: 1px solid rgba(216, 181, 106, 0.42);
+
+    background: rgba(8, 9, 12, 0.97);
 
     box-shadow:
-        0 -4px 20px rgba(0, 0, 0, 0.12);
+        0 -5px 24px rgba(0, 0, 0, 0.48),
+        0 0 22px rgba(143, 16, 37, 0.12);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
 }
 
 .nav-item {
@@ -1173,7 +1489,7 @@ body.modal-abierto {
 
     gap: 4px;
 
-    color: #888;
+    color: #a39b9b;
 
     text-decoration: none;
 
@@ -1187,6 +1503,10 @@ body.modal-abierto {
 .nav-item i {
     font-size: 19px;
     line-height: 1;
+
+    transition:
+        color 0.2s ease,
+        text-shadow 0.2s ease;
 }
 
 .nav-item span {
@@ -1195,11 +1515,19 @@ body.modal-abierto {
 }
 
 .nav-item:hover {
-    color: #fff;
+    color: var(--navidad-dorado-claro);
+}
+
+.nav-item:hover i {
+    text-shadow: 0 0 12px rgba(216, 181, 106, 0.34);
 }
 
 .nav-item.active {
-    color: #fff;
+    color: #ff536c;
+}
+
+.nav-item.active i {
+    text-shadow: 0 0 12px rgba(220, 0, 45, 0.32);
 }
 
 
@@ -1222,7 +1550,9 @@ body.modal-abierto {
 
     border-radius: 3px 3px 0 0;
 
-    background: #fff;
+    background: var(--navidad-dorado);
+
+    box-shadow: 0 0 12px rgba(216, 181, 106, 0.42);
 }
 
 
@@ -1249,15 +1579,18 @@ body.modal-abierto {
 
     padding: 0 4px;
 
+    border: 1px solid var(--navidad-dorado);
     border-radius: 50%;
 
-    background: #fff;
-    color: #111;
+    background: #a71936;
+    color: #fff;
 
     font-size: 9px;
     font-weight: 800;
 
     line-height: 1;
+
+    box-shadow: 0 0 10px rgba(220, 0, 45, 0.30);
 }
 
 
@@ -1266,10 +1599,8 @@ body.modal-abierto {
 ========================================================= */
 
 @media (max-width: 1000px) {
-
     .productos-tienda {
-        grid-template-columns:
-            repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .producto-imagen-container,
@@ -1279,100 +1610,11 @@ body.modal-abierto {
 }
 
 
-
-
-/* =========================================================
-   DESCRIPCIÓN DEL PRODUCTO - MODAL
-========================================================= */
-
-.modal-producto-descripcion {
-    width: 100%;
-    margin: 0 0 22px;
-    padding: 15px 16px;
-    border-radius: 10px;
-    background: #f7f7f7;
-    border: 1px solid #eeeeee;
-    color: #555;
-    font-size: 14px;
-    line-height: 1.7;
-    font-weight: 400;
-}
-
-/* Título "Descripción" si lo estás utilizando */
-.modal-producto-descripcion-titulo {
-    display: block;
-    margin-bottom: 7px;
-    color: #111;
-    font-size: 13px;
-    font-weight: 800;
-}
-
-/* Texto de la descripción */
-.modal-producto-descripcion p {
-    margin: 0;
-    color: #666;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-/* Cuando no existe descripción */
-.modal-producto-descripcion.sin-descripcion {
-    color: #999;
-    font-style: italic;
-}
-
-
-/* =========================================================
-   RESPONSIVE - DESCRIPCIÓN
-========================================================= */
-
-@media (max-width: 600px) {
-
-    .modal-producto-descripcion {
-        margin-bottom: 18px;
-        padding: 13px 14px;
-        font-size: 13px;
-        line-height: 1.6;
-    }
-
-    .modal-producto-descripcion-titulo {
-        font-size: 12px;
-    }
-
-    .modal-producto-descripcion p {
-        font-size: 13px;
-        line-height: 1.6;
-    }
-}
-
-
-/* =========================================================
-   CELULARES PEQUEÑOS
-========================================================= */
-
-@media (max-width: 420px) {
-
-    .modal-producto-descripcion {
-        padding: 12px;
-        margin-bottom: 16px;
-        font-size: 12px;
-    }
-
-    .modal-producto-descripcion-titulo {
-        font-size: 11px;
-    }
-
-    .modal-producto-descripcion p {
-        font-size: 12px;
-    }
-}
-
 /* =========================================================
    RESPONSIVE 900px
 ========================================================= */
 
 @media (max-width: 900px) {
-
     .tienda {
         padding-left: 30px;
         padding-right: 30px;
@@ -1397,10 +1639,8 @@ body.modal-abierto {
 ========================================================= */
 
 @media (max-width: 800px) {
-
     .productos-tienda {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .producto-imagen-container,
@@ -1434,7 +1674,6 @@ body.modal-abierto {
 ========================================================= */
 
 @media (max-width: 700px) {
-
     .tienda {
         padding: 25px 20px 95px;
     }
@@ -1465,7 +1704,6 @@ body.modal-abierto {
 ========================================================= */
 
 @media (max-width: 600px) {
-
     .tienda {
         padding-left: 15px;
         padding-right: 15px;
@@ -1531,6 +1769,22 @@ body.modal-abierto {
         font-size: 24px;
     }
 
+    .modal-producto-descripcion {
+        margin-bottom: 18px;
+        padding: 13px 14px;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .modal-producto-descripcion-titulo {
+        font-size: 12px;
+    }
+
+    .modal-producto-descripcion p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
     .bottom-nav {
         height: 68px;
     }
@@ -1554,15 +1808,12 @@ body.modal-abierto {
 ========================================================= */
 
 @media (max-width: 420px) {
-
     .tienda-header h1 {
         font-size: 27px;
     }
 
     .productos-tienda {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 9px;
     }
 
@@ -1635,6 +1886,20 @@ body.modal-abierto {
         top: 7px;
         right: calc(50% - 24px);
     }
+
+    .modal-producto-descripcion {
+        padding: 12px;
+        margin-bottom: 16px;
+        font-size: 12px;
+    }
+
+    .modal-producto-descripcion-titulo {
+        font-size: 11px;
+    }
+
+    .modal-producto-descripcion p {
+        font-size: 12px;
+    }
 }
 
 
@@ -1643,7 +1908,6 @@ body.modal-abierto {
 ========================================================= */
 
 @media (max-width: 360px) {
-
     .productos-tienda {
         grid-template-columns: 1fr;
     }
@@ -1673,7 +1937,6 @@ body.modal-abierto {
 
 /* =========================================================
    PANTALLAS TÁCTILES
-   EVITA HOVER PEGADO EN MÓVILES
 ========================================================= */
 
 @media (hover: none) {
@@ -1681,7 +1944,10 @@ body.modal-abierto {
     .producto-card:hover,
     .producto-tienda:hover {
         transform: none;
-        box-shadow: none;
+
+        box-shadow:
+            0 5px 18px rgba(0, 0, 0, 0.38),
+            inset 0 0 20px rgba(216, 181, 106, 0.035);
     }
 
     .producto-card:hover .producto-imagen,
@@ -1690,11 +1956,11 @@ body.modal-abierto {
     }
 
     .nav-item:hover {
-        color: #888;
+        color: #a39b9b;
     }
 
     .nav-item.active:hover {
-        color: #fff;
+        color: #ff536c;
     }
 }
 
@@ -1713,7 +1979,7 @@ button:focus-visible,
 select:focus-visible,
 input:focus-visible,
 a:focus-visible {
-    outline: 2px solid #d4af37;
+    outline: 2px solid var(--navidad-dorado);
     outline-offset: 2px;
 }
 
@@ -1745,4 +2011,1345 @@ html,
 body {
     max-width: 100%;
     overflow-x: hidden;
+}
+
+
+/* =========================================================
+   FONDO Y CAPAS NAVIDEÑAS
+========================================================= */
+
+.app {
+    background: rgba(8, 9, 12, 0.34);
+}
+
+.productos-tienda {
+    position: relative;
+    z-index: 1;
+}
+
+.producto-card,
+.producto-tienda {
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+
+/* SELECCIÓN DE TEXTO */
+
+::selection {
+    background: #8f1025;
+    color: #fff;
+}
+
+
+/* BARRA DE DESPLAZAMIENTO */
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #9e2038 #0b0b0e;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0b0b0e;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg,
+            #c12a46,
+            #5a1020);
+
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--navidad-dorado);
+}
+
+
+/* =========================================================
+   RESPETAR PREFERENCIA DE MOVIMIENTO REDUCIDO
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    body::after {
+        animation: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================================
+   FIN DEL CSS - DL LUXURY NAVIDAD PREMIUM
+========================================================= */
+
+
+
+/* =========================================================
+   DL LUXURY — TARJETAS NAVIDEÑAS PREMIUM
+   ROJO BRILLANTE + VERDE PINO + DORADO + NIEVE
+========================================================= */
+
+/* VARIABLES NAVIDEÑAS */
+:root {
+    --navidad-rojo: #ed1238;
+    --navidad-rojo-brillante: #ff1744;
+    --navidad-rojo-oscuro: #a80025;
+    --navidad-verde: #123d27;
+    --navidad-verde-oscuro: #091e15;
+    --navidad-dorado: #f4c542;
+    --navidad-dorado-claro: #ffe8a3;
+}
+
+/* CONTENEDOR DE PRODUCTOS */
+.productos-tienda {
+    gap: 18px;
+}
+
+/* TARJETAS */
+.producto-card,
+.producto-tienda {
+    position: relative;
+    overflow: hidden;
+
+    border: 1px solid rgba(244, 197, 66, 0.72);
+    border-radius: 15px;
+
+    background:
+        linear-gradient(145deg,
+            rgba(20, 65, 39, 0.98),
+            rgba(8, 28, 19, 0.99) 55%,
+            rgba(65, 9, 23, 0.98));
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.55),
+        0 0 12px rgba(237, 18, 56, 0.13),
+        inset 0 0 20px rgba(244, 197, 66, 0.06);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* FRANJA ROJA Y DORADA SUPERIOR */
+.producto-card::before,
+.producto-tienda::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 5px;
+
+    z-index: 4;
+
+    background: linear-gradient(90deg,
+            #b80025,
+            #ff1744,
+            #ffe8a3,
+            #ff1744,
+            #b80025);
+
+    box-shadow: 0 0 12px rgba(255, 23, 68, 0.55);
+}
+
+/* DETALLES DE NIEVE EN LAS ESQUINAS */
+.producto-card::after,
+.producto-tienda::after {
+    content: "❄";
+    position: absolute;
+
+    top: 10px;
+    left: 10px;
+
+    z-index: 3;
+
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 17px;
+
+    pointer-events: none;
+
+    text-shadow:
+        0 0 5px #fff,
+        0 0 12px rgba(255, 255, 255, 0.65);
+}
+
+/* EFECTO AL PASAR EL CURSOR */
+.producto-card:hover,
+.producto-tienda:hover {
+    transform: translateY(-6px);
+
+    border-color: #ffe8a3;
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.65),
+        0 0 20px rgba(255, 23, 68, 0.30),
+        0 0 25px rgba(244, 197, 66, 0.18),
+        inset 0 0 20px rgba(244, 197, 66, 0.08);
+}
+
+/* ÁREA DE IMAGEN */
+.producto-imagen-container,
+.producto-tienda-imagen {
+    position: relative;
+
+    background: linear-gradient(145deg,
+            #153d29,
+            #0b1e15,
+            #32101b);
+
+    border-bottom: 1px solid rgba(244, 197, 66, 0.45);
+}
+
+/* BRILLO SOBRE LA IMAGEN */
+.producto-imagen-container::after,
+.producto-tienda-imagen::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(180deg,
+            rgba(255, 255, 255, 0.08),
+            transparent 25%,
+            transparent 75%,
+            rgba(5, 25, 15, 0.40));
+
+    box-shadow: inset 0 0 20px rgba(244, 197, 66, 0.08);
+}
+
+/* IMÁGENES */
+.producto-imagen,
+.producto-tienda-imagen img {
+    position: relative;
+    z-index: 1;
+
+    transition: transform 0.4s ease;
+}
+
+.producto-card:hover .producto-imagen,
+.producto-tienda:hover .producto-tienda-imagen img {
+    transform: scale(1.06);
+}
+
+/* INFORMACIÓN */
+.producto-info,
+.producto-tienda-info {
+    position: relative;
+
+    background:
+        linear-gradient(160deg,
+            rgba(18, 61, 39, 0.98),
+            rgba(8, 30, 20, 0.99) 65%,
+            rgba(49, 10, 23, 0.98));
+
+    border-top: 1px solid rgba(244, 197, 66, 0.20);
+}
+
+/* ETIQUETA DE GÉNERO */
+.producto-genero {
+    display: inline-block;
+
+    padding: 4px 8px;
+
+    border: 1px solid rgba(244, 197, 66, 0.55);
+    border-radius: 5px;
+
+    background: linear-gradient(135deg,
+            #8c1028,
+            #d9163d);
+
+    color: #fff;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+/* NOMBRE */
+.producto-nombre,
+.producto-tienda-info h3 {
+    color: #fff;
+
+    text-shadow:
+        0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* DESCRIPCIÓN */
+.producto-descripcion {
+    color: #d7e6dc;
+}
+
+/* PRECIO */
+.producto-precio,
+.producto-tienda-precio,
+.producto-tienda-precio-final {
+    color: #ffe28a;
+
+    text-shadow:
+        0 0 8px rgba(244, 197, 66, 0.30);
+}
+
+/* PRECIO ANTERIOR */
+.producto-tienda-precio-anterior {
+    color: #c5b9b9;
+}
+
+/* DESCUENTO */
+.producto-tienda-descuento {
+    border: 1px solid #ff8a9e;
+    border-radius: 5px;
+
+    background: linear-gradient(135deg,
+            #ff1744,
+            #a80025);
+
+    color: #fff;
+
+    box-shadow:
+        0 0 10px rgba(255, 23, 68, 0.35);
+}
+
+/* STOCK */
+.producto-stock.disponible {
+    color: #a9edbd;
+}
+
+.producto-stock.poco-stock {
+    color: #ffe28a;
+}
+
+.producto-stock.agotado {
+    color: #ff7185;
+}
+
+/* BOTÓN COMPRAR */
+.btn-comprar,
+.btn-agregar-carrito {
+    position: relative;
+    overflow: hidden;
+
+    border: 1px solid #ffe08a;
+    border-radius: 8px;
+
+    background: linear-gradient(110deg,
+            #a80025,
+            #ed1238,
+            #ff3156);
+
+    color: #fff;
+
+    font-weight: 800;
+
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.30),
+        0 0 10px rgba(237, 18, 56, 0.20);
+
+    transition:
+        background 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.2s ease;
+}
+
+/* BRILLO DEL BOTÓN */
+.btn-comprar::before,
+.btn-agregar-carrito::before {
+    content: "✦";
+
+    position: absolute;
+    left: 12px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #ffe8a3;
+    font-size: 12px;
+}
+
+.btn-comprar:hover,
+.btn-agregar-carrito:hover {
+    background: linear-gradient(110deg,
+            #d00032,
+            #ff1744,
+            #ff4967);
+
+    border-color: #fff1b9;
+
+    box-shadow:
+        0 0 16px rgba(255, 23, 68, 0.50),
+        0 0 12px rgba(244, 197, 66, 0.25);
+
+    transform: translateY(-2px);
+}
+
+/* FAVORITOS */
+.btn-favorito,
+.producto-favorito {
+    border: 1px solid #f4c542;
+
+    background: rgba(8, 30, 20, 0.96);
+
+    color: #fff;
+
+    box-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.45),
+        0 0 8px rgba(244, 197, 66, 0.18);
+}
+
+.btn-favorito:hover,
+.producto-favorito:hover {
+    background: #a80025;
+
+    border-color: #ffe8a3;
+
+    color: #fff;
+
+    box-shadow:
+        0 0 14px rgba(255, 23, 68, 0.50);
+}
+
+.btn-favorito.favorito-activo,
+.producto-favorito.favorito-activo {
+    background: #ed1238;
+    color: #fff;
+}
+
+/* MODAL NAVIDEÑO */
+.modal-producto-contenido {
+    border: 1px solid rgba(244, 197, 66, 0.75);
+
+    background:
+        linear-gradient(145deg,
+            #123d27,
+            #091e15 55%,
+            #3a0b1b);
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.75),
+        0 0 30px rgba(237, 18, 56, 0.25),
+        0 0 20px rgba(244, 197, 66, 0.12);
+}
+
+.modal-producto-info {
+    background:
+        radial-gradient(ellipse at top right,
+            rgba(255, 23, 68, 0.20),
+            transparent 60%),
+        linear-gradient(145deg,
+            #123d27,
+            #091e15 70%,
+            #310b19);
+}
+
+.modal-producto-info h2 {
+    color: #fff;
+
+    text-shadow:
+        0 0 12px rgba(244, 197, 66, 0.25);
+}
+
+.modal-producto-descripcion {
+    border: 1px solid rgba(244, 197, 66, 0.35);
+
+    background: rgba(7, 29, 19, 0.90);
+
+    color: #e2eee6;
+}
+
+.modal-producto-descripcion p {
+    color: #e2eee6;
+}
+
+.modal-producto-descripcion-titulo {
+    color: #ffe8a3;
+}
+
+/* PRECIO DEL MODAL */
+.modal-precio-final {
+    color: #ffe28a;
+
+    text-shadow:
+        0 0 12px rgba(244, 197, 66, 0.30);
+}
+
+/* DESCUENTO DEL MODAL */
+.modal-descuento {
+    border: 1px solid #ffe8a3;
+
+    background: linear-gradient(135deg,
+            #ff1744,
+            #a80025);
+
+    color: #fff;
+}
+
+/* BOTÓN DEL MODAL */
+.modal-btn-carrito {
+    border: 1px solid #ffe8a3;
+
+    background: linear-gradient(110deg,
+            #a80025,
+            #ed1238,
+            #ff3156);
+
+    box-shadow:
+        0 0 12px rgba(237, 18, 56, 0.25);
+}
+
+.modal-btn-carrito:hover {
+    background: linear-gradient(110deg,
+            #d00032,
+            #ff1744,
+            #ff4967);
+
+    border-color: #fff1b9;
+
+    box-shadow:
+        0 0 18px rgba(255, 23, 68, 0.45);
+}
+
+/* BOTÓN FAVORITO DEL MODAL */
+.modal-btn-favorito {
+    border: 1px solid rgba(244, 197, 66, 0.55);
+
+    background: rgba(9, 35, 23, 0.96);
+
+    color: #fff;
+}
+
+.modal-btn-favorito:hover {
+    background: #5c0b20;
+
+    border-color: #ff7185;
+
+    color: #ffe8a3;
+}
+
+/* BOTÓN CERRAR */
+.modal-cerrar {
+    border: 1px solid #f4c542;
+
+    background: #123d27;
+
+    color: #fff;
+}
+
+.modal-cerrar:hover {
+    background: #ed1238;
+
+    border-color: #ffe8a3;
+}
+
+/* NAVEGACIÓN INFERIOR */
+.bottom-nav {
+    border-top: 1px solid rgba(244, 197, 66, 0.65);
+
+    background: rgba(7, 27, 18, 0.97);
+
+    box-shadow:
+        0 -5px 24px rgba(0, 0, 0, 0.55),
+        0 0 18px rgba(237, 18, 56, 0.15);
+}
+
+.nav-item.active {
+    color: #ff4967;
+}
+
+.nav-item.active::after {
+    background: linear-gradient(90deg,
+            #ed1238,
+            #ffe8a3,
+            #ed1238);
+
+    box-shadow:
+        0 0 12px rgba(244, 197, 66, 0.55);
+}
+
+.nav-item.cart b {
+    border-color: #ffe8a3;
+
+    background: #ed1238;
+
+    box-shadow:
+        0 0 12px rgba(255, 23, 68, 0.45);
+}
+
+/* BOTONES DE GÉNERO */
+.genero-btn {
+    border-color: rgba(244, 197, 66, 0.40);
+
+    background: rgba(9, 35, 23, 0.95);
+
+    color: #e8eee9;
+}
+
+.genero-btn:hover {
+    border-color: #ffe8a3;
+
+    background: #5c0b20;
+
+    color: #fff;
+}
+
+.genero-btn.active {
+    border-color: #ffe8a3;
+
+    background: linear-gradient(135deg,
+            #a80025,
+            #ed1238);
+
+    color: #fff;
+
+    box-shadow:
+        0 0 14px rgba(255, 23, 68, 0.30);
+}
+
+/* BUSCADOR */
+.buscador-tienda input {
+    border-color: rgba(244, 197, 66, 0.45);
+
+    background: rgba(8, 30, 20, 0.96);
+}
+
+.buscador-tienda input:focus {
+    border-color: #ffe8a3;
+
+    box-shadow:
+        0 0 0 2px rgba(244, 197, 66, 0.13),
+        0 0 15px rgba(255, 23, 68, 0.20);
+}
+
+/* SELECTOR */
+.tienda-controles select {
+    border-color: rgba(244, 197, 66, 0.45);
+
+    background: #0b2418;
+
+    color: #fff;
+}
+
+/* SIN RESULTADOS */
+.sin-resultados i {
+    color: #ffe8a3;
+
+    text-shadow:
+        0 0 15px rgba(244, 197, 66, 0.40);
+}
+
+/* EFECTOS EN MÓVILES */
+@media (hover: none) {
+
+    .producto-card:hover,
+    .producto-tienda:hover {
+        transform: none;
+    }
+}
+
+/* RESPETAR MOVIMIENTO REDUCIDO */
+@media (prefers-reduced-motion: reduce) {
+
+    .producto-card,
+    .producto-tienda,
+    .producto-imagen,
+    .producto-tienda-imagen img {
+        transition: none !important;
+    }
+}
+
+/* FIN DE TARJETAS NAVIDEÑAS DL LUXURY */
+
+
+
+
+/* =========================================================
+   DL LUXURY — NAVIDAD PREMIUM LUMINOSA
+   ESTILO: BLANCO NIEVE + ROJO NAVIDEÑO + VERDE PINO + ORO
+   FONDO ORIGINAL: santa4.jpeg
+========================================================= */
+
+:root {
+    --navidad-rojo: #d71938;
+    --navidad-rojo-brillante: #f21d40;
+    --navidad-rojo-oscuro: #a80e29;
+
+    --navidad-verde: #174b32;
+    --navidad-verde-oscuro: #103522;
+
+    --navidad-dorado: #c69b38;
+    --navidad-dorado-claro: #f2d78b;
+
+    --navidad-blanco: #ffffff;
+    --navidad-hielo: #f7f8f5;
+    --navidad-texto: #242424;
+    --navidad-secundario: #737373;
+}
+
+/* =========================================================
+   FONDO GENERAL
+========================================================= */
+
+html,
+body {
+    background-color: #f7f8f5;
+    color: var(--navidad-texto);
+}
+
+body {
+    background-image:
+        linear-gradient(180deg,
+            rgba(255, 255, 255, .10) 0%,
+            rgba(255, 255, 255, .25) 55%,
+            rgba(255, 255, 255, .55) 100%),
+        url("santa4.jpeg");
+
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+body::before {
+    background:
+        radial-gradient(circle at 10% 10%,
+            rgba(215, 25, 56, .07),
+            transparent 35%),
+        radial-gradient(circle at 90% 20%,
+            rgba(23, 75, 50, .07),
+            transparent 35%);
+}
+
+/* Nieve más visible sobre el fondo claro */
+
+body::after {
+    opacity: .38;
+
+    background-image:
+        radial-gradient(3px 3px at 20px 30px, rgba(180, 180, 180, .8) 98%, transparent),
+        radial-gradient(2px 2px at 80px 120px, rgba(255, 255, 255, .95) 98%, transparent),
+        radial-gradient(3px 3px at 150px 70px, rgba(190, 190, 190, .7) 98%, transparent),
+        radial-gradient(2px 2px at 220px 180px, rgba(255, 255, 255, .95) 98%, transparent),
+        radial-gradient(4px 4px at 300px 40px, rgba(190, 190, 190, .7) 98%, transparent);
+}
+
+/* =========================================================
+   CONTENEDOR PRINCIPAL
+========================================================= */
+
+.app {
+    background: rgba(255, 255, 255, .28);
+
+    box-shadow:
+        0 0 50px rgba(0, 0, 0, .07);
+}
+
+.tienda {
+    background: transparent;
+}
+
+/* =========================================================
+   ENCABEZADO
+========================================================= */
+
+.tienda-header h1 {
+    color: #174b32;
+
+    text-shadow:
+        0 2px 12px rgba(255, 255, 255, .9);
+}
+
+.tienda-header p {
+    color: #555;
+}
+
+/* =========================================================
+   BOTONES DE GÉNERO
+========================================================= */
+
+.genero-btn {
+    background: rgba(255, 255, 255, .94);
+    color: #333;
+
+    border: 1px solid rgba(23, 75, 50, .22);
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .05);
+}
+
+.genero-btn:hover {
+    background: #174b32;
+    color: #fff;
+    border-color: #174b32;
+}
+
+.genero-btn.active {
+    background: linear-gradient(135deg,
+            #d71938,
+            #f21d40);
+
+    color: #fff;
+    border-color: #f2d78b;
+
+    box-shadow:
+        0 4px 14px rgba(215, 25, 56, .22);
+}
+
+/* =========================================================
+   BUSCADOR Y SELECTORES
+========================================================= */
+
+.buscador-tienda input,
+.tienda-controles select {
+    background: rgba(255, 255, 255, .96);
+    color: #292929;
+
+    border: 1px solid rgba(23, 75, 50, .25);
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .04);
+}
+
+.buscador-tienda input::placeholder {
+    color: #888;
+}
+
+.buscador-tienda i {
+    color: #d71938;
+}
+
+.buscador-tienda input:focus,
+.tienda-controles select:focus {
+    border-color: #d71938;
+
+    box-shadow:
+        0 0 0 3px rgba(215, 25, 56, .10);
+}
+
+.tienda-controles select option {
+    background: #fff;
+    color: #222;
+}
+
+/* =========================================================
+   TARJETAS DE PRODUCTOS
+========================================================= */
+
+.producto-card,
+.producto-tienda {
+    position: relative;
+    overflow: hidden;
+
+    background: #fff;
+
+    border: 1px solid rgba(198, 155, 56, .48);
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, .09),
+        0 1px 4px rgba(0, 0, 0, .04);
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
+}
+
+/* Línea navideña superior */
+
+.producto-card::before,
+.producto-tienda::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 4px;
+    z-index: 4;
+
+    background: linear-gradient(90deg,
+            #174b32,
+            #d71938,
+            #f2d78b,
+            #d71938,
+            #174b32);
+}
+
+/* Eliminar copo decorativo sobre las fotos */
+
+.producto-card::after,
+.producto-tienda::after {
+    content: none;
+}
+
+.producto-card:hover,
+.producto-tienda:hover {
+    transform: translateY(-5px);
+
+    border-color: #d71938;
+
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, .13),
+        0 0 15px rgba(215, 25, 56, .10);
+}
+
+/* =========================================================
+   IMÁGENES
+========================================================= */
+
+.producto-imagen-container,
+.producto-tienda-imagen {
+    background: #f4f4f1;
+
+    border-bottom: 1px solid #eee;
+}
+
+.producto-imagen-container::after,
+.producto-tienda-imagen::after {
+    background: linear-gradient(180deg,
+            transparent 70%,
+            rgba(0, 0, 0, .06));
+}
+
+/* =========================================================
+   INFORMACIÓN DE PRODUCTOS
+========================================================= */
+
+.producto-info,
+.producto-tienda-info {
+    background: #fff;
+
+    border-top: 1px solid #f0f0ed;
+}
+
+.producto-genero {
+    background: #eaf3ed;
+    color: #174b32;
+
+    border: 1px solid rgba(23, 75, 50, .15);
+}
+
+.producto-nombre,
+.producto-tienda-info h3 {
+    color: #242424;
+    text-shadow: none;
+}
+
+.producto-descripcion {
+    color: #777;
+}
+
+/* =========================================================
+   PRECIOS
+========================================================= */
+
+.producto-precio,
+.producto-tienda-precio,
+.producto-tienda-precio-final {
+    color: #c51632;
+
+    text-shadow: none;
+}
+
+.producto-tienda-precio-anterior {
+    color: #999;
+}
+
+.producto-tienda-descuento {
+    background: #d71938;
+    color: #fff;
+
+    border: 1px solid #d71938;
+
+    box-shadow: 0 3px 8px rgba(215, 25, 56, .15);
+}
+
+/* =========================================================
+   STOCK
+========================================================= */
+
+.producto-stock.disponible {
+    color: #21834d;
+}
+
+.producto-stock.poco-stock {
+    color: #b77b13;
+}
+
+.producto-stock.agotado {
+    color: #d71938;
+}
+
+/* =========================================================
+   BOTONES DE COMPRA
+========================================================= */
+
+.btn-comprar,
+.btn-agregar-carrito {
+    background: linear-gradient(135deg,
+            #c41130,
+            #f21d40);
+
+    color: #fff;
+
+    border: 1px solid #c41130;
+    border-radius: 8px;
+
+    box-shadow:
+        0 4px 10px rgba(215, 25, 56, .18);
+}
+
+.btn-comprar::before,
+.btn-agregar-carrito::before {
+    color: #ffe8a3;
+}
+
+.btn-comprar:hover,
+.btn-agregar-carrito:hover {
+    background: linear-gradient(135deg,
+            #174b32,
+            #226a45);
+
+    border-color: #174b32;
+
+    color: #fff;
+
+    box-shadow:
+        0 5px 14px rgba(23, 75, 50, .22);
+
+    transform: translateY(-2px);
+}
+
+.btn-comprar:disabled,
+.btn-agregar-carrito:disabled {
+    background: #dedede;
+    color: #888;
+    border-color: #ccc;
+}
+
+/* =========================================================
+   FAVORITOS
+========================================================= */
+
+.btn-favorito,
+.producto-favorito {
+    background: rgba(255, 255, 255, .97);
+
+    border: 1px solid #e6d5d5;
+    color: #777;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .10);
+}
+
+.btn-favorito:hover,
+.producto-favorito:hover,
+.btn-favorito.favorito-activo,
+.producto-favorito.favorito-activo {
+    background: #d71938;
+    border-color: #d71938;
+    color: #fff;
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal-producto {
+    background: rgba(15, 20, 17, .78);
+    backdrop-filter: blur(8px);
+}
+
+.modal-producto-contenido {
+    background: #fff;
+
+    border: 1px solid #e6d5a5;
+    border-radius: 18px;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, .35);
+}
+
+.modal-producto-imagen {
+    background: #f4f4f1;
+}
+
+.modal-producto-info {
+    background: linear-gradient(145deg,
+            #fff,
+            #f8faf7);
+}
+
+.modal-producto-info h2 {
+    color: #174b32;
+    text-shadow: none;
+}
+
+.modal-producto-categoria {
+    color: #c51632;
+}
+
+.modal-precio-final {
+    color: #c51632;
+    text-shadow: none;
+}
+
+.modal-precio-original {
+    color: #999;
+}
+
+.modal-descuento {
+    background: #d71938;
+    color: #fff;
+    border-color: #d71938;
+}
+
+.modal-producto-stock {
+    color: #555;
+}
+
+.modal-producto-descripcion {
+    background: #f5f7f4;
+    color: #555;
+
+    border: 1px solid #e2e8e1;
+}
+
+.modal-producto-descripcion p {
+    color: #555;
+}
+
+.modal-producto-descripcion-titulo {
+    color: #174b32;
+}
+
+/* Botón comprar del modal */
+
+.modal-btn-carrito {
+    background: linear-gradient(135deg,
+            #c41130,
+            #f21d40);
+
+    color: #fff;
+    border: 1px solid #c41130;
+}
+
+.modal-btn-carrito:hover {
+    background: #174b32;
+    border-color: #174b32;
+}
+
+/* Favorito del modal */
+
+.modal-btn-favorito {
+    background: #fff;
+    color: #444;
+
+    border: 1px solid #ddd;
+}
+
+.modal-btn-favorito:hover {
+    background: #fff1f3;
+    border-color: #d71938;
+    color: #d71938;
+}
+
+/* Cerrar modal */
+
+.modal-cerrar {
+    background: #fff;
+    color: #d71938;
+
+    border: 1px solid #e5c5c9;
+}
+
+.modal-cerrar:hover {
+    background: #d71938;
+    color: #fff;
+}
+
+/* =========================================================
+   NAVEGACIÓN INFERIOR
+========================================================= */
+
+.bottom-nav {
+    background: rgba(255, 255, 255, .97);
+
+    border-top: 1px solid rgba(198, 155, 56, .55);
+
+    box-shadow:
+        0 -5px 25px rgba(0, 0, 0, .09);
+
+    backdrop-filter: blur(16px);
+}
+
+.nav-item {
+    color: #777;
+}
+
+.nav-item i {
+    color: inherit;
+}
+
+.nav-item:hover {
+    color: #174b32;
+}
+
+.nav-item.active {
+    color: #d71938;
+}
+
+.nav-item.active::after {
+    background: linear-gradient(90deg,
+            #174b32,
+            #d71938,
+            #f2d78b);
+
+    box-shadow: 0 0 10px rgba(215, 25, 56, .20);
+}
+
+.nav-item.cart b {
+    background: #d71938;
+    border-color: #f2d78b;
+    color: #fff;
+}
+
+/* =========================================================
+   SIN RESULTADOS
+========================================================= */
+
+.sin-resultados {
+    color: #666;
+}
+
+.sin-resultados h3 {
+    color: #174b32;
+}
+
+.sin-resultados p {
+    color: #777;
+}
+
+.sin-resultados i {
+    color: #d71938;
+    text-shadow: none;
+}
+
+/* =========================================================
+   SELECCIÓN Y SCROLL
+========================================================= */
+
+::selection {
+    background: #d71938;
+    color: #fff;
+}
+
+* {
+    scrollbar-color: #d71938 #f1f1f1;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg,
+            #f21d40,
+            #174b32);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #c69b38;
+}
+
+/* =========================================================
+   FIN — DL LUXURY NAVIDAD PREMIUM
+========================================================= */
+
+
+/* =========================================================
+   DL LUXURY - PRECIO Y ETIQUETA EN UNA SOLA FILA
+========================================================= */
+
+.producto-precio-oferta {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex-wrap: nowrap !important;
+    gap: 7px;
+    width: 100%;
+    margin-top: 9px;
+}
+
+/* PRECIO ANTERIOR */
+
+.producto-precio-oferta .precio-original {
+    font-size: 10px;
+    color: #888;
+    text-decoration: line-through;
+    white-space: nowrap;
+}
+
+/* PRECIO REBAJADO */
+
+.producto-precio-oferta .precio-descuento {
+    font-size: 18px;
+    font-weight: 800;
+    color: #d8b56a;
+    white-space: nowrap;
+}
+
+/* ETIQUETA A LA DERECHA */
+
+.producto-precio-oferta .producto-etiqueta-descuento {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    position: static !important;
+    flex-shrink: 0;
+
+    margin: 0 !important;
+    padding: 4px 7px;
+
+    background: #101010;
+    color: #d8b56a;
+
+    border: 1px solid #d8b56a;
+    border-radius: 3px;
+
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+/* MÓVILES */
+
+@media (max-width: 500px) {
+    .producto-precio-oferta {
+        gap: 5px;
+    }
+
+    .producto-precio-oferta .precio-descuento {
+        font-size: 15px;
+    }
+
+    .producto-precio-oferta .producto-etiqueta-descuento {
+        font-size: 6px;
+        padding: 3px 5px;
+    }
 }
