@@ -3,7 +3,7 @@
 
    ACCESORIOS - TIENDA / VENTAS
 
-   SUPABASE + STORAGE
+   SUPABASE + STORAGE + DESCUENTOS
 
    ARCHIVO:
    accesorios.js
@@ -14,16 +14,19 @@
    STORAGE:
    productos/accesorios
 
-   IMPORTANTE:
-
-   - Este archivo maneja EXCLUSIVAMENTE ACCESORIOS.
-   - No usa descuentos.
-   - No modifica productos.
-   - No usa precio_final.
-   - Muestra descripción del producto.
-   - Evita doble carga.
-   - Evita doble clic al agregar al carrito.
-   - Agregar al carrito NO redirige.
+   FUNCIONES:
+   - Carga de accesorios desde Supabase.
+   - Manejo de descuentos.
+   - Precio original y precio rebajado.
+   - Etiqueta de porcentaje de descuento.
+   - Favoritos.
+   - Carrito con precio final.
+   - Filtros y buscador.
+   - Filtro por género.
+   - Ordenamiento.
+   - Modal de producto.
+   - Protección contra doble clic.
+   - No redirige al agregar al carrito.
 
 ========================================================= */
 
@@ -204,6 +207,137 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
 
 
         /* =====================================================
+           SISTEMA DE DESCUENTOS
+
+           descuento:
+           Porcentaje de descuento guardado en Supabase.
+
+           precio_final:
+           Precio rebajado guardado en Supabase.
+
+           Si precio_final no está disponible, se calcula
+           utilizando el porcentaje de descuento.
+        ===================================================== */
+
+        function tieneDescuento(producto) {
+
+            if (!producto) {
+                return false;
+            }
+
+            const precioOriginal =
+                Number(producto.precio) || 0;
+
+            const descuento =
+                Number(producto.descuento) || 0;
+
+            if (
+                precioOriginal <= 0 ||
+                descuento <= 0 ||
+                descuento >= 100
+            ) {
+
+                return false;
+            }
+
+            const precioFinalGuardado =
+                Number(producto.precio_final) || 0;
+
+            if (
+                precioFinalGuardado > 0 &&
+                precioFinalGuardado < precioOriginal
+            ) {
+
+                return true;
+            }
+
+            const precioCalculado =
+                precioOriginal -
+                (
+                    precioOriginal *
+                    descuento /
+                    100
+                );
+
+            return (
+                precioCalculado > 0 &&
+                precioCalculado < precioOriginal
+            );
+        }
+
+
+        function obtenerPrecioFinal(producto) {
+
+            if (!producto) {
+                return 0;
+            }
+
+            const precioOriginal =
+                Number(producto.precio) || 0;
+
+            if (!tieneDescuento(producto)) {
+                return precioOriginal;
+            }
+
+            const precioFinalGuardado =
+                Number(producto.precio_final) || 0;
+
+            if (
+                precioFinalGuardado > 0 &&
+                precioFinalGuardado < precioOriginal
+            ) {
+
+                return precioFinalGuardado;
+            }
+
+            const descuento =
+                Number(producto.descuento) || 0;
+
+            return Math.max(
+                0,
+                precioOriginal -
+                (
+                    precioOriginal *
+                    descuento /
+                    100
+                )
+            );
+        }
+
+
+        function obtenerPorcentajeDescuento(producto) {
+
+            if (!tieneDescuento(producto)) {
+                return 0;
+            }
+
+            const precioOriginal =
+                Number(producto.precio) || 0;
+
+            const precioFinal =
+                obtenerPrecioFinal(producto);
+
+            if (
+                precioOriginal <= 0 ||
+                precioFinal >= precioOriginal
+            ) {
+
+                return 0;
+            }
+
+            return Math.round(
+                (
+                    (
+                        precioOriginal -
+                        precioFinal
+                    ) /
+                    precioOriginal
+                ) * 100
+            );
+        }
+
+
+        /* =====================================================
            FAVORITOS
         ===================================================== */
 
@@ -265,6 +399,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
                 !producto ||
                 !producto.id
             ) {
+
                 return;
             }
 
@@ -290,9 +425,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
                             favorito.id ??
                             favorito
                         ) ===
-                        String(
-                            producto.id
-                        )
+                        String(producto.id)
                 );
 
             if (indice >= 0) {
@@ -308,6 +441,9 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
 
             } else {
 
+                const precioFinal =
+                    obtenerPrecioFinal(producto);
+
                 favoritos.push({
 
                     id:
@@ -320,7 +456,18 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
                         producto.descripcion || "",
 
                     precio:
-                        producto.precio,
+                        precioFinal,
+
+                    precio_original:
+                        Number(producto.precio) || 0,
+
+                    precio_final:
+                        precioFinal,
+
+                    descuento:
+                        obtenerPorcentajeDescuento(
+                            producto
+                        ),
 
                     imagen:
                         obtenerURLImagen(
@@ -453,6 +600,17 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
                             String(producto.id)
                     );
 
+                const precioFinal =
+                    obtenerPrecioFinal(producto);
+
+                const precioOriginal =
+                    Number(producto.precio) || 0;
+
+                const porcentajeDescuento =
+                    obtenerPorcentajeDescuento(
+                        producto
+                    );
+
                 if (indice >= 0) {
 
                     const cantidadActual =
@@ -461,8 +619,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
                         ) || 0;
 
                     if (
-                        cantidadActual >=
-                        stock
+                        cantidadActual >= stock
                     ) {
 
                         mostrarMensaje(
@@ -474,6 +631,20 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
 
                     carrito[indice].cantidad =
                         cantidadActual + 1;
+
+                    /* ACTUALIZAR PRECIOS */
+
+                    carrito[indice].precio =
+                        precioFinal;
+
+                    carrito[indice].precio_original =
+                        precioOriginal;
+
+                    carrito[indice].precio_final =
+                        precioFinal;
+
+                    carrito[indice].descuento =
+                        porcentajeDescuento;
 
                 } else {
 
@@ -489,9 +660,16 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
                             producto.descripcion || "",
 
                         precio:
-                            Number(
-                                producto.precio
-                            ) || 0,
+                            precioFinal,
+
+                        precio_original:
+                            precioOriginal,
+
+                        precio_final:
+                            precioFinal,
+
+                        descuento:
+                            porcentajeDescuento,
 
                         imagen:
                             obtenerURLImagen(
@@ -565,9 +743,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
                     (total, item) =>
                         total +
                         (
-                            Number(
-                                item.cantidad
-                            ) || 0
+                            Number(item.cantidad) || 0
                         ),
                     0
                 );
@@ -619,9 +795,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
                 "/storage/v1/object/public/";
 
             if (
-                ruta.includes(
-                    marcadorStorage
-                )
+                ruta.includes(marcadorStorage)
             ) {
 
                 ruta =
@@ -722,6 +896,8 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
                             genero,
                             descripcion,
                             precio,
+                            descuento,
+                            precio_final,
                             stock,
                             imagen,
                             activo,
@@ -816,18 +992,6 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
 
         /* =====================================================
            NORMALIZAR GÉNERO
-           
-           TODOS:
-           Hombre + Mujer + Unisex
-
-           PARA ÉL:
-           Hombre + Unisex
-
-           PARA ELLA:
-           Mujer + Unisex
-
-           UNISEX:
-           Solamente Unisex
         ===================================================== */
 
         function normalizarGenero(valor) {
@@ -900,49 +1064,32 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
                                     producto.genero
                                 );
 
-
-                            /* PARA ÉL */
-
                             if (
-                                generoActual ===
-                                "hombre"
+                                generoActual === "hombre"
                             ) {
 
                                 return (
-                                    generoProducto ===
-                                    "hombre" ||
-                                    generoProducto ===
-                                    "unisex"
+                                    generoProducto === "hombre" ||
+                                    generoProducto === "unisex"
                                 );
                             }
 
-
-                            /* PARA ELLA */
-
                             if (
-                                generoActual ===
-                                "mujer"
+                                generoActual === "mujer"
                             ) {
 
                                 return (
-                                    generoProducto ===
-                                    "mujer" ||
-                                    generoProducto ===
-                                    "unisex"
+                                    generoProducto === "mujer" ||
+                                    generoProducto === "unisex"
                                 );
                             }
 
-
-                            /* UNISEX */
-
                             if (
-                                generoActual ===
-                                "unisex"
+                                generoActual === "unisex"
                             ) {
 
                                 return (
-                                    generoProducto ===
-                                    "unisex"
+                                    generoProducto === "unisex"
                                 );
                             }
 
@@ -971,20 +1118,17 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
 
                             const nombre =
                                 String(
-                                    producto.nombre ||
-                                    ""
+                                    producto.nombre || ""
                                 ).toLowerCase();
 
                             const descripcion =
                                 String(
-                                    producto.descripcion ||
-                                    ""
+                                    producto.descripcion || ""
                                 ).toLowerCase();
 
                             const genero =
                                 String(
-                                    producto.genero ||
-                                    ""
+                                    producto.genero || ""
                                 ).toLowerCase();
 
                             return (
@@ -1008,8 +1152,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
             ) {
 
                 if (
-                    filtroCategoria.value !==
-                    "accesorios"
+                    filtroCategoria.value !== "accesorios"
                 ) {
 
                     resultado = [];
@@ -1032,8 +1175,8 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
 
                     resultado.sort(
                         (a, b) =>
-                            Number(a.precio || 0) -
-                            Number(b.precio || 0)
+                            obtenerPrecioFinal(a) -
+                            obtenerPrecioFinal(b)
                     );
 
                     break;
@@ -1043,8 +1186,8 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
 
                     resultado.sort(
                         (a, b) =>
-                            Number(b.precio || 0) -
-                            Number(a.precio || 0)
+                            obtenerPrecioFinal(b) -
+                            obtenerPrecioFinal(a)
                     );
 
                     break;
@@ -1062,8 +1205,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
                                 ),
                                 "es",
                                 {
-                                    sensitivity:
-                                        "base"
+                                    sensitivity: "base"
                                 }
                             )
                     );
@@ -1083,8 +1225,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
                                 ),
                                 "es",
                                 {
-                                    sensitivity:
-                                        "base"
+                                    sensitivity: "base"
                                 }
                             )
                     );
@@ -1111,12 +1252,8 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
 
                     resultado.sort(
                         (a, b) =>
-                            Number(
-                                b.stock || 0
-                            ) -
-                            Number(
-                                a.stock || 0
-                            )
+                            Number(b.stock || 0) -
+                            Number(a.stock || 0)
                     );
 
                     break;
@@ -1160,9 +1297,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
                 producto => {
 
                     productosTienda.appendChild(
-                        crearTarjetaProducto(
-                            producto
-                        )
+                        crearTarjetaProducto(producto)
                     );
                 }
             );
@@ -1178,9 +1313,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
         function crearTarjetaProducto(producto) {
 
             const tarjeta =
-                document.createElement(
-                    "article"
-                );
+                document.createElement("article");
 
             tarjeta.className =
                 "producto-card";
@@ -1189,24 +1322,25 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
                 producto.id;
 
             const stock =
-                Number(
-                    producto.stock
-                ) || 0;
+                Number(producto.stock) || 0;
 
-            const precio =
-                Number(
-                    producto.precio
-                ) || 0;
+            const precioOriginal =
+                Number(producto.precio) || 0;
+
+            const precioFinal =
+                obtenerPrecioFinal(producto);
+
+            const tieneOferta =
+                tieneDescuento(producto);
+
+            const porcentajeDescuento =
+                obtenerPorcentajeDescuento(producto);
 
             const imagen =
-                obtenerURLImagen(
-                    producto.imagen
-                );
+                obtenerURLImagen(producto.imagen);
 
             const favorito =
-                esFavorito(
-                    producto.id
-                );
+                esFavorito(producto.id);
 
             let textoStock = "";
 
@@ -1215,47 +1349,74 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
 
             if (stock <= 0) {
 
-                textoStock =
-                    "Agotado";
+                textoStock = "Agotado";
 
-                claseStock =
-                    "agotado";
+                claseStock = "agotado";
 
             } else if (stock <= 3) {
 
                 textoStock =
                     `Poco stock · ${stock} disponibles`;
 
-                claseStock =
-                    "poco-stock";
+                claseStock = "poco-stock";
 
             } else {
 
                 textoStock =
                     `${stock} disponibles`;
 
-                claseStock =
-                    "disponible";
+                claseStock = "disponible";
             }
 
 
             const generoTexto =
-                obtenerTextoGenero(
-                    producto.genero
-                );
+                obtenerTextoGenero(producto.genero);
 
 
             /* DESCRIPCIÓN */
 
             const descripcion =
                 producto.descripcion &&
-                    String(
-                        producto.descripcion
-                    ).trim()
-                    ? String(
-                        producto.descripcion
-                    ).trim()
+                    String(producto.descripcion).trim()
+                    ? String(producto.descripcion).trim()
                     : "Sin descripción disponible.";
+
+
+            /* PRECIO */
+
+            let contenidoPrecio = "";
+
+            if (
+                tieneOferta &&
+                porcentajeDescuento > 0
+            ) {
+
+                contenidoPrecio = `
+                    <div class="producto-precio-oferta">
+
+                        <span class="precio-original">
+                            ${formatearPrecio(precioOriginal)}
+                        </span>
+
+                        <span class="precio-descuento">
+                            ${formatearPrecio(precioFinal)}
+                        </span>
+
+                        <span class="producto-etiqueta-descuento">
+                            -${porcentajeDescuento}%
+                        </span>
+
+                    </div>
+                `;
+
+            } else {
+
+                contenidoPrecio = `
+                    <div class="producto-precio">
+                        ${formatearPrecio(precioOriginal)}
+                    </div>
+                `;
+            }
 
 
             tarjeta.innerHTML = `
@@ -1265,8 +1426,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
                         class="producto-imagen"
                         src="${escaparHTML(imagen)}"
                         alt="${escaparHTML(
-                producto.nombre ||
-                "Accesorio"
+                producto.nombre || "Accesorio"
             )}"
                         loading="lazy"
                         onerror="
@@ -1281,7 +1441,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
                     ? "favorito-activo"
                     : ""
                 }"
-                        data-id="${producto.id}"
+                        data-id="${escaparHTML(producto.id)}"
                         aria-label="${favorito
                     ? "Quitar de favoritos"
                     : "Agregar a favoritos"
@@ -1298,44 +1458,30 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
                 <div class="producto-info">
 
                     <span class="producto-genero">
-                        ${escaparHTML(
-                    generoTexto
-                )}
+                        ${escaparHTML(generoTexto)}
                     </span>
 
                     <h3 class="producto-nombre">
                         ${escaparHTML(
-                    producto.nombre ||
-                    "Sin nombre"
+                    producto.nombre || "Sin nombre"
                 )}
                     </h3>
 
                     <p class="producto-descripcion">
-                        ${escaparHTML(
-                    descripcion
-                )}
+                        ${escaparHTML(descripcion)}
                     </p>
 
-                    <div class="producto-precio">
-                        ${formatearPrecio(
-                    precio
-                )}
-                    </div>
+                    ${contenidoPrecio}
 
                     <div class="producto-stock ${claseStock}">
-                        ${escaparHTML(
-                    textoStock
-                )}
+                        ${escaparHTML(textoStock)}
                     </div>
 
                     <button
                         type="button"
                         class="btn-comprar"
-                        data-id="${producto.id}"
-                        ${stock <= 0
-                    ? "disabled"
-                    : ""
-                }
+                        data-id="${escaparHTML(producto.id)}"
+                        ${stock <= 0 ? "disabled" : ""}
                     >
                         ${stock <= 0
                     ? "Agotado"
@@ -1356,26 +1502,20 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
                 event => {
 
                     if (
-                        event.target.closest(
-                            ".btn-favorito"
-                        )
+                        event.target.closest(".btn-favorito")
                     ) {
 
                         return;
                     }
 
                     if (
-                        event.target.closest(
-                            ".btn-comprar"
-                        )
+                        event.target.closest(".btn-comprar")
                     ) {
 
                         return;
                     }
 
-                    abrirModalProducto(
-                        producto
-                    );
+                    abrirModalProducto(producto);
                 }
             );
 
@@ -1385,9 +1525,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
             ================================================= */
 
             const botonFavorito =
-                tarjeta.querySelector(
-                    ".btn-favorito"
-                );
+                tarjeta.querySelector(".btn-favorito");
 
             if (botonFavorito) {
 
@@ -1399,9 +1537,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
 
                         event.stopPropagation();
 
-                        alternarFavorito(
-                            producto
-                        );
+                        alternarFavorito(producto);
                     }
                 );
             }
@@ -1414,9 +1550,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
             ================================================= */
 
             const botonComprar =
-                tarjeta.querySelector(
-                    ".btn-comprar"
-                );
+                tarjeta.querySelector(".btn-comprar");
 
             if (botonComprar) {
 
@@ -1432,9 +1566,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
                             return;
                         }
 
-                        agregarAlCarrito(
-                            producto
-                        );
+                        agregarAlCarrito(producto);
                     }
                 );
             }
@@ -1450,27 +1582,19 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
         function obtenerTextoGenero(genero) {
 
             const valor =
-                normalizarGenero(
-                    genero
-                );
+                normalizarGenero(genero);
 
-            if (
-                valor === "hombre"
-            ) {
+            if (valor === "hombre") {
 
                 return "Accesorios para él";
             }
 
-            if (
-                valor === "mujer"
-            ) {
+            if (valor === "mujer") {
 
                 return "Accesorios para ella";
             }
 
-            if (
-                valor === "unisex"
-            ) {
+            if (valor === "unisex") {
 
                 return "Accesorios unisex";
             }
@@ -1505,39 +1629,38 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
 
 
             const imagen =
-                obtenerURLImagen(
-                    producto.imagen
-                );
+                obtenerURLImagen(producto.imagen);
 
-            const precio =
-                Number(
-                    producto.precio
-                ) || 0;
+            const precioOriginal =
+                Number(producto.precio) || 0;
+
+            const precioFinal =
+                obtenerPrecioFinal(producto);
 
             const stock =
-                Number(
-                    producto.stock
-                ) || 0;
+                Number(producto.stock) || 0;
+
+            const tieneOferta =
+                tieneDescuento(producto);
+
+            const porcentajeDescuento =
+                obtenerPorcentajeDescuento(producto);
 
 
             /* IMAGEN */
 
-            if (
-                modalProductoImagen
-            ) {
+            if (modalProductoImagen) {
 
                 modalProductoImagen.src =
                     imagen;
 
                 modalProductoImagen.alt =
-                    producto.nombre ||
-                    "Accesorio";
+                    producto.nombre || "Accesorio";
 
                 modalProductoImagen.onerror =
                     function () {
 
-                        this.onerror =
-                            null;
+                        this.onerror = null;
 
                         this.src =
                             "https://placehold.co/600x700?text=Sin+imagen";
@@ -1547,30 +1670,21 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
 
             /* NOMBRE */
 
-            if (
-                modalProductoNombre
-            ) {
+            if (modalProductoNombre) {
 
                 modalProductoNombre.textContent =
-                    producto.nombre ||
-                    "Sin nombre";
+                    producto.nombre || "Sin nombre";
             }
 
 
             /* DESCRIPCIÓN */
 
-            if (
-                modalProductoDescripcion
-            ) {
+            if (modalProductoDescripcion) {
 
                 const descripcion =
                     producto.descripcion &&
-                        String(
-                            producto.descripcion
-                        ).trim()
-                        ? String(
-                            producto.descripcion
-                        ).trim()
+                        String(producto.descripcion).trim()
+                        ? String(producto.descripcion).trim()
                         : "Sin descripción disponible.";
 
                 modalProductoDescripcion.textContent =
@@ -1581,43 +1695,62 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
             }
 
 
-            /* PRECIO */
+            /* =================================================
+               PRECIO Y DESCUENTO
+            ================================================= */
 
-            if (
-                modalProductoPrecio
-            ) {
+            if (modalProductoPrecio) {
 
                 modalProductoPrecio.textContent =
-                    formatearPrecio(
-                        precio
-                    );
+                    formatearPrecio(precioFinal);
             }
 
 
-            /* ACCESORIOS NO USA DESCUENTOS */
+            if (modalProductoPrecioOriginal) {
 
-            if (
-                modalProductoPrecioOriginal
-            ) {
+                if (
+                    tieneOferta &&
+                    porcentajeDescuento > 0
+                ) {
 
-                modalProductoPrecioOriginal.style.display =
-                    "none";
+                    modalProductoPrecioOriginal.textContent =
+                        formatearPrecio(precioOriginal);
+
+                    modalProductoPrecioOriginal.style.display =
+                        "block";
+
+                } else {
+
+                    modalProductoPrecioOriginal.style.display =
+                        "none";
+                }
             }
 
-            if (
-                modalProductoDescuento
-            ) {
 
-                modalProductoDescuento.style.display =
-                    "none";
+            if (modalProductoDescuento) {
+
+                if (
+                    tieneOferta &&
+                    porcentajeDescuento > 0
+                ) {
+
+                    modalProductoDescuento.textContent =
+                        `-${porcentajeDescuento}%`;
+
+                    modalProductoDescuento.style.display =
+                        "block";
+
+                } else {
+
+                    modalProductoDescuento.style.display =
+                        "none";
+                }
             }
 
 
             /* STOCK */
 
-            if (
-                modalProductoStock
-            ) {
+            if (modalProductoStock) {
 
                 if (stock <= 0) {
 
@@ -1648,9 +1781,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
 
             /* BOTÓN CARRITO */
 
-            if (
-                modalProductoComprar
-            ) {
+            if (modalProductoComprar) {
 
                 modalProductoComprar.disabled =
                     stock <= 0;
@@ -1669,13 +1800,9 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
 
             /* ABRIR */
 
-            modalProducto.classList.add(
-                "activo"
-            );
+            modalProducto.classList.add("activo");
 
-            document.body.classList.add(
-                "modal-abierto"
-            );
+            document.body.classList.add("modal-abierto");
         }
 
 
@@ -1689,16 +1816,11 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
                 return;
             }
 
-            modalProducto.classList.remove(
-                "activo"
-            );
+            modalProducto.classList.remove("activo");
 
-            document.body.classList.remove(
-                "modal-abierto"
-            );
+            document.body.classList.remove("modal-abierto");
 
-            productoModalActual =
-                null;
+            productoModalActual = null;
         }
 
 
@@ -1717,9 +1839,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
             }
 
             const favorito =
-                esFavorito(
-                    productoModalActual.id
-                );
+                esFavorito(productoModalActual.id);
 
             if (favorito) {
 
@@ -1751,9 +1871,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
         function actualizarCorazones() {
 
             document
-                .querySelectorAll(
-                    ".btn-favorito"
-                )
+                .querySelectorAll(".btn-favorito")
                 .forEach(
                     boton => {
 
@@ -1788,9 +1906,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
            EVENTOS MODAL
         ===================================================== */
 
-        if (
-            cerrarModalProducto
-        ) {
+        if (cerrarModalProducto) {
 
             cerrarModalProducto.addEventListener(
                 "click",
@@ -1799,17 +1915,14 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
         }
 
 
-        if (
-            modalProducto
-        ) {
+        if (modalProducto) {
 
             modalProducto.addEventListener(
                 "click",
                 event => {
 
                     if (
-                        event.target ===
-                        modalProducto
+                        event.target === modalProducto
                     ) {
 
                         cerrarModal();
@@ -1826,9 +1939,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
                 if (
                     event.key === "Escape" &&
                     modalProducto &&
-                    modalProducto.classList.contains(
-                        "activo"
-                    )
+                    modalProducto.classList.contains("activo")
                 ) {
 
                     cerrarModal();
@@ -1843,9 +1954,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
            NO REDIRIGE A carrito.html
         ===================================================== */
 
-        if (
-            modalProductoComprar
-        ) {
+        if (modalProductoComprar) {
 
             modalProductoComprar.addEventListener(
                 "click",
@@ -1855,10 +1964,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
 
                     event.stopPropagation();
 
-                    if (
-                        !productoModalActual
-                    ) {
-
+                    if (!productoModalActual) {
                         return;
                     }
 
@@ -1874,9 +1980,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
            FAVORITO MODAL
         ===================================================== */
 
-        if (
-            modalProductoFavorito
-        ) {
+        if (modalProductoFavorito) {
 
             modalProductoFavorito.addEventListener(
                 "click",
@@ -1886,10 +1990,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
 
                     event.stopPropagation();
 
-                    if (
-                        !productoModalActual
-                    ) {
-
+                    if (!productoModalActual) {
                         return;
                     }
 
@@ -1921,31 +2022,8 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
                             }
                         );
 
-                        boton.classList.add(
-                            "active"
-                        );
+                        boton.classList.add("active");
 
-
-                        /*
-                           IMPORTANTE:
-
-                           Se toma primero data-genero.
-                           Si no existe, se usa el texto
-                           del botón.
-
-                           Ejemplos reconocidos:
-
-                           todos
-                           Para él
-                           Para ella
-                           hombre
-                           mujer
-                           masculino
-                           femenino
-                           men
-                           women
-                           unisex
-                        */
 
                         generoActual =
                             normalizarGenero(
@@ -1965,9 +2043,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
            BUSCADOR
         ===================================================== */
 
-        if (
-            buscarProducto
-        ) {
+        if (buscarProducto) {
 
             buscarProducto.addEventListener(
                 "input",
@@ -1983,9 +2059,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
            FILTRO CATEGORÍA
         ===================================================== */
 
-        if (
-            filtroCategoria
-        ) {
+        if (filtroCategoria) {
 
             filtroCategoria.addEventListener(
                 "change",
@@ -2001,9 +2075,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
            ORDENAR
         ===================================================== */
 
-        if (
-            ordenarProductos
-        ) {
+        if (ordenarProductos) {
 
             ordenarProductos.addEventListener(
                 "change",
@@ -2041,29 +2113,12 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
 
         function escaparHTML(valor) {
 
-            return String(
-                valor ?? ""
-            )
-                .replace(
-                    /&/g,
-                    "&amp;"
-                )
-                .replace(
-                    /</g,
-                    "&lt;"
-                )
-                .replace(
-                    />/g,
-                    "&gt;"
-                )
-                .replace(
-                    /"/g,
-                    "&quot;"
-                )
-                .replace(
-                    /'/g,
-                    "&#039;"
-                );
+            return String(valor ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
         }
 
 
@@ -2081,9 +2136,7 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
             if (!contenedor) {
 
                 contenedor =
-                    document.createElement(
-                        "div"
-                    );
+                    document.createElement("div");
 
                 contenedor.className =
                     "mensaje-accesorios";
@@ -2222,7 +2275,16 @@ if (window.__DL_LUXURY_ACCESORIOS_JS_LOADED__) {
                 alternarFavorito,
 
             actualizarCarrito:
-                actualizarContadorCarrito
+                actualizarContadorCarrito,
+
+            tieneDescuento:
+                tieneDescuento,
+
+            obtenerPrecioFinal:
+                obtenerPrecioFinal,
+
+            obtenerPorcentajeDescuento:
+                obtenerPorcentajeDescuento
         };
 
     });
