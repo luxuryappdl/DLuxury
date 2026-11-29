@@ -3,30 +3,19 @@
    GORRAS - TIENDA / VENTAS
    SUPABASE + STORAGE
 
-   ARCHIVO:
-   gorras.js
-
    CATEGORÍA:
    Gorras = categoria_id 1
 
-   STORAGE:
-   productos/gorras
-
-   IMPORTANTE:
-   - Este archivo maneja EXCLUSIVAMENTE GORRAS.
-   - No usa descuentos.
-   - No modifica productos.
-   - No usa precio_final.
-   - Agregar al carrito NO redirige a carrito.html.
-
-   FILTRO DE GÉNERO:
-   - Todos     → Hombre + Mujer + Unisex
-   - Para él   → Hombre + Unisex
-   - Para ella → Mujer + Unisex
-   - Unisex    → Unisex
+   DESCUENTOS:
+   - Precio original tachado
+   - Precio final destacado
+   - Etiqueta negra con porcentaje negativo (-10)
+   - Etiqueta a la derecha del precio
 ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
+
+    "use strict";
 
     /* =====================================================
        CONFIGURACIÓN SUPABASE
@@ -41,14 +30,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const CATEGORIA_GORRAS = 1;
 
     const STORAGE_BUCKET = "productos";
-
     const STORAGE_CARPETA = "gorras";
 
-    const STORAGE_FAVORITOS =
-        "dlLuxuryFavoritos";
-
-    const STORAGE_CARRITO =
-        "dlLuxuryCarrito";
+    const STORAGE_FAVORITOS = "dlLuxuryFavoritos";
+    const STORAGE_CARRITO = "dlLuxuryCarrito";
 
     const PLACEHOLDER =
         "https://placehold.co/600x700?text=Sin+imagen";
@@ -73,8 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
             SUPABASE_KEY
         );
 
-    window.gorrasSupabase =
-        supabaseClient;
+    window.gorrasSupabase = supabaseClient;
 
 
     /* =====================================================
@@ -82,34 +66,22 @@ document.addEventListener("DOMContentLoaded", () => {
     ===================================================== */
 
     const productosTienda =
-        document.getElementById(
-            "productosTienda"
-        );
+        document.getElementById("productosTienda");
 
     const sinResultados =
-        document.getElementById(
-            "sinResultados"
-        );
+        document.getElementById("sinResultados");
 
     const buscarProducto =
-        document.getElementById(
-            "buscarProducto"
-        );
+        document.getElementById("buscarProducto");
 
     const filtroCategoria =
-        document.getElementById(
-            "filtroCategoria"
-        );
+        document.getElementById("filtroCategoria");
 
     const ordenarProductos =
-        document.getElementById(
-            "ordenarProductos"
-        );
+        document.getElementById("ordenarProductos");
 
     const botonesGenero =
-        document.querySelectorAll(
-            ".genero-btn"
-        );
+        document.querySelectorAll(".genero-btn");
 
 
     /* =====================================================
@@ -117,59 +89,37 @@ document.addEventListener("DOMContentLoaded", () => {
     ===================================================== */
 
     const modalProducto =
-        document.getElementById(
-            "modalProducto"
-        );
+        document.getElementById("modalProducto");
 
     const cerrarModalProducto =
-        document.getElementById(
-            "cerrarModalProducto"
-        );
+        document.getElementById("cerrarModalProducto");
 
     const modalProductoImagen =
-        document.getElementById(
-            "modalProductoImagen"
-        );
+        document.getElementById("modalProductoImagen");
 
     const modalProductoNombre =
-        document.getElementById(
-            "modalProductoNombre"
-        );
+        document.getElementById("modalProductoNombre");
 
     const modalProductoDescripcion =
-        document.getElementById(
-            "modalProductoDescripcion"
-        );
+        document.getElementById("modalProductoDescripcion");
 
     const modalProductoPrecioOriginal =
-        document.getElementById(
-            "modalProductoPrecioOriginal"
-        );
+        document.getElementById("modalProductoPrecioOriginal");
 
     const modalProductoPrecio =
-        document.getElementById(
-            "modalProductoPrecio"
-        );
+        document.getElementById("modalProductoPrecio");
 
     const modalProductoDescuento =
-        document.getElementById(
-            "modalProductoDescuento"
-        );
+        document.getElementById("modalProductoDescuento");
 
     const modalProductoStock =
-        document.getElementById(
-            "modalProductoStock"
-        );
+        document.getElementById("modalProductoStock");
 
     const modalProductoComprar =
-        document.getElementById(
-            "modalProductoComprar"
-        );
+        document.getElementById("modalProductoComprar");
 
     const modalProductoFavorito =
-        document.getElementById(
-            "modalProductoFavorito"
-        );
+        document.getElementById("modalProductoFavorito");
 
 
     /* =====================================================
@@ -177,24 +127,14 @@ document.addEventListener("DOMContentLoaded", () => {
     ===================================================== */
 
     let productos = [];
-
     let productosFiltrados = [];
 
     let generoActual = "todos";
-
     let productoModalActual = null;
 
 
     /* =====================================================
-       FUNCIÓN URL DE IMAGEN
-
-       Permite trabajar con:
-
-       imagen.jpg
-       gorras/imagen.jpg
-       productos/gorras/imagen.jpg
-       URL completa de Supabase Storage
-       data:image/...
+       OBTENER URL DE IMAGEN
     ===================================================== */
 
     function obtenerURLImagen(imagen) {
@@ -203,28 +143,15 @@ document.addEventListener("DOMContentLoaded", () => {
             return PLACEHOLDER;
         }
 
-        const valor =
-            String(imagen).trim();
+        const valor = String(imagen).trim();
 
         if (!valor) {
             return PLACEHOLDER;
         }
 
-
-        /* =================================================
-           DATA URL
-        ================================================= */
-
-        if (
-            valor.startsWith("data:image/")
-        ) {
+        if (valor.startsWith("data:image/")) {
             return valor;
         }
-
-
-        /* =================================================
-           URL COMPLETA
-        ================================================= */
 
         if (
             valor.startsWith("http://") ||
@@ -233,65 +160,25 @@ document.addEventListener("DOMContentLoaded", () => {
             return valor;
         }
 
-
-        let ruta = valor;
-
-
-        /* =================================================
-           QUITAR SLASH INICIAL
-        ================================================= */
-
-        ruta = ruta.replace(/^\/+/, "");
-
-
-        /* =================================================
-           SI VIENE COMO URL DE STORAGE
-        ================================================= */
+        let ruta = valor.replace(/^\/+/, "");
 
         const marcadorStorage =
             "/storage/v1/object/public/";
 
-        if (
-            ruta.includes(
-                marcadorStorage
-            )
-        ) {
+        if (ruta.includes(marcadorStorage)) {
 
             const posicion =
-                ruta.indexOf(
-                    marcadorStorage
-                );
+                ruta.indexOf(marcadorStorage);
 
             ruta =
                 ruta.substring(
-                    posicion +
-                    marcadorStorage.length
+                    posicion + marcadorStorage.length
                 );
         }
 
-
-        /* =================================================
-           QUITAR SLASH INICIAL NUEVAMENTE
-        ================================================= */
-
         ruta = ruta.replace(/^\/+/, "");
 
-
-        /* =================================================
-           QUITAR BUCKET
-
-           productos/gorras/foto.jpg
-
-           pasa a:
-
-           gorras/foto.jpg
-        ================================================= */
-
-        if (
-            ruta.startsWith(
-                `${STORAGE_BUCKET}/`
-            )
-        ) {
+        if (ruta.startsWith(`${STORAGE_BUCKET}/`)) {
 
             ruta =
                 ruta.substring(
@@ -299,31 +186,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
         }
 
-
-        /* =================================================
-           SI VIENE COMO:
-
-           productos/gorras/imagen.jpg
-        ================================================= */
-
-        if (
-            ruta.startsWith(
-                "productos/gorras/"
-            )
-        ) {
+        if (ruta.startsWith("productos/gorras/")) {
 
             ruta =
-                ruta.substring(
-                    "productos/".length
-                );
+                ruta.substring("productos/".length);
         }
-
-
-        /* =================================================
-           SI SOLAMENTE VIENE:
-
-           imagen.jpg
-        ================================================= */
 
         if (!ruta.includes("/")) {
 
@@ -331,32 +198,52 @@ document.addEventListener("DOMContentLoaded", () => {
                 `${STORAGE_CARPETA}/${ruta}`;
         }
 
-
-        /* =================================================
-           SI NO COMIENZA CON:
-
-           gorras/
-        ================================================= */
-
-        if (
-            !ruta.startsWith(
-                `${STORAGE_CARPETA}/`
-            )
-        ) {
+        if (!ruta.startsWith(`${STORAGE_CARPETA}/`)) {
 
             ruta =
                 `${STORAGE_CARPETA}/${ruta}`;
         }
 
-
-        /* =================================================
-           URL FINAL
-        ================================================= */
-
         return (
             `${SUPABASE_URL}/storage/v1/object/public/` +
             `${STORAGE_BUCKET}/${ruta}`
         );
+    }
+
+
+    /* =====================================================
+       CALCULAR PRECIOS Y DESCUENTOS
+    ===================================================== */
+
+    function obtenerPrecios(producto) {
+
+        const precioOriginal =
+            Number(producto.precio) || 0;
+
+        const descuento =
+            Math.min(
+                100,
+                Math.max(
+                    0,
+                    Number(producto.descuento) || 0
+                )
+            );
+
+        const precioFinal =
+            Number(
+                producto.precio_final ??
+                (
+                    descuento > 0
+                        ? precioOriginal * (1 - descuento / 100)
+                        : precioOriginal
+                )
+            );
+
+        return {
+            precioOriginal,
+            precioFinal,
+            descuento
+        };
     }
 
 
@@ -370,9 +257,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const favoritos =
                 JSON.parse(
-                    localStorage.getItem(
-                        STORAGE_FAVORITOS
-                    )
+                    localStorage.getItem(STORAGE_FAVORITOS)
                 );
 
             return Array.isArray(favoritos)
@@ -391,9 +276,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    function guardarFavoritos(
-        favoritos
-    ) {
+    function guardarFavoritos(favoritos) {
 
         localStorage.setItem(
             STORAGE_FAVORITOS,
@@ -404,48 +287,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function esFavorito(id) {
 
-        const favoritos =
-            obtenerFavoritos();
+        const favoritos = obtenerFavoritos();
 
         return favoritos.some(
             favorito =>
-                String(
-                    favorito.id ?? favorito
-                ) === String(id)
+                String(favorito.id ?? favorito) === String(id)
         );
     }
 
 
-    function alternarFavorito(
-        producto
-    ) {
+    function alternarFavorito(producto) {
 
-        if (
-            !producto ||
-            !producto.id
-        ) {
+        if (!producto || !producto.id) {
             return;
         }
 
-        let favoritos =
-            obtenerFavoritos();
+        let favoritos = obtenerFavoritos();
 
         const indice =
             favoritos.findIndex(
                 favorito =>
-                    String(
-                        favorito.id ?? favorito
-                    ) ===
+                    String(favorito.id ?? favorito) ===
                     String(producto.id)
             );
 
-
         if (indice >= 0) {
 
-            favoritos.splice(
-                indice,
-                1
-            );
+            favoritos.splice(indice, 1);
 
             mostrarMensaje(
                 "Producto eliminado de favoritos"
@@ -455,25 +323,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
             favoritos.push({
 
-                id:
-                    producto.id,
-
-                nombre:
-                    producto.nombre,
-
-                precio:
-                    producto.precio,
-
-                imagen:
-                    obtenerURLImagen(
-                        producto.imagen
-                    ),
-
-                genero:
-                    producto.genero,
-
-                categoria_id:
-                    producto.categoria_id
+                id: producto.id,
+                nombre: producto.nombre,
+                precio: obtenerPrecios(producto).precioFinal,
+                imagen: obtenerURLImagen(producto.imagen),
+                genero: producto.genero,
+                categoria_id: producto.categoria_id
             });
 
             mostrarMensaje(
@@ -481,13 +336,9 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         }
 
-
-        guardarFavoritos(
-            favoritos
-        );
+        guardarFavoritos(favoritos);
 
         actualizarCorazones();
-
         actualizarFavoritoModal();
     }
 
@@ -502,9 +353,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const carrito =
                 JSON.parse(
-                    localStorage.getItem(
-                        STORAGE_CARRITO
-                    )
+                    localStorage.getItem(STORAGE_CARRITO)
                 );
 
             return Array.isArray(carrito)
@@ -523,9 +372,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    function guardarCarrito(
-        carrito
-    ) {
+    function guardarCarrito(carrito) {
 
         localStorage.setItem(
             STORAGE_CARRITO,
@@ -536,27 +383,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /* =====================================================
        AGREGAR AL CARRITO
-
-       IMPORTANTE:
-       SOLO agrega el producto.
-       NO redirige a carrito.html.
+       Utiliza el precio final cuando existe descuento.
+       No redirige a carrito.html.
     ===================================================== */
 
-    function agregarAlCarrito(
-        producto
-    ) {
+    function agregarAlCarrito(producto) {
 
-        if (
-            !producto ||
-            !producto.id
-        ) {
+        if (!producto || !producto.id) {
             return false;
         }
 
-
         const stock =
             Number(producto.stock) || 0;
-
 
         if (stock <= 0) {
 
@@ -567,34 +405,22 @@ document.addEventListener("DOMContentLoaded", () => {
             return false;
         }
 
+        const precios = obtenerPrecios(producto);
 
-        let carrito =
-            obtenerCarrito();
-
+        let carrito = obtenerCarrito();
 
         const indice =
             carrito.findIndex(
                 item =>
-                    String(item.id) ===
-                    String(producto.id)
+                    String(item.id) === String(producto.id)
             );
-
-
-        /* =================================================
-           PRODUCTO YA EXISTE
-        ================================================= */
 
         if (indice >= 0) {
 
             const cantidadActual =
-                Number(
-                    carrito[indice].cantidad
-                ) || 0;
+                Number(carrito[indice].cantidad) || 0;
 
-
-            if (
-                cantidadActual >= stock
-            ) {
+            if (cantidadActual >= stock) {
 
                 mostrarMensaje(
                     "No hay más stock disponible"
@@ -603,12 +429,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 return false;
             }
 
-
             carrito[indice].cantidad =
                 cantidadActual + 1;
 
-            carrito[indice].stock =
-                stock;
+            carrito[indice].stock = stock;
 
             carrito[indice].nombre =
                 producto.nombre || "";
@@ -617,12 +441,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 producto.descripcion || "";
 
             carrito[indice].precio =
-                Number(producto.precio) || 0;
+                precios.precioFinal;
 
             carrito[indice].imagen =
-                obtenerURLImagen(
-                    producto.imagen
-                );
+                obtenerURLImagen(producto.imagen);
 
             carrito[indice].genero =
                 producto.genero || "";
@@ -632,57 +454,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } else {
 
-
-            /* =================================================
-               PRODUCTO NUEVO EN CARRITO
-            ================================================= */
-
             carrito.push({
 
-                id:
-                    producto.id,
+                id: producto.id,
+                nombre: producto.nombre || "",
+                descripcion: producto.descripcion || "",
 
-                nombre:
-                    producto.nombre || "",
+                precio: precios.precioFinal,
 
-                descripcion:
-                    producto.descripcion || "",
+                imagen: obtenerURLImagen(producto.imagen),
 
-                precio:
-                    Number(producto.precio) || 0,
-
-                imagen:
-                    obtenerURLImagen(
-                        producto.imagen
-                    ),
-
-                stock:
-                    stock,
-
-                genero:
-                    producto.genero || "",
-
-                categoria_id:
-                    CATEGORIA_GORRAS,
-
-                cantidad:
-                    1
+                stock: stock,
+                genero: producto.genero || "",
+                categoria_id: CATEGORIA_GORRAS,
+                cantidad: 1
             });
         }
 
-
-        guardarCarrito(
-            carrito
-        );
-
+        guardarCarrito(carrito);
 
         actualizarContadorCarrito();
-
 
         mostrarMensaje(
             "Producto agregado al carrito"
         );
-
 
         return true;
     }
@@ -695,47 +490,25 @@ document.addEventListener("DOMContentLoaded", () => {
     function actualizarContadorCarrito() {
 
         const contador =
-            document.getElementById(
-                "contadorCarrito"
-            );
-
+            document.getElementById("contadorCarrito");
 
         if (!contador) {
             return;
         }
 
-
-        const carrito =
-            obtenerCarrito();
-
+        const carrito = obtenerCarrito();
 
         const cantidad =
             carrito.reduce(
                 (total, item) =>
-                    total +
-                    (
-                        Number(
-                            item.cantidad
-                        ) || 0
-                    ),
+                    total + (Number(item.cantidad) || 0),
                 0
             );
 
+        contador.textContent = cantidad;
 
-        contador.textContent =
-            cantidad;
-
-
-        if (cantidad > 0) {
-
-            contador.style.display =
-                "flex";
-
-        } else {
-
-            contador.style.display =
-                "none";
-        }
+        contador.style.display =
+            cantidad > 0 ? "flex" : "none";
     }
 
 
@@ -754,9 +527,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-
         productosTienda.innerHTML = `
-
             <div style="
                 grid-column: 1 / -1;
                 padding: 40px 20px;
@@ -764,82 +535,53 @@ document.addEventListener("DOMContentLoaded", () => {
                 color: #777;
                 font-size: 14px;
             ">
-
                 Cargando gorras...
-
             </div>
-
         `;
-
 
         try {
 
             const {
                 data,
                 error
-            } =
-                await supabaseClient
-                    .from("productos")
-                    .select(`
-                        id,
-                        nombre,
-                        genero,
-                        descripcion,
-                        precio,
-                        stock,
-                        imagen,
-                        activo,
-                        categoria_id,
-                        creado_en
-                    `)
-                    .eq(
-                        "categoria_id",
-                        CATEGORIA_GORRAS
-                    )
-                    .eq(
-                        "activo",
-                        true
-                    )
-                    .order(
-                        "creado_en",
-                        {
-                            ascending: false
-                        }
-                    );
-
+            } = await supabaseClient
+                .from("productos")
+                .select(`
+                    id,
+                    nombre,
+                    genero,
+                    descripcion,
+                    precio,
+                    descuento,
+                    precio_final,
+                    stock,
+                    imagen,
+                    activo,
+                    categoria_id,
+                    creado_en
+                `)
+                .eq("categoria_id", CATEGORIA_GORRAS)
+                .eq("activo", true)
+                .order("creado_en", {
+                    ascending: false
+                });
 
             if (error) {
                 throw error;
             }
 
-
             productos =
                 Array.isArray(data)
-                    ? data
+                    ? data.filter(
+                        producto =>
+                            Number(producto.categoria_id) ===
+                            CATEGORIA_GORRAS
+                    )
                     : [];
 
-
-            /* =================================================
-               SEGURIDAD EXTRA:
-               SOLO GORRAS
-            ================================================= */
-
-            productos =
-                productos.filter(
-                    producto =>
-                        Number(
-                            producto.categoria_id
-                        ) ===
-                        CATEGORIA_GORRAS
-                );
-
-
-            productosFiltrados =
-                [...productos];
-
+            productosFiltrados = [...productos];
 
             mostrarProductos();
-
 
         } catch (error) {
 
@@ -848,21 +590,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 error
             );
 
-
             productos = [];
-
             productosFiltrados = [];
 
-
             productosTienda.innerHTML = `
-
                 <div style="
                     grid-column: 1 / -1;
                     padding: 50px 20px;
                     text-align: center;
                     color: #d00000;
                 ">
-
                     <i
                         class="fa-solid fa-triangle-exclamation"
                         style="
@@ -881,20 +618,13 @@ document.addEventListener("DOMContentLoaded", () => {
                         font-size:13px;
                         color:#777;
                     ">
-
                         Revisa tu conexión e inténtalo nuevamente.
-
                     </p>
-
                 </div>
-
             `;
 
-
             if (sinResultados) {
-
-                sinResultados.style.display =
-                    "none";
+                sinResultados.style.display = "none";
             }
         }
     }
@@ -904,26 +634,16 @@ document.addEventListener("DOMContentLoaded", () => {
        NORMALIZAR GÉNERO
     ===================================================== */
 
-    function normalizarGenero(
-        genero
-    ) {
+    function normalizarGenero(genero) {
 
         let valor =
-            String(
-                genero || ""
-            )
+            String(genero || "")
                 .trim()
                 .toLowerCase();
 
-
         valor =
-            valor
-                .normalize("NFD")
-                .replace(
-                    /[\u0300-\u036f]/g,
-                    ""
-                );
-
+            valor.normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
 
         if (
             valor === "hombre" ||
@@ -931,10 +651,8 @@ document.addEventListener("DOMContentLoaded", () => {
             valor === "men" ||
             valor === "para el"
         ) {
-
             return "hombre";
         }
-
 
         if (
             valor === "mujer" ||
@@ -942,18 +660,12 @@ document.addEventListener("DOMContentLoaded", () => {
             valor === "women" ||
             valor === "para ella"
         ) {
-
             return "mujer";
         }
 
-
-        if (
-            valor === "unisex"
-        ) {
-
+        if (valor === "unisex") {
             return "unisex";
         }
-
 
         return valor;
     }
@@ -965,142 +677,64 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function aplicarFiltros() {
 
-        let resultado =
-            [...productos];
+        let resultado = [...productos];
 
-
-        /* =================================================
-           FILTRO GÉNERO
-
-           TODOS:
-           Hombre + Mujer + Unisex
-
-           HOMBRE:
-           Hombre + Unisex
-
-           MUJER:
-           Mujer + Unisex
-
-           UNISEX:
-           Unisex solamente
-        ================================================= */
-
-        if (
-            generoActual &&
-            generoActual !== "todos"
-        ) {
+        if (generoActual && generoActual !== "todos") {
 
             resultado =
-                resultado.filter(
-                    producto => {
+                resultado.filter(producto => {
 
-                        const generoProducto =
-                            normalizarGenero(
-                                producto.genero
-                            );
+                    const generoProducto =
+                        normalizarGenero(producto.genero);
 
-
-                        if (
-                            generoActual ===
-                            "hombre"
-                        ) {
-
-                            return (
-                                generoProducto ===
-                                "hombre" ||
-                                generoProducto ===
-                                "unisex"
-                            );
-                        }
-
-
-                        if (
-                            generoActual ===
-                            "mujer"
-                        ) {
-
-                            return (
-                                generoProducto ===
-                                "mujer" ||
-                                generoProducto ===
-                                "unisex"
-                            );
-                        }
-
-
-                        if (
-                            generoActual ===
-                            "unisex"
-                        ) {
-
-                            return (
-                                generoProducto ===
-                                "unisex"
-                            );
-                        }
-
-
+                    if (generoActual === "hombre") {
                         return (
-                            generoProducto ===
-                            generoActual
+                            generoProducto === "hombre" ||
+                            generoProducto === "unisex"
                         );
                     }
-                );
+
+                    if (generoActual === "mujer") {
+                        return (
+                            generoProducto === "mujer" ||
+                            generoProducto === "unisex"
+                        );
+                    }
+
+                    if (generoActual === "unisex") {
+                        return generoProducto === "unisex";
+                    }
+
+                    return generoProducto === generoActual;
+                });
         }
-
-
-        /* =================================================
-           BUSCADOR
-        ================================================= */
 
         const texto =
             buscarProducto
-                ? buscarProducto.value
-                    .trim()
-                    .toLowerCase()
+                ? buscarProducto.value.trim().toLowerCase()
                 : "";
-
 
         if (texto) {
 
             resultado =
-                resultado.filter(
-                    producto => {
+                resultado.filter(producto => {
 
-                        const nombre =
-                            String(
-                                producto.nombre ||
-                                ""
-                            ).toLowerCase();
+                    const nombre =
+                        String(producto.nombre || "").toLowerCase();
 
+                    const descripcion =
+                        String(producto.descripcion || "").toLowerCase();
 
-                        const descripcion =
-                            String(
-                                producto.descripcion ||
-                                ""
-                            ).toLowerCase();
+                    const genero =
+                        String(producto.genero || "").toLowerCase();
 
-
-                        const genero =
-                            String(
-                                producto.genero ||
-                                ""
-                            ).toLowerCase();
-
-
-                        return (
-                            nombre.includes(texto) ||
-                            descripcion.includes(texto) ||
-                            genero.includes(texto)
-                        );
-                    }
-                );
+                    return (
+                        nombre.includes(texto) ||
+                        descripcion.includes(texto) ||
+                        genero.includes(texto)
+                    );
+                });
         }
-
-
-        /* =================================================
-           CATEGORÍA
-        ================================================= */
 
         if (
             filtroCategoria &&
@@ -1108,25 +742,15 @@ document.addEventListener("DOMContentLoaded", () => {
             filtroCategoria.value !== "todos"
         ) {
 
-            if (
-                filtroCategoria.value !==
-                "gorras"
-            ) {
-
+            if (filtroCategoria.value !== "gorras") {
                 resultado = [];
             }
         }
-
-
-        /* =================================================
-           ORDEN
-        ================================================= */
 
         const orden =
             ordenarProductos
                 ? ordenarProductos.value
                 : "";
-
 
         switch (orden) {
 
@@ -1134,107 +758,70 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 resultado.sort(
                     (a, b) =>
-                        Number(
-                            a.precio || 0
-                        ) -
-                        Number(
-                            b.precio || 0
-                        )
+                        obtenerPrecios(a).precioFinal -
+                        obtenerPrecios(b).precioFinal
                 );
 
                 break;
-
 
             case "precio-mayor":
 
                 resultado.sort(
                     (a, b) =>
-                        Number(
-                            b.precio || 0
-                        ) -
-                        Number(
-                            a.precio || 0
-                        )
+                        obtenerPrecios(b).precioFinal -
+                        obtenerPrecios(a).precioFinal
                 );
 
                 break;
-
 
             case "nombre-az":
 
                 resultado.sort(
                     (a, b) =>
-                        String(
-                            a.nombre || ""
-                        ).localeCompare(
-                            String(
-                                b.nombre || ""
-                            ),
+                        String(a.nombre || "").localeCompare(
+                            String(b.nombre || ""),
                             "es",
-                            {
-                                sensitivity:
-                                    "base"
-                            }
+                            { sensitivity: "base" }
                         )
                 );
 
                 break;
-
 
             case "nombre-za":
 
                 resultado.sort(
                     (a, b) =>
-                        String(
-                            b.nombre || ""
-                        ).localeCompare(
-                            String(
-                                a.nombre || ""
-                            ),
+                        String(b.nombre || "").localeCompare(
+                            String(a.nombre || ""),
                             "es",
-                            {
-                                sensitivity:
-                                    "base"
-                            }
+                            { sensitivity: "base" }
                         )
                 );
 
                 break;
-
 
             case "nuevo":
 
                 resultado.sort(
                     (a, b) =>
-                        new Date(
-                            b.creado_en || 0
-                        ) -
-                        new Date(
-                            a.creado_en || 0
-                        )
+                        new Date(b.creado_en || 0) -
+                        new Date(a.creado_en || 0)
                 );
 
                 break;
-
 
             case "stock":
 
                 resultado.sort(
                     (a, b) =>
-                        Number(
-                            b.stock || 0
-                        ) -
-                        Number(
-                            a.stock || 0
-                        )
+                        Number(b.stock || 0) -
+                        Number(a.stock || 0)
                 );
 
                 break;
         }
 
-
-        productosFiltrados =
-            resultado;
+        productosFiltrados = resultado;
     }
 
 
@@ -1246,47 +833,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
         aplicarFiltros();
 
+        productosTienda.innerHTML = "";
 
-        productosTienda.innerHTML =
-            "";
-
-
-        if (
-            productosFiltrados.length === 0
-        ) {
+        if (productosFiltrados.length === 0) {
 
             if (sinResultados) {
-
-                sinResultados.style.display =
-                    "block";
+                sinResultados.style.display = "block";
             }
 
             return;
         }
 
-
         if (sinResultados) {
-
-            sinResultados.style.display =
-                "none";
+            sinResultados.style.display = "none";
         }
 
+        productosFiltrados.forEach(producto => {
 
-        productosFiltrados.forEach(
-            producto => {
+            const tarjeta =
+                crearTarjetaProducto(producto);
 
-                const tarjeta =
-                    crearTarjetaProducto(
-                        producto
-                    );
-
-
-                productosTienda.appendChild(
-                    tarjeta
-                );
-            }
-        );
-
+            productosTienda.appendChild(tarjeta);
+        });
 
         actualizarCorazones();
     }
@@ -1296,80 +864,47 @@ document.addEventListener("DOMContentLoaded", () => {
        CREAR TARJETA
     ===================================================== */
 
-    function crearTarjetaProducto(
-        producto
-    ) {
+    function crearTarjetaProducto(producto) {
 
         const tarjeta =
-            document.createElement(
-                "article"
-            );
+            document.createElement("article");
 
-
-        tarjeta.className =
-            "producto-card";
-
-
-        tarjeta.dataset.id =
-            producto.id;
-
+        tarjeta.className = "producto-card";
+        tarjeta.dataset.id = producto.id;
 
         const stock =
             Number(producto.stock) || 0;
 
-
-        const precio =
-            Number(producto.precio) || 0;
-
+        const precios =
+            obtenerPrecios(producto);
 
         const imagen =
-            obtenerURLImagen(
-                producto.imagen
-            );
-
+            obtenerURLImagen(producto.imagen);
 
         const favorito =
-            esFavorito(
-                producto.id
-            );
-
+            esFavorito(producto.id);
 
         let textoStock = "";
-
         let claseStock = "";
-
 
         if (stock <= 0) {
 
-            textoStock =
-                "Agotado";
-
-            claseStock =
-                "agotado";
+            textoStock = "Agotado";
+            claseStock = "agotado";
 
         } else if (stock <= 3) {
 
-            textoStock =
-                `Poco stock · ${stock} disponibles`;
-
-            claseStock =
-                "poco-stock";
+            textoStock = `Poco stock · ${stock} disponibles`;
+            claseStock = "poco-stock";
 
         } else {
 
-            textoStock =
-                `${stock} disponibles`;
-
-            claseStock =
-                "disponible";
+            textoStock = `${stock} disponibles`;
+            claseStock = "disponible";
         }
 
-
         const generoTexto =
-            obtenerTextoGenero(
-                producto.genero
-            );
-
+            obtenerTextoGenero(producto.genero);
 
         tarjeta.innerHTML = `
 
@@ -1378,208 +913,132 @@ document.addEventListener("DOMContentLoaded", () => {
                 <img
                     class="producto-imagen"
                     src="${escaparHTML(imagen)}"
-                    alt="${escaparHTML(
-            producto.nombre ||
-            "Gorra"
-        )}"
+                    alt="${escaparHTML(producto.nombre || "Gorra")}"
                     loading="lazy"
-                    onerror="
-                        this.onerror=null;
-                        this.src='${PLACEHOLDER}';
-                    "
                 >
 
                 <button
                     type="button"
-                    class="btn-favorito ${favorito
-                ? "favorito-activo"
-                : ""
-            }"
-                    data-id="${producto.id}"
-                    aria-label="${favorito
-                ? "Quitar de favoritos"
-                : "Agregar a favoritos"
-            }"
+                    class="btn-favorito ${favorito ? "favorito-activo" : ""}"
+                    data-id="${escaparHTML(producto.id)}"
+                    aria-label="${favorito ? "Quitar de favoritos" : "Agregar a favoritos"}"
                 >
-
-                    <i class="${favorito
-                ? "fa-solid fa-heart"
-                : "fa-regular fa-heart"
-            }"></i>
-
+                    <i class="${favorito ? "fa-solid fa-heart" : "fa-regular fa-heart"}"></i>
                 </button>
 
             </div>
-
 
             <div class="producto-info">
 
                 <span class="producto-genero">
-
-                    ${escaparHTML(
-                generoTexto
-            )}
-
+                    ${escaparHTML(generoTexto)}
                 </span>
 
-
                 <h3 class="producto-nombre">
-
-                    ${escaparHTML(
-                producto.nombre ||
-                "Sin nombre"
-            )}
-
+                    ${escaparHTML(producto.nombre || "Sin nombre")}
                 </h3>
 
-
                 <p class="producto-descripcion">
-
-                    ${escaparHTML(
-                producto.descripcion ||
-                "Sin descripción disponible."
-            )}
-
+                    ${escaparHTML(producto.descripcion || "Sin descripción disponible.")}
                 </p>
 
+                ${precios.descuento > 0 ? `
 
-                <div class="producto-precio">
+                    <div class="producto-precio producto-precio-oferta">
 
-                    ${formatearPrecio(
-                precio
-            )}
+                        <span class="precio-original">
+                            Q${formatearPrecio(precios.precioOriginal)}
+                        </span>
 
-                </div>
+                        <span class="precio-descuento">
+                            Q${formatearPrecio(precios.precioFinal)}
+                        </span>
 
+                        <span class="producto-etiqueta-descuento">
+                            -${escaparHTML(precios.descuento)}
+                        </span>
+
+                    </div>
+
+                ` : `
+
+                    <div class="producto-precio">
+                        Q${formatearPrecio(precios.precioOriginal)}
+                    </div>
+
+                `}
 
                 <div class="producto-stock ${claseStock}">
-
-                    ${escaparHTML(
-                textoStock
-            )}
-
+                    ${escaparHTML(textoStock)}
                 </div>
-
 
                 <button
                     type="button"
                     class="btn-comprar"
-                    data-id="${producto.id}"
-                    ${stock <= 0
-                ? "disabled"
-                : ""
-            }
+                    data-id="${escaparHTML(producto.id)}"
+                    ${stock <= 0 ? "disabled" : ""}
                 >
-
-                    ${stock <= 0
-                ? "Agotado"
-                : "Agregar al carrito"
-            }
-
+                    ${stock <= 0 ? "Agotado" : "Agregar al carrito"}
                 </button>
 
             </div>
-
         `;
 
+        const imagenElemento =
+            tarjeta.querySelector(".producto-imagen");
 
-        /* =================================================
-           CLICK TARJETA
+        if (imagenElemento) {
 
-           Si se presiona el botón comprar
-           NO abrir el modal.
-        ================================================= */
+            imagenElemento.addEventListener("error", function () {
 
-        tarjeta.addEventListener(
-            "click",
-            event => {
+                this.onerror = null;
+                this.src = PLACEHOLDER;
+            });
+        }
 
-                if (
-                    event.target.closest(
-                        ".btn-favorito"
-                    )
-                ) {
+        tarjeta.addEventListener("click", event => {
 
-                    return;
-                }
-
-
-                if (
-                    event.target.closest(
-                        ".btn-comprar"
-                    )
-                ) {
-
-                    return;
-                }
-
-
-                abrirModalProducto(
-                    producto
-                );
+            if (event.target.closest(".btn-favorito")) {
+                return;
             }
-        );
 
+            if (event.target.closest(".btn-comprar")) {
+                return;
+            }
 
-        /* =================================================
-           FAVORITO
-        ================================================= */
+            abrirModalProducto(producto);
+        });
 
         const botonFavorito =
-            tarjeta.querySelector(
-                ".btn-favorito"
-            );
-
+            tarjeta.querySelector(".btn-favorito");
 
         if (botonFavorito) {
 
-            botonFavorito.addEventListener(
-                "click",
-                event => {
+            botonFavorito.addEventListener("click", event => {
 
-                    event.stopPropagation();
+                event.stopPropagation();
 
-                    alternarFavorito(
-                        producto
-                    );
-                }
-            );
+                alternarFavorito(producto);
+            });
         }
 
-
-        /* =================================================
-           BOTÓN AGREGAR AL CARRITO
-        ================================================= */
-
         const botonComprar =
-            tarjeta.querySelector(
-                ".btn-comprar"
-            );
-
+            tarjeta.querySelector(".btn-comprar");
 
         if (botonComprar) {
 
-            botonComprar.addEventListener(
-                "click",
-                event => {
+            botonComprar.addEventListener("click", event => {
 
-                    event.preventDefault();
+                event.preventDefault();
+                event.stopPropagation();
 
-                    event.stopPropagation();
-
-
-                    if (stock <= 0) {
-                        return;
-                    }
-
-
-                    agregarAlCarrito(
-                        producto
-                    );
+                if (stock <= 0) {
+                    return;
                 }
-            );
-        }
 
+                agregarAlCarrito(producto);
+            });
+        }
 
         return tarjeta;
     }
@@ -1589,43 +1048,24 @@ document.addEventListener("DOMContentLoaded", () => {
        GÉNERO
     ===================================================== */
 
-    function obtenerTextoGenero(
-        genero
-    ) {
+    function obtenerTextoGenero(genero) {
 
         const valor =
-            normalizarGenero(
-                genero
-            );
+            normalizarGenero(genero);
 
-
-        if (
-            valor === "hombre"
-        ) {
-
+        if (valor === "hombre") {
             return "Gorras para él";
         }
 
-
-        if (
-            valor === "mujer"
-        ) {
-
+        if (valor === "mujer") {
             return "Gorras para ella";
         }
 
-
-        if (
-            valor === "unisex"
-        ) {
-
+        if (valor === "unisex") {
             return "Gorras unisex";
         }
 
-
-        return genero
-            ? String(genero)
-            : "Gorras";
+        return genero ? String(genero) : "Gorras";
     }
 
 
@@ -1633,177 +1073,125 @@ document.addEventListener("DOMContentLoaded", () => {
        MODAL
     ===================================================== */
 
-    function abrirModalProducto(
-        producto
-    ) {
+    function abrirModalProducto(producto) {
 
         if (!modalProducto) {
             return;
         }
 
-
-        productoModalActual =
-            producto;
-
+        productoModalActual = producto;
 
         const imagen =
-            obtenerURLImagen(
-                producto.imagen
-            );
-
-
-        const precio =
-            Number(producto.precio) || 0;
-
+            obtenerURLImagen(producto.imagen);
 
         const stock =
             Number(producto.stock) || 0;
 
-
-        /* =================================================
-           IMAGEN
-        ================================================= */
+        const precios =
+            obtenerPrecios(producto);
 
         if (modalProductoImagen) {
 
-            modalProductoImagen.src =
-                imagen;
+            modalProductoImagen.src = imagen;
+            modalProductoImagen.alt = producto.nombre || "Gorra";
 
-            modalProductoImagen.alt =
-                producto.nombre ||
-                "Gorra";
+            modalProductoImagen.onerror = function () {
 
-
-            modalProductoImagen.onerror =
-                function () {
-
-                    this.onerror =
-                        null;
-
-                    this.src =
-                        PLACEHOLDER;
-                };
+                this.onerror = null;
+                this.src = PLACEHOLDER;
+            };
         }
-
-
-        /* =================================================
-           NOMBRE
-        ================================================= */
 
         if (modalProductoNombre) {
-
             modalProductoNombre.textContent =
-                producto.nombre ||
-                "Sin nombre";
+                producto.nombre || "Sin nombre";
         }
-
-
-        /* =================================================
-           DESCRIPCIÓN
-        ================================================= */
 
         if (modalProductoDescripcion) {
 
             const descripcion =
-                String(
-                    producto.descripcion || ""
-                ).trim();
+                String(producto.descripcion || "").trim();
 
+            modalProductoDescripcion.textContent =
+                descripcion || "Sin descripción disponible.";
 
-            if (descripcion) {
+            modalProductoDescripcion.style.display = "block";
+        }
 
-                modalProductoDescripcion.textContent =
-                    descripcion;
+        /* PRECIO ORIGINAL */
+
+        if (modalProductoPrecioOriginal) {
+
+            if (precios.descuento > 0) {
+
+                modalProductoPrecioOriginal.textContent =
+                    `Q${formatearPrecio(precios.precioOriginal)}`;
+
+                modalProductoPrecioOriginal.style.display = "block";
 
             } else {
 
-                modalProductoDescripcion.textContent =
-                    "Sin descripción disponible.";
+                modalProductoPrecioOriginal.textContent = "";
+                modalProductoPrecioOriginal.style.display = "none";
             }
-
-
-            modalProductoDescripcion.style.display =
-                "block";
         }
 
-
-        /* =================================================
-           PRECIO
-        ================================================= */
+        /* PRECIO FINAL */
 
         if (modalProductoPrecio) {
 
             modalProductoPrecio.textContent =
-                formatearPrecio(
-                    precio
-                );
+                `Q${formatearPrecio(precios.precioFinal)}`;
         }
 
+        /* ETIQUETA NEGRA */
 
-        /* =================================================
-           GORRAS NO USA DESCUENTOS
-        ================================================= */
+        if (modalProductoDescuento) {
 
-        if (
-            modalProductoPrecioOriginal
-        ) {
+            if (precios.descuento > 0) {
 
-            modalProductoPrecioOriginal.style.display =
-                "none";
+                modalProductoDescuento.textContent =
+                    `-${precios.descuento}`;
+
+                modalProductoDescuento.style.display = "inline-flex";
+
+            } else {
+
+                modalProductoDescuento.textContent = "";
+                modalProductoDescuento.style.display = "none";
+            }
         }
 
-
-        if (
-            modalProductoDescuento
-        ) {
-
-            modalProductoDescuento.style.display =
-                "none";
-        }
-
-
-        /* =================================================
-           STOCK
-        ================================================= */
+        /* STOCK */
 
         if (modalProductoStock) {
 
             if (stock <= 0) {
 
-                modalProductoStock.textContent =
-                    "Agotado";
-
-                modalProductoStock.style.color =
-                    "#d00000";
+                modalProductoStock.textContent = "Agotado";
+                modalProductoStock.style.color = "#d00000";
 
             } else if (stock <= 3) {
 
                 modalProductoStock.textContent =
                     `Poco stock · ${stock} disponibles`;
 
-                modalProductoStock.style.color =
-                    "#d97706";
+                modalProductoStock.style.color = "#d97706";
 
             } else {
 
                 modalProductoStock.textContent =
                     `${stock} disponibles`;
 
-                modalProductoStock.style.color =
-                    "#188038";
+                modalProductoStock.style.color = "#188038";
             }
         }
 
-
-        /* =================================================
-           BOTÓN CARRITO DEL MODAL
-        ================================================= */
+        /* BOTÓN CARRITO */
 
         if (modalProductoComprar) {
 
-            modalProductoComprar.disabled =
-                stock <= 0;
-
+            modalProductoComprar.disabled = stock <= 0;
 
             modalProductoComprar.innerHTML =
                 stock <= 0
@@ -1817,26 +1205,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     `;
         }
 
-
-        /* =================================================
-           FAVORITO
-        ================================================= */
-
         actualizarFavoritoModal();
 
-
-        /* =================================================
-           ABRIR
-        ================================================= */
-
-        modalProducto.classList.add(
-            "activo"
-        );
-
-
-        document.body.classList.add(
-            "modal-abierto"
-        );
+        modalProducto.classList.add("activo");
+        document.body.classList.add("modal-abierto");
     }
 
 
@@ -1850,19 +1222,10 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        modalProducto.classList.remove("activo");
+        document.body.classList.remove("modal-abierto");
 
-        modalProducto.classList.remove(
-            "activo"
-        );
-
-
-        document.body.classList.remove(
-            "modal-abierto"
-        );
-
-
-        productoModalActual =
-            null;
+        productoModalActual = null;
     }
 
 
@@ -1872,44 +1235,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function actualizarFavoritoModal() {
 
-        if (
-            !modalProductoFavorito ||
-            !productoModalActual
-        ) {
-
+        if (!modalProductoFavorito || !productoModalActual) {
             return;
         }
 
-
         const favorito =
-            esFavorito(
-                productoModalActual.id
-            );
-
+            esFavorito(productoModalActual.id);
 
         if (favorito) {
 
             modalProductoFavorito.innerHTML = `
-
                 <i class="fa-solid fa-heart"></i>
                 Quitar de favoritos
-
             `;
 
-            modalProductoFavorito.style.color =
-                "#e00000";
+            modalProductoFavorito.style.color = "#e00000";
 
         } else {
 
             modalProductoFavorito.innerHTML = `
-
                 <i class="fa-regular fa-heart"></i>
                 Agregar a favoritos
-
             `;
 
-            modalProductoFavorito.style.color =
-                "#111";
+            modalProductoFavorito.style.color = "#111";
         }
     }
 
@@ -1921,44 +1270,29 @@ document.addEventListener("DOMContentLoaded", () => {
     function actualizarCorazones() {
 
         document
-            .querySelectorAll(
-                ".btn-favorito"
-            )
-            .forEach(
-                boton => {
+            .querySelectorAll(".btn-favorito")
+            .forEach(boton => {
 
-                    const id =
-                        boton.dataset.id;
+                const id = boton.dataset.id;
+                const activo = esFavorito(id);
 
+                boton.classList.toggle(
+                    "favorito-activo",
+                    activo
+                );
 
-                    const activo =
-                        esFavorito(id);
+                boton.innerHTML =
+                    activo
+                        ? `<i class="fa-solid fa-heart"></i>`
+                        : `<i class="fa-regular fa-heart"></i>`;
 
-
-                    boton.classList.toggle(
-                        "favorito-activo",
-                        activo
-                    );
-
-
-                    boton.innerHTML =
-                        activo
-                            ? `
-                                <i class="fa-solid fa-heart"></i>
-                            `
-                            : `
-                                <i class="fa-regular fa-heart"></i>
-                            `;
-
-
-                    boton.setAttribute(
-                        "aria-label",
-                        activo
-                            ? "Quitar de favoritos"
-                            : "Agregar a favoritos"
-                    );
-                }
-            );
+                boton.setAttribute(
+                    "aria-label",
+                    activo
+                        ? "Quitar de favoritos"
+                        : "Agregar a favoritos"
+                );
+            });
     }
 
 
@@ -1967,82 +1301,48 @@ document.addEventListener("DOMContentLoaded", () => {
     ===================================================== */
 
     if (cerrarModalProducto) {
-
-        cerrarModalProducto.addEventListener(
-            "click",
-            cerrarModal
-        );
+        cerrarModalProducto.addEventListener("click", cerrarModal);
     }
-
 
     if (modalProducto) {
 
-        modalProducto.addEventListener(
-            "click",
-            event => {
+        modalProducto.addEventListener("click", event => {
 
-                if (
-                    event.target ===
-                    modalProducto
-                ) {
-
-                    cerrarModal();
-                }
-            }
-        );
-    }
-
-
-    document.addEventListener(
-        "keydown",
-        event => {
-
-            if (
-                event.key === "Escape" &&
-                modalProducto &&
-                modalProducto.classList.contains(
-                    "activo"
-                )
-            ) {
-
+            if (event.target === modalProducto) {
                 cerrarModal();
             }
+        });
+    }
+
+    document.addEventListener("keydown", event => {
+
+        if (
+            event.key === "Escape" &&
+            modalProducto &&
+            modalProducto.classList.contains("activo")
+        ) {
+            cerrarModal();
         }
-    );
+    });
 
 
     /* =====================================================
-       BOTÓN AGREGAR AL CARRITO DEL MODAL
-
-       IMPORTANTE:
-       SOLO agrega al carrito.
-       NO redirige a carrito.html.
+       BOTÓN CARRITO DEL MODAL
     ===================================================== */
 
     if (modalProductoComprar) {
 
-        modalProductoComprar.addEventListener(
-            "click",
-            event => {
+        modalProductoComprar.addEventListener("click", event => {
 
-                event.preventDefault();
+            event.preventDefault();
+            event.stopPropagation();
 
-                event.stopPropagation();
-
-
-                if (
-                    !productoModalActual
-                ) {
-
-                    return;
-                }
-
-
-                agregarAlCarrito(
-                    productoModalActual
-                );
+            if (!productoModalActual) {
+                return;
             }
-        );
+
+            agregarAlCarrito(productoModalActual);
+        });
     }
 
 
@@ -2052,137 +1352,76 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (modalProductoFavorito) {
 
-        modalProductoFavorito.addEventListener(
-            "click",
-            event => {
+        modalProductoFavorito.addEventListener("click", event => {
 
-                event.preventDefault();
+            event.preventDefault();
 
-
-                if (
-                    !productoModalActual
-                ) {
-
-                    return;
-                }
-
-
-                alternarFavorito(
-                    productoModalActual
-                );
+            if (!productoModalActual) {
+                return;
             }
-        );
+
+            alternarFavorito(productoModalActual);
+        });
     }
 
 
     /* =====================================================
        BOTONES DE GÉNERO
-
-       IMPORTANTE:
-
-       Normalizamos valores como:
-
-       Para él
-       Para ella
-       Hombre
-       Mujer
-       Masculino
-       Femenino
-       Unisex
-
-       para evitar problemas con acentos o
-       diferentes valores en el HTML.
     ===================================================== */
 
-    botonesGenero.forEach(
-        boton => {
+    botonesGenero.forEach(boton => {
 
-            boton.addEventListener(
-                "click",
-                () => {
+        boton.addEventListener("click", () => {
 
-                    botonesGenero.forEach(
-                        otroBoton => {
+            botonesGenero.forEach(otroBoton => {
+                otroBoton.classList.remove("active");
+            });
 
-                            otroBoton.classList.remove(
-                                "active"
-                            );
-                        }
-                    );
+            boton.classList.add("active");
 
+            let valorGenero =
+                String(
+                    boton.dataset.genero ||
+                    boton.textContent ||
+                    "todos"
+                )
+                    .trim()
+                    .toLowerCase();
 
-                    boton.classList.add(
-                        "active"
-                    );
+            valorGenero =
+                valorGenero.normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "");
 
+            if (
+                valorGenero === "para el" ||
+                valorGenero === "hombre" ||
+                valorGenero === "masculino" ||
+                valorGenero === "men"
+            ) {
 
-                    let valorGenero =
-                        String(
-                            boton.dataset.genero ||
-                            boton.textContent ||
-                            "todos"
-                        )
-                            .trim()
-                            .toLowerCase();
+                generoActual = "hombre";
 
+            } else if (
+                valorGenero === "para ella" ||
+                valorGenero === "mujer" ||
+                valorGenero === "femenino" ||
+                valorGenero === "women"
+            ) {
 
-                    valorGenero =
-                        valorGenero
-                            .normalize("NFD")
-                            .replace(
-                                /[\u0300-\u036f]/g,
-                                ""
-                            );
+                generoActual = "mujer";
 
+            } else if (valorGenero === "unisex") {
 
-                    if (
-                        valorGenero ===
-                        "para el" ||
-                        valorGenero ===
-                        "hombre" ||
-                        valorGenero ===
-                        "masculino" ||
-                        valorGenero ===
-                        "men"
-                    ) {
+                generoActual = "unisex";
 
-                        generoActual =
-                            "hombre";
+            } else {
 
-                    } else if (
-                        valorGenero ===
-                        "para ella" ||
-                        valorGenero ===
-                        "mujer" ||
-                        valorGenero ===
-                        "femenino" ||
-                        valorGenero ===
-                        "women"
-                    ) {
+                generoActual = "todos";
+            }
 
-                        generoActual =
-                            "mujer";
-
-                    } else if (
-                        valorGenero ===
-                        "unisex"
-                    ) {
-
-                        generoActual =
-                            "unisex";
-
-                    } else {
-
-                        generoActual =
-                            "todos";
-                    }
-
-
-                    mostrarProductos();
-                }
-            );
-        }
-    );
+            mostrarProductos();
+        });
+    });
 
 
     /* =====================================================
@@ -2191,13 +1430,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (buscarProducto) {
 
-        buscarProducto.addEventListener(
-            "input",
-            () => {
-
-                mostrarProductos();
-            }
-        );
+        buscarProducto.addEventListener("input", () => {
+            mostrarProductos();
+        });
     }
 
 
@@ -2207,13 +1442,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (filtroCategoria) {
 
-        filtroCategoria.addEventListener(
-            "change",
-            () => {
-
-                mostrarProductos();
-            }
-        );
+        filtroCategoria.addEventListener("change", () => {
+            mostrarProductos();
+        });
     }
 
 
@@ -2223,13 +1454,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (ordenarProductos) {
 
-        ordenarProductos.addEventListener(
-            "change",
-            () => {
-
-                mostrarProductos();
-            }
-        );
+        ordenarProductos.addEventListener("change", () => {
+            mostrarProductos();
+        });
     }
 
 
@@ -2237,22 +1464,14 @@ document.addEventListener("DOMContentLoaded", () => {
        FORMATEAR PRECIO
     ===================================================== */
 
-    function formatearPrecio(
-        precio
-    ) {
+    function formatearPrecio(precio) {
 
-        const numero =
-            Number(precio) || 0;
+        const numero = Number(precio) || 0;
 
-
-        return numero.toLocaleString(
-            "es-GT",
-            {
-                style: "currency",
-                currency: "GTQ",
-                minimumFractionDigits: 2
-            }
-        );
+        return numero.toLocaleString("es-GT", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
     }
 
 
@@ -2260,33 +1479,14 @@ document.addEventListener("DOMContentLoaded", () => {
        ESCAPAR HTML
     ===================================================== */
 
-    function escaparHTML(
-        valor
-    ) {
+    function escaparHTML(valor) {
 
-        return String(
-            valor ?? ""
-        )
-            .replace(
-                /&/g,
-                "&amp;"
-            )
-            .replace(
-                /</g,
-                "&lt;"
-            )
-            .replace(
-                />/g,
-                "&gt;"
-            )
-            .replace(
-                /"/g,
-                "&quot;"
-            )
-            .replace(
-                /'/g,
-                "&#039;"
-            );
+        return String(valor ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
     }
 
 
@@ -2294,180 +1494,94 @@ document.addEventListener("DOMContentLoaded", () => {
        MENSAJES
     ===================================================== */
 
-    function mostrarMensaje(
-        mensaje
-    ) {
+    function mostrarMensaje(mensaje) {
 
         let contenedor =
-            document.querySelector(
-                ".mensaje-gorras"
-            );
-
+            document.querySelector(".mensaje-gorras");
 
         if (!contenedor) {
 
             contenedor =
-                document.createElement(
-                    "div"
-                );
+                document.createElement("div");
 
+            contenedor.className = "mensaje-gorras";
 
-            contenedor.className =
-                "mensaje-gorras";
-
-
-            contenedor.style.position =
-                "fixed";
-
-
-            contenedor.style.left =
-                "50%";
-
-
-            contenedor.style.bottom =
-                "90px";
-
+            contenedor.style.position = "fixed";
+            contenedor.style.left = "50%";
+            contenedor.style.bottom = "90px";
 
             contenedor.style.transform =
                 "translateX(-50%) translateY(20px)";
 
-
-            contenedor.style.zIndex =
-                "999999";
-
-
-            contenedor.style.padding =
-                "12px 18px";
-
-
-            contenedor.style.background =
-                "#050505";
-
-
-            contenedor.style.color =
-                "#fff";
-
-
-            contenedor.style.borderRadius =
-                "9px";
-
-
-            contenedor.style.fontSize =
-                "13px";
-
-
-            contenedor.style.fontWeight =
-                "600";
-
+            contenedor.style.zIndex = "999999";
+            contenedor.style.padding = "12px 18px";
+            contenedor.style.background = "#050505";
+            contenedor.style.color = "#fff";
+            contenedor.style.borderRadius = "9px";
+            contenedor.style.fontSize = "13px";
+            contenedor.style.fontWeight = "600";
 
             contenedor.style.boxShadow =
                 "0 8px 25px rgba(0,0,0,.2)";
 
+            contenedor.style.opacity = "0";
+            contenedor.style.pointerEvents = "none";
+            contenedor.style.transition = "all .25s ease";
 
-            contenedor.style.opacity =
-                "0";
-
-
-            contenedor.style.pointerEvents =
-                "none";
-
-
-            contenedor.style.transition =
-                "all .25s ease";
-
-
-            document.body.appendChild(
-                contenedor
-            );
+            document.body.appendChild(contenedor);
         }
 
+        contenedor.textContent = mensaje;
 
-        contenedor.textContent =
-            mensaje;
-
-
-        contenedor.style.opacity =
-            "1";
-
+        contenedor.style.opacity = "1";
 
         contenedor.style.transform =
             "translateX(-50%) translateY(0)";
 
+        clearTimeout(contenedor._timer);
 
-        clearTimeout(
-            contenedor._timer
-        );
+        contenedor._timer = setTimeout(() => {
 
+            contenedor.style.opacity = "0";
 
-        contenedor._timer =
-            setTimeout(
-                () => {
+            contenedor.style.transform =
+                "translateX(-50%) translateY(20px)";
 
-                    contenedor.style.opacity =
-                        "0";
-
-                    contenedor.style.transform =
-                        "translateX(-50%) translateY(20px)";
-
-                },
-                2200
-            );
+        }, 2200);
     }
 
 
     /* =====================================================
        STORAGE EVENT
-
-       SINCRONIZAR FAVORITOS / CARRITO
     ===================================================== */
 
-    window.addEventListener(
-        "storage",
-        event => {
+    window.addEventListener("storage", event => {
 
-            if (
-                event.key ===
-                STORAGE_FAVORITOS
-            ) {
+        if (event.key === STORAGE_FAVORITOS) {
 
-                actualizarCorazones();
-
-                actualizarFavoritoModal();
-            }
-
-
-            if (
-                event.key ===
-                STORAGE_CARRITO
-            ) {
-
-                actualizarContadorCarrito();
-            }
+            actualizarCorazones();
+            actualizarFavoritoModal();
         }
-    );
+
+        if (event.key === STORAGE_CARRITO) {
+            actualizarContadorCarrito();
+        }
+    });
 
 
     /* =====================================================
        VISIBILITY CHANGE
     ===================================================== */
 
-    document.addEventListener(
-        "visibilitychange",
-        () => {
+    document.addEventListener("visibilitychange", () => {
 
-            if (
-                document.visibilityState ===
-                "visible"
-            ) {
+        if (document.visibilityState === "visible") {
 
-                actualizarContadorCarrito();
-
-                actualizarCorazones();
-
-                actualizarFavoritoModal();
-            }
+            actualizarContadorCarrito();
+            actualizarCorazones();
+            actualizarFavoritoModal();
         }
-    );
+    });
 
 
     /* =====================================================
@@ -2483,14 +1597,10 @@ document.addEventListener("DOMContentLoaded", () => {
        AVISAR QUE SUPABASE ESTÁ LISTO
     ===================================================== */
 
-    window.gorrasSupabaseListo =
-        true;
-
+    window.gorrasSupabaseListo = true;
 
     document.dispatchEvent(
-        new CustomEvent(
-            "gorrasSupabaseListo"
-        )
+        new CustomEvent("gorrasSupabaseListo")
     );
 
 
@@ -2500,34 +1610,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.gorras = {
 
-        recargar:
-            cargarProductos,
+        recargar: cargarProductos,
 
-        obtenerProductos:
-            () => [...productos],
+        obtenerProductos: () => [...productos],
 
-        obtenerFiltrados:
-            () => [...productosFiltrados],
+        obtenerFiltrados: () => [...productosFiltrados],
 
-        abrirProducto:
-            abrirModalProducto,
+        abrirProducto: abrirModalProducto,
 
-        cerrarProducto:
-            cerrarModal,
+        cerrarProducto: cerrarModal,
 
-        agregarCarrito:
-            agregarAlCarrito,
+        agregarCarrito: agregarAlCarrito,
 
-        alternarFavorito:
-            alternarFavorito,
+        alternarFavorito: alternarFavorito,
 
-        actualizarCarrito:
-            actualizarContadorCarrito
+        actualizarCarrito: actualizarContadorCarrito
     };
 
 
     console.log(
         "✅ DL Luxury - Gorras cargado correctamente"
+    );
+
+    console.log(
+        "✅ Descuentos habilitados para Gorras"
     );
 
 });
