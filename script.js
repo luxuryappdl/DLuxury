@@ -552,7 +552,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================================
-       CARGAR PRODUCTOS DE DESCUENTOS
+       CARGAR PRODUCTOS DE TODAS LAS CATEGORÍAS
+       GORRAS + PLAYERAS + HOODIES + PERFUMES
+       + ACCESORIOS + DESCUENTOS
     ===================================================== */
 
     async function obtenerProductos() {
@@ -569,53 +571,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
             /* =============================================
-               BUSCAR CATEGORÍA DESCUENTOS
-            ============================================= */
-
-            const {
-                data: categoria,
-                error: errorCategoria
-            } =
-                await supabaseClient
-                    .from("categorias")
-                    .select("id,nombre")
-                    .eq(
-                        "nombre",
-                        "Descuentos"
-                    )
-                    .limit(1)
-                    .maybeSingle();
-
-
-            if (errorCategoria) {
-
-                console.error(
-                    "Error buscando categoría Descuentos:",
-                    errorCategoria
-                );
-
-                return [];
-            }
-
-
-            if (!categoria) {
-
-                console.error(
-                    "No existe la categoría Descuentos."
-                );
-
-                return [];
-            }
-
-
-            console.log(
-                "Categoría encontrada:",
-                categoria
-            );
-
-
-            /* =============================================
-               BUSCAR PRODUCTOS
+               BUSCAR TODOS LOS PRODUCTOS ACTIVOS
+               SIN LIMITAR POR CATEGORÍA
             ============================================= */
 
             const {
@@ -640,9 +597,9 @@ document.addEventListener("DOMContentLoaded", function () {
                         "activo",
                         true
                     )
-                    .eq(
+                    .in(
                         "categoria_id",
-                        categoria.id
+                        [1, 2, 3, 4, 5, 6]
                     )
                     .order(
                         "creado_en",
@@ -681,6 +638,11 @@ document.addEventListener("DOMContentLoaded", function () {
                         console.log(
                             "PRODUCTO:",
                             producto.nombre
+                        );
+
+                        console.log(
+                            "CATEGORÍA:",
+                            producto.categoria_id
                         );
 
                         console.log(
@@ -948,6 +910,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     /* =====================================================
        OFERTAS DESTACADAS
+       SOLO PRODUCTOS CON DESCUENTO
     ===================================================== */
 
     async function mostrarOfertasDestacadas() {
