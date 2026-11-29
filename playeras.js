@@ -1,41 +1,16 @@
+
 /* =========================================================
    DL LUXURY
    PLAYERAS - TIENDA / VENTAS
-
    SUPABASE + STORAGE
-
-   ARCHIVO:
-   playeras.js
 
    CATEGORÍA:
    Playeras = categoria_id 2
 
-   STORAGE:
-   productos/playeras
-
-   IMPORTANTE:
-   - Este archivo es EXCLUSIVO para Playeras.
-   - Solo consulta categoria_id = 2.
-   - No utiliza descuentos.
-   - No utiliza precio_original.
-   - No utiliza precio_final.
-   - La página utiliza #productosTienda
-
-   CARRITO:
-   - Agrega desde tarjeta normal
-   - Agrega desde modal
-   - NO redirige al carrito
-   - Guarda descripción
-   - Guarda imagen
-   - Guarda precio
-   - Guarda stock
-   - Guarda categoría
-
-   GÉNERO:
-   - Todos = Hombre + Mujer + Unisex
-   - Para él = Hombre + Unisex
-   - Para ella = Mujer + Unisex
-   - Unisex = Unisex
+   DESCUENTOS:
+   - Precio original tachado
+   - Precio final destacado
+   - Etiqueta negra y dorada a la derecha: -10%
 ========================================================= */
 
 document.addEventListener("DOMContentLoaded", async function () {
@@ -53,11 +28,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         "sb_publishable_Qdae9GUtmuosAPP4kemF3A_Vr4HFo0n";
 
     if (!window.supabase) {
-
-        console.error(
-            "❌ Supabase no está cargado. Verifica el CDN de Supabase."
-        );
-
+        console.error("❌ Supabase no está cargado. Verifica el CDN.");
         return;
     }
 
@@ -67,28 +38,20 @@ document.addEventListener("DOMContentLoaded", async function () {
             SUPABASE_KEY
         );
 
-
     /* =====================================================
        CONFIGURACIÓN PLAYERAS
     ===================================================== */
 
     const BUCKET = "productos";
-
     const CARPETA_PLAYERAS = "playeras";
-
     const CATEGORIA_PLAYERAS = 2;
-
 
     /* =====================================================
        STORAGE LOCAL
     ===================================================== */
 
-    const STORAGE_FAVORITOS =
-        "dlLuxuryFavoritos";
-
-    const STORAGE_CARRITO =
-        "dlLuxuryCarrito";
-
+    const STORAGE_FAVORITOS = "dlLuxuryFavoritos";
+    const STORAGE_CARRITO = "dlLuxuryCarrito";
 
     /* =====================================================
        PLACEHOLDER
@@ -97,23 +60,16 @@ document.addEventListener("DOMContentLoaded", async function () {
     const PLACEHOLDER =
         "https://placehold.co/600x700?text=Sin+imagen";
 
-
     /* =====================================================
        VARIABLES
     ===================================================== */
 
     let productos = [];
-
     let productosFiltrados = [];
-
     let generoActual = "todos";
-
     let textoBusqueda = "";
-
     let ordenActual = "default";
-
     let productoModalActual = null;
-
 
     /* =====================================================
        ELEMENTOS HTML
@@ -136,7 +92,6 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     const contadorCarrito =
         document.querySelector("#contadorCarrito");
-
 
     /* =====================================================
        MODAL
@@ -178,48 +133,23 @@ document.addEventListener("DOMContentLoaded", async function () {
     const sinResultados =
         document.querySelector("#sinResultados");
 
-
     /* =====================================================
        INICIO
     ===================================================== */
 
-    console.log(
-        "========================================"
-    );
-
-    console.log(
-        "✅ playeras.js iniciado correctamente"
-    );
-
-    console.log(
-        "📦 Categoría Playeras:",
-        CATEGORIA_PLAYERAS
-    );
-
-    console.log(
-        "🗂️ Storage:",
-        BUCKET + "/" + CARPETA_PLAYERAS
-    );
-
-    console.log(
-        "🚫 Descuentos desactivados"
-    );
-
-    console.log(
-        "🛒 Agregar al carrito sin redirección"
-    );
-
-    console.log(
-        "========================================"
-    );
-
+    console.log("========================================");
+    console.log("✅ playeras.js iniciado correctamente");
+    console.log("📦 Categoría Playeras:", CATEGORIA_PLAYERAS);
+    console.log("🗂️ Storage:", BUCKET + "/" + CARPETA_PLAYERAS);
+    console.log("✅ Descuentos habilitados");
+    console.log("🛒 Agregar al carrito sin redirección");
+    console.log("========================================");
 
     actualizarContadorCarrito();
 
     await obtenerProductos();
 
     mostrarProductosVenta();
-
 
     /* =====================================================
        OBTENER PRODUCTOS DE SUPABASE
@@ -229,143 +159,82 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         try {
 
-            console.log(
-                "🔄 Cargando SOLO PLAYERAS desde Supabase..."
-            );
-
+            console.log("🔄 Cargando SOLO PLAYERAS desde Supabase...");
 
             const {
                 data,
                 error
             } = await supabaseClient
-
                 .from("productos")
-
                 .select(`
                     id,
                     nombre,
                     genero,
                     descripcion,
                     precio,
+                    descuento,
+                    precio_final,
                     stock,
                     imagen,
                     activo,
                     categoria_id,
                     creado_en
                 `)
-
-                .eq(
-                    "categoria_id",
-                    CATEGORIA_PLAYERAS
-                )
-
-                .eq(
-                    "activo",
-                    true
-                )
-
-                .order(
-                    "creado_en",
-                    {
-                        ascending: false
-                    }
-                );
-
+                .eq("categoria_id", CATEGORIA_PLAYERAS)
+                .eq("activo", true)
+                .order("creado_en", {
+                    ascending: false
+                });
 
             if (error) {
 
-                console.error(
-                    "❌ Error obteniendo Playeras:",
-                    error
-                );
-
-                console.error(
-                    "message:",
-                    error.message
-                );
-
-                console.error(
-                    "details:",
-                    error.details
-                );
-
-                console.error(
-                    "hint:",
-                    error.hint
-                );
-
-                console.error(
-                    "code:",
-                    error.code
-                );
-
+                console.error("❌ Error obteniendo Playeras:", error);
+                console.error("message:", error.message);
+                console.error("details:", error.details);
+                console.error("hint:", error.hint);
+                console.error("code:", error.code);
 
                 mostrarMensaje(
                     "No se pudieron cargar las playeras."
                 );
 
-
                 productos = [];
-
                 productosFiltrados = [];
 
                 return;
             }
 
-
-            /* =================================================
-               SEGURIDAD EXTRA
-            ================================================= */
-
             productos =
                 Array.isArray(data)
-                    ? data.filter(
-                        function (producto) {
-
-                            return Number(
-                                producto.categoria_id
-                            ) === CATEGORIA_PLAYERAS;
-
-                        }
-                    )
+                    ? data.filter(function (producto) {
+                        return Number(producto.categoria_id) === CATEGORIA_PLAYERAS;
+                    })
                     : [];
-
 
             console.log(
                 "✅ SOLO PLAYERAS ENCONTRADAS:",
                 productos.length
             );
 
-            console.log(
-                "📦 Playeras:",
-                productos
-            );
+            console.log("📦 Playeras:", productos);
 
+            productosFiltrados = [...productos];
 
-            productosFiltrados =
-                [...productos];
-
-        }
-
-        catch (error) {
+        } catch (error) {
 
             console.error(
                 "❌ Error inesperado cargando Playeras:",
                 error
             );
 
-
             productos = [];
-
             productosFiltrados = [];
-
 
             mostrarMensaje(
                 "Ocurrió un error al cargar las playeras."
             );
         }
     }
-
 
     /* =====================================================
        MOSTRAR PRODUCTOS
@@ -374,48 +243,24 @@ document.addEventListener("DOMContentLoaded", async function () {
     function mostrarProductosVenta() {
 
         if (!contenedorProductos) {
-
-            console.error(
-                "❌ No existe #productosTienda"
-            );
-
+            console.error("❌ No existe #productosTienda");
             return;
         }
 
-
         aplicarFiltros();
-
 
         contenedorProductos.innerHTML = "";
 
-
-        if (
-            productosFiltrados.length === 0
-        ) {
+        if (productosFiltrados.length === 0) {
 
             if (sinResultados) {
-
-                sinResultados.style.display =
-                    "block";
-
-            }
-
-            else {
-
+                sinResultados.style.display = "block";
+            } else {
                 contenedorProductos.innerHTML = `
-
                     <div class="sin-resultados">
-
                         <i class="fa-solid fa-shirt"></i>
-
-                        <h3>
-                            No encontramos playeras
-                        </h3>
-
-                        <p>
-                            Intenta buscar otro producto.
-                        </p>
-
+                        <h3>No encontramos playeras</h3>
+                        <p>Intenta buscar otro producto.</p>
                     </div>
                 `;
             }
@@ -423,30 +268,17 @@ document.addEventListener("DOMContentLoaded", async function () {
             return;
         }
 
-
         if (sinResultados) {
-
-            sinResultados.style.display =
-                "none";
+            sinResultados.style.display = "none";
         }
 
+        productosFiltrados.forEach(function (producto) {
 
-        productosFiltrados.forEach(
-            function (producto) {
+            const tarjeta = crearTarjetaProducto(producto);
 
-                const tarjeta =
-                    crearTarjetaProducto(
-                        producto
-                    );
-
-
-                contenedorProductos.appendChild(
-                    tarjeta
-                );
-            }
-        );
+            contenedorProductos.appendChild(tarjeta);
+        });
     }
-
 
     /* =====================================================
        FILTROS
@@ -455,429 +287,206 @@ document.addEventListener("DOMContentLoaded", async function () {
     function aplicarFiltros() {
 
         const busqueda =
-            textoBusqueda
-                .toLowerCase()
-                .trim();
-
+            textoBusqueda.toLowerCase().trim();
 
         productosFiltrados =
-            productos.filter(
-                function (producto) {
+            productos.filter(function (producto) {
 
-
-                    /* =========================================
-                       SEGURIDAD CATEGORÍA
-                    ========================================= */
-
-                    if (
-                        Number(
-                            producto.categoria_id
-                        ) !==
-                        CATEGORIA_PLAYERAS
-                    ) {
-
-                        return false;
-                    }
-
-
-                    /* =========================================
-                       NOMBRE
-                    ========================================= */
-
-                    const nombre =
-                        String(
-                            producto.nombre || ""
-                        )
-                            .toLowerCase();
-
-
-                    /* =========================================
-                       DESCRIPCIÓN
-                    ========================================= */
-
-                    const descripcion =
-                        String(
-                            producto.descripcion || ""
-                        )
-                            .toLowerCase();
-
-
-                    /* =========================================
-                       GÉNERO DEL PRODUCTO
-                    ========================================= */
-
-                    const generoProducto =
-                        String(
-                            producto.genero || ""
-                        )
-                            .toLowerCase()
-                            .trim();
-
-
-                    /* =========================================
-                       BUSCADOR
-                    ========================================= */
-
-                    const coincideBusqueda =
-                        !busqueda ||
-                        nombre.includes(
-                            busqueda
-                        ) ||
-                        descripcion.includes(
-                            busqueda
-                        ) ||
-                        generoProducto.includes(
-                            busqueda
-                        );
-
-
-                    /* =========================================
-                       GÉNERO
-
-                       TODOS:
-                       Hombre + Mujer + Unisex
-
-                       PARA ÉL:
-                       Hombre + Unisex
-
-                       PARA ELLA:
-                       Mujer + Unisex
-
-                       UNISEX:
-                       Unisex
-                    ========================================= */
-
-                    let coincideGenero = true;
-
-
-                    if (
-                        generoActual !== "todos"
-                    ) {
-
-
-                        /* ==============================
-                           PARA ÉL / HOMBRE
-                        ============================== */
-
-                        if (
-                            generoActual === "hombre"
-                        ) {
-
-                            coincideGenero =
-                                generoProducto === "hombre" ||
-                                generoProducto === "unisex";
-                        }
-
-
-                        /* ==============================
-                           PARA ELLA / MUJER
-                        ============================== */
-
-                        else if (
-                            generoActual === "mujer"
-                        ) {
-
-                            coincideGenero =
-                                generoProducto === "mujer" ||
-                                generoProducto === "unisex";
-                        }
-
-
-                        /* ==============================
-                           UNISEX
-                        ============================== */
-
-                        else if (
-                            generoActual === "unisex"
-                        ) {
-
-                            coincideGenero =
-                                generoProducto === "unisex";
-                        }
-
-
-                        /* ==============================
-                           OTROS
-                        ============================== */
-
-                        else {
-
-                            coincideGenero =
-                                generoProducto ===
-                                generoActual;
-                        }
-                    }
-
-
-                    /* =========================================
-                       CATEGORÍA
-                    ========================================= */
-
-                    let coincideCategoria = true;
-
-
-                    if (
-                        filtroCategoria &&
-                        filtroCategoria.value !== "todos"
-                    ) {
-
-                        coincideCategoria =
-                            Number(
-                                producto.categoria_id
-                            ) ===
-                            CATEGORIA_PLAYERAS;
-                    }
-
-
-                    return (
-                        coincideBusqueda &&
-                        coincideGenero &&
-                        coincideCategoria
-                    );
+                if (
+                    Number(producto.categoria_id) !==
+                    CATEGORIA_PLAYERAS
+                ) {
+                    return false;
                 }
-            );
 
+                const nombre =
+                    String(producto.nombre || "").toLowerCase();
 
-        /* =================================================
-           ORDENAMIENTO
-        ================================================= */
+                const descripcion =
+                    String(producto.descripcion || "").toLowerCase();
+
+                const generoProducto =
+                    String(producto.genero || "")
+                        .toLowerCase()
+                        .trim();
+
+                const coincideBusqueda =
+                    !busqueda ||
+                    nombre.includes(busqueda) ||
+                    descripcion.includes(busqueda) ||
+                    generoProducto.includes(busqueda);
+
+                let coincideGenero = true;
+
+                if (generoActual !== "todos") {
+
+                    if (generoActual === "hombre") {
+                        coincideGenero =
+                            generoProducto === "hombre" ||
+                            generoProducto === "unisex";
+                    } else if (generoActual === "mujer") {
+                        coincideGenero =
+                            generoProducto === "mujer" ||
+                            generoProducto === "unisex";
+                    } else if (generoActual === "unisex") {
+                        coincideGenero =
+                            generoProducto === "unisex";
+                    } else {
+                        coincideGenero =
+                            generoProducto === generoActual;
+                    }
+                }
+
+                let coincideCategoria = true;
+
+                if (
+                    filtroCategoria &&
+                    filtroCategoria.value !== "todos"
+                ) {
+                    coincideCategoria =
+                        Number(producto.categoria_id) ===
+                        CATEGORIA_PLAYERAS;
+                }
+
+                return (
+                    coincideBusqueda &&
+                    coincideGenero &&
+                    coincideCategoria
+                );
+            });
 
         switch (ordenActual) {
 
-
             case "precio-menor":
 
-                productosFiltrados.sort(
-                    function (a, b) {
-
-                        return (
-                            Number(
-                                a.precio || 0
-                            ) -
-                            Number(
-                                b.precio || 0
-                            )
-                        );
-                    }
-                );
+                productosFiltrados.sort(function (a, b) {
+                    return (
+                        Number(a.precio || 0) -
+                        Number(b.precio || 0)
+                    );
+                });
 
                 break;
-
 
             case "precio-mayor":
 
-                productosFiltrados.sort(
-                    function (a, b) {
-
-                        return (
-                            Number(
-                                b.precio || 0
-                            ) -
-                            Number(
-                                a.precio || 0
-                            )
-                        );
-                    }
-                );
+                productosFiltrados.sort(function (a, b) {
+                    return (
+                        Number(b.precio || 0) -
+                        Number(a.precio || 0)
+                    );
+                });
 
                 break;
-
 
             case "nombre-az":
 
-                productosFiltrados.sort(
-                    function (a, b) {
-
-                        return String(
-                            a.nombre || ""
-                        ).localeCompare(
-                            String(
-                                b.nombre || ""
-                            ),
-                            "es",
-                            {
-                                sensitivity:
-                                    "base"
-                            }
-                        );
-                    }
-                );
+                productosFiltrados.sort(function (a, b) {
+                    return String(a.nombre || "").localeCompare(
+                        String(b.nombre || ""),
+                        "es",
+                        { sensitivity: "base" }
+                    );
+                });
 
                 break;
-
 
             case "nombre-za":
 
-                productosFiltrados.sort(
-                    function (a, b) {
-
-                        return String(
-                            b.nombre || ""
-                        ).localeCompare(
-                            String(
-                                a.nombre || ""
-                            ),
-                            "es",
-                            {
-                                sensitivity:
-                                    "base"
-                            }
-                        );
-                    }
-                );
+                productosFiltrados.sort(function (a, b) {
+                    return String(b.nombre || "").localeCompare(
+                        String(a.nombre || ""),
+                        "es",
+                        { sensitivity: "base" }
+                    );
+                });
 
                 break;
 
-
             case "default":
-
             default:
 
-                productosFiltrados.sort(
-                    function (a, b) {
-
-                        return (
-                            new Date(
-                                b.creado_en || 0
-                            ) -
-                            new Date(
-                                a.creado_en || 0
-                            )
-                        );
-                    }
-                );
+                productosFiltrados.sort(function (a, b) {
+                    return (
+                        new Date(b.creado_en || 0) -
+                        new Date(a.creado_en || 0)
+                    );
+                });
 
                 break;
         }
     }
 
-
     /* =====================================================
        CREAR TARJETA
     ===================================================== */
 
-    function crearTarjetaProducto(
-        producto
-    ) {
+    function crearTarjetaProducto(producto) {
 
-        const tarjeta =
-            document.createElement(
-                "div"
-            );
+        const tarjeta = document.createElement("div");
 
+        tarjeta.className = "producto-card";
+        tarjeta.dataset.id = producto.id;
 
-        tarjeta.className =
-            "producto-card";
-
-
-        tarjeta.dataset.id =
-            producto.id;
-
-
-        /* =================================================
-           IMAGEN
-        ================================================= */
+        /* IMAGEN */
 
         const imagenURL =
-            obtenerURLImagen(
-                producto.imagen
-            );
+            obtenerURLImagen(producto.imagen);
 
-
-        /* =================================================
-           STOCK
-        ================================================= */
+        /* STOCK */
 
         const stock =
-            Number(
-                producto.stock || 0
-            );
-
+            Number(producto.stock || 0);
 
         let textoStock = "";
-
         let claseStock = "";
 
-
         if (stock <= 0) {
-
-            textoStock =
-                "Agotado";
-
-            claseStock =
-                "agotado";
+            textoStock = "Agotado";
+            claseStock = "agotado";
+        } else if (stock === 1) {
+            textoStock = "Última unidad";
+            claseStock = "poco-stock";
+        } else if (stock <= 5) {
+            textoStock = `Solo ${stock} disponibles`;
+            claseStock = "poco-stock";
+        } else {
+            textoStock = `${stock} disponibles`;
+            claseStock = "disponible";
         }
 
-        else if (stock === 1) {
-
-            textoStock =
-                "Última unidad";
-
-            claseStock =
-                "poco-stock";
-        }
-
-        else if (stock <= 5) {
-
-            textoStock =
-                `Solo ${stock} disponibles`;
-
-            claseStock =
-                "poco-stock";
-        }
-
-        else {
-
-            textoStock =
-                `${stock} disponibles`;
-
-            claseStock =
-                "disponible";
-        }
-
-
-        /* =================================================
-           GÉNERO
-        ================================================= */
+        /* GÉNERO */
 
         let generoTexto =
-            String(
-                producto.genero || ""
-            )
-                .trim();
+            String(producto.genero || "").trim();
 
-
-        if (
-            generoTexto.toLowerCase() ===
-            "hombre"
-        ) {
-
-            generoTexto =
-                "Hombre";
+        if (generoTexto.toLowerCase() === "hombre") {
+            generoTexto = "Hombre";
+        } else if (generoTexto.toLowerCase() === "mujer") {
+            generoTexto = "Mujer";
+        } else if (generoTexto.toLowerCase() === "unisex") {
+            generoTexto = "Unisex";
         }
 
-        else if (
-            generoTexto.toLowerCase() ===
-            "mujer"
-        ) {
+        /* PRECIOS Y DESCUENTO */
 
-            generoTexto =
-                "Mujer";
-        }
+        const descuento =
+            Number(producto.descuento || 0);
 
-        else if (
-            generoTexto.toLowerCase() ===
-            "unisex"
-        ) {
+        const precioOriginal =
+            Number(producto.precio || 0);
 
-            generoTexto =
-                "Unisex";
-        }
+        const precioFinal =
+            Number(
+                producto.precio_final ??
+                (
+                    descuento > 0
+                        ? precioOriginal * (1 - descuento / 100)
+                        : precioOriginal
+                )
+            );
 
-
-        /* =================================================
-           HTML TARJETA
-        ================================================= */
+        /* HTML TARJETA */
 
         tarjeta.innerHTML = `
 
@@ -886,10 +495,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 <img
                     class="producto-imagen"
                     src="${escapeHTML(imagenURL)}"
-                    alt="${escapeHTML(
-            producto.nombre ||
-            "Playera"
-        )}"
+                    alt="${escapeHTML(producto.nombre || "Playera")}"
                     loading="lazy"
                 >
 
@@ -897,175 +503,117 @@ document.addEventListener("DOMContentLoaded", async function () {
                     type="button"
                     class="btn-favorito"
                     title="Agregar a favoritos"
-                    data-id="${producto.id}"
+                    data-id="${escapeHTML(producto.id)}"
                 >
-
                     <i class="fa-regular fa-heart"></i>
-
                 </button>
 
             </div>
 
-
             <div class="producto-info">
 
-                ${generoTexto
-                ? `
-                            <span class="producto-genero">
-                                ${escapeHTML(
-                    generoTexto
-                )}
-                            </span>
-                        `
-                : ""
-            }
-
+                ${generoTexto ? `
+                    <span class="producto-genero">
+                        ${escapeHTML(generoTexto)}
+                    </span>
+                ` : ""}
 
                 <h3 class="producto-nombre">
-
-                    ${escapeHTML(
-                producto.nombre ||
-                "Playera"
-            )}
-
+                    ${escapeHTML(producto.nombre || "Playera")}
                 </h3>
 
+                ${producto.descripcion ? `
+                    <p class="producto-descripcion">
+                        ${escapeHTML(producto.descripcion)}
+                    </p>
+                ` : ""}
 
-                ${producto.descripcion
-                ? `
-                            <p class="producto-descripcion">
-                                ${escapeHTML(
-                    producto.descripcion
-                )}
-                            </p>
-                        `
-                : ""
-            }
+                ${descuento > 0 ? `
 
+                    <div class="producto-precio producto-precio-oferta">
 
-                <div class="producto-precio">
+                        <span class="precio-original">
+                            Q${formatearPrecio(precioOriginal)}
+                        </span>
 
-                    Q${formatearPrecio(
-                producto.precio
-            )}
+                        <span class="precio-descuento">
+                            Q${formatearPrecio(precioFinal)}
+                        </span>
 
-                </div>
+                        <span class="producto-etiqueta-descuento">
+                            -${escapeHTML(descuento)}%
+                        </span>
 
+                    </div>
 
-                <div
-                    class="producto-stock ${claseStock}"
-                >
+                ` : `
 
+                    <div class="producto-precio">
+                        Q${formatearPrecio(precioOriginal)}
+                    </div>
+
+                `}
+
+                <div class="producto-stock ${claseStock}">
                     ${textoStock}
-
                 </div>
-
 
                 <button
                     type="button"
                     class="btn-comprar"
-                    data-id="${producto.id}"
+                    data-id="${escapeHTML(producto.id)}"
                     ${stock <= 0 ? "disabled" : ""}
                 >
-
                     <i class="fa-solid fa-cart-shopping"></i>
-
-                    ${stock <= 0
-                ? "Agotado"
-                : "Agregar al carrito"
-            }
-
+                    ${stock <= 0 ? "Agotado" : "Agregar al carrito"}
                 </button>
 
             </div>
         `;
 
-
-        /* =================================================
-           ERROR IMAGEN
-        ================================================= */
+        /* ERROR IMAGEN */
 
         const imagen =
-            tarjeta.querySelector(
-                ".producto-imagen"
-            );
-
+            tarjeta.querySelector(".producto-imagen");
 
         if (imagen) {
-
-            imagen.addEventListener(
-                "error",
-                function () {
-
-                    this.onerror = null;
-
-                    this.src =
-                        PLACEHOLDER;
-                }
-            );
+            imagen.addEventListener("error", function () {
+                this.onerror = null;
+                this.src = PLACEHOLDER;
+            });
         }
 
+        /* CLICK TARJETA */
 
-        /* =================================================
-           CLICK TARJETA
-        ================================================= */
+        tarjeta.addEventListener("click", function (evento) {
 
-        tarjeta.addEventListener(
-            "click",
-            function (evento) {
-
-                if (
-                    evento.target.closest(
-                        ".btn-favorito"
-                    )
-                ) {
-
-                    return;
-                }
-
-
-                if (
-                    evento.target.closest(
-                        ".btn-comprar"
-                    )
-                ) {
-
-                    return;
-                }
-
-
-                abrirModalProducto(
-                    producto
-                );
+            if (evento.target.closest(".btn-favorito")) {
+                return;
             }
-        );
 
+            if (evento.target.closest(".btn-comprar")) {
+                return;
+            }
 
-        /* =================================================
-           FAVORITO
-        ================================================= */
+            abrirModalProducto(producto);
+        });
+
+        /* FAVORITO */
 
         const botonFavorito =
-            tarjeta.querySelector(
-                ".btn-favorito"
-            );
-
+            tarjeta.querySelector(".btn-favorito");
 
         if (botonFavorito) {
 
-            botonFavorito.addEventListener(
-                "click",
-                function (evento) {
+            botonFavorito.addEventListener("click", function (evento) {
 
-                    evento.stopPropagation();
+                evento.stopPropagation();
 
-                    alternarFavorito(
-                        producto.id,
-                        botonFavorito
-                    );
-                }
-            );
-
+                alternarFavorito(
+                    producto.id,
+                    botonFavorito
+                );
+            });
 
             actualizarEstadoFavorito(
                 producto.id,
@@ -1073,46 +621,28 @@ document.addEventListener("DOMContentLoaded", async function () {
             );
         }
 
-
-        /* =================================================
-           AGREGAR AL CARRITO
-        ================================================= */
+        /* AGREGAR AL CARRITO */
 
         const botonComprar =
-            tarjeta.querySelector(
-                ".btn-comprar"
-            );
-
+            tarjeta.querySelector(".btn-comprar");
 
         if (botonComprar) {
 
-            botonComprar.addEventListener(
-                "click",
-                function (evento) {
+            botonComprar.addEventListener("click", function (evento) {
 
-                    evento.preventDefault();
+                evento.preventDefault();
+                evento.stopPropagation();
 
-                    evento.stopPropagation();
-
-
-                    if (stock <= 0) {
-
-                        return;
-                    }
-
-
-                    comprarProducto(
-                        producto.id,
-                        false
-                    );
+                if (stock <= 0) {
+                    return;
                 }
-            );
-        }
 
+                comprarProducto(producto.id, false);
+            });
+        }
 
         return tarjeta;
     }
-
 
     /* =====================================================
        OBTENER URL DE IMAGEN
@@ -1121,131 +651,54 @@ document.addEventListener("DOMContentLoaded", async function () {
     function obtenerURLImagen(valor) {
 
         if (!valor) {
-
             return PLACEHOLDER;
         }
 
-
-        let valorTexto =
-            String(valor).trim();
-
+        let valorTexto = String(valor).trim();
 
         if (!valorTexto) {
-
             return PLACEHOLDER;
         }
 
-
-        /* =================================================
-           DATA URL
-        ================================================= */
-
-        if (
-            valorTexto.startsWith(
-                "data:image/"
-            )
-        ) {
-
+        if (valorTexto.startsWith("data:image/")) {
             return valorTexto;
         }
 
-
-        /* =================================================
-           URL COMPLETA
-        ================================================= */
-
         if (
-            valorTexto.startsWith(
-                "http://"
-            ) ||
-            valorTexto.startsWith(
-                "https://"
-            )
+            valorTexto.startsWith("http://") ||
+            valorTexto.startsWith("https://")
         ) {
-
             return valorTexto;
         }
-
-
-        /* =================================================
-           LIMPIAR SLASH INICIAL
-        ================================================= */
 
         let ruta =
-            valorTexto.replace(
-                /^\/+/,
-                ""
-            );
-
-
-        /* =================================================
-           SI VIENE COMO URL DE STORAGE
-        ================================================= */
+            valorTexto.replace(/^\/+/, "");
 
         const marcadorStorage =
             "storage/v1/object/public/";
 
-
-        if (
-            ruta.includes(
-                marcadorStorage
-            )
-        ) {
+        if (ruta.includes(marcadorStorage)) {
 
             const posicion =
-                ruta.indexOf(
-                    marcadorStorage
-                );
-
+                ruta.indexOf(marcadorStorage);
 
             ruta =
                 ruta.substring(
-                    posicion +
-                    marcadorStorage.length
+                    posicion + marcadorStorage.length
                 );
-
 
             return (
                 `${SUPABASE_URL}/storage/v1/object/public/${ruta}`
             );
         }
 
-
-        /* =================================================
-           SI VIENE CON productos/
-        ================================================= */
-
-        if (
-            ruta.startsWith(
-                "productos/"
-            )
-        ) {
-
-            ruta =
-                ruta.substring(
-                    "productos/".length
-                );
+        if (ruta.startsWith("productos/")) {
+            ruta = ruta.substring("productos/".length);
         }
 
-
-        /* =================================================
-           SI NO VIENE CON playeras/
-        ================================================= */
-
-        if (
-            !ruta.startsWith(
-                `${CARPETA_PLAYERAS}/`
-            )
-        ) {
-
-            ruta =
-                `${CARPETA_PLAYERAS}/${ruta}`;
+        if (!ruta.startsWith(`${CARPETA_PLAYERAS}/`)) {
+            ruta = `${CARPETA_PLAYERAS}/${ruta}`;
         }
-
-
-        /* =================================================
-           URL FINAL
-        ================================================= */
 
         return (
             `${SUPABASE_URL}/storage/v1/object/public/` +
@@ -1253,157 +706,109 @@ document.addEventListener("DOMContentLoaded", async function () {
         );
     }
 
-
     /* =====================================================
        MODAL PRODUCTO
     ===================================================== */
 
-    function abrirModalProducto(
-        producto
-    ) {
+    function abrirModalProducto(producto) {
 
         if (!modalProducto) {
-
             return;
         }
 
+        productoModalActual = producto;
 
-        productoModalActual =
-            producto;
-
-
-        /* =================================================
-           IMAGEN
-        ================================================= */
-
-        if (
-            modalProductoImagen
-        ) {
+        if (modalProductoImagen) {
 
             modalProductoImagen.src =
-                obtenerURLImagen(
-                    producto.imagen
-                );
-
+                obtenerURLImagen(producto.imagen);
 
             modalProductoImagen.alt =
-                producto.nombre ||
-                "Playera";
+                producto.nombre || "Playera";
 
-
-            modalProductoImagen.onerror =
-                function () {
-
-                    this.onerror = null;
-
-                    this.src =
-                        PLACEHOLDER;
-                };
+            modalProductoImagen.onerror = function () {
+                this.onerror = null;
+                this.src = PLACEHOLDER;
+            };
         }
 
-
-        /* =================================================
-           NOMBRE
-        ================================================= */
-
-        if (
-            modalProductoNombre
-        ) {
-
+        if (modalProductoNombre) {
             modalProductoNombre.textContent =
-                producto.nombre ||
-                "Playera";
+                producto.nombre || "Playera";
         }
 
-
-        /* =================================================
-           DESCRIPCIÓN
-        ================================================= */
-
-        if (
-            modalProductoDescripcion
-        ) {
+        if (modalProductoDescripcion) {
 
             const descripcion =
-                String(
-                    producto.descripcion || ""
-                ).trim();
-
+                String(producto.descripcion || "").trim();
 
             modalProductoDescripcion.textContent =
-                descripcion ||
-                "Sin descripción disponible.";
+                descripcion || "Sin descripción disponible.";
 
-
-            modalProductoDescripcion.style.display =
-                "block";
+            modalProductoDescripcion.style.display = "block";
         }
 
+        /* PRECIOS Y DESCUENTO */
 
-        /* =================================================
-           PRECIO ORIGINAL
+        const descuento =
+            Number(producto.descuento || 0);
 
-           PLAYERAS NO TIENEN DESCUENTO
-        ================================================= */
+        const precioOriginal =
+            Number(producto.precio || 0);
 
-        if (
-            modalProductoPrecioOriginal
-        ) {
+        const precioFinal =
+            Number(
+                producto.precio_final ??
+                (
+                    descuento > 0
+                        ? precioOriginal * (1 - descuento / 100)
+                        : precioOriginal
+                )
+            );
 
-            modalProductoPrecioOriginal.textContent =
-                "";
+        if (modalProductoPrecioOriginal) {
 
-            modalProductoPrecioOriginal.style.display =
-                "none";
+            if (descuento > 0) {
+
+                modalProductoPrecioOriginal.textContent =
+                    `Q${formatearPrecio(precioOriginal)}`;
+
+                modalProductoPrecioOriginal.style.display = "block";
+
+            } else {
+
+                modalProductoPrecioOriginal.textContent = "";
+                modalProductoPrecioOriginal.style.display = "none";
+            }
         }
 
-
-        /* =================================================
-           PRECIO
-        ================================================= */
-
-        if (
-            modalProductoPrecio
-        ) {
-
+        if (modalProductoPrecio) {
             modalProductoPrecio.textContent =
-                `Q${formatearPrecio(
-                    producto.precio
-                )}`;
+                `Q${formatearPrecio(precioFinal)}`;
         }
 
+        if (modalProductoDescuento) {
 
-        /* =================================================
-           DESCUENTO
+            if (descuento > 0) {
 
-           DESACTIVADO
-        ================================================= */
+                modalProductoDescuento.textContent =
+                    `-${descuento}%`;
 
-        if (
-            modalProductoDescuento
-        ) {
+                modalProductoDescuento.style.display = "block";
 
-            modalProductoDescuento.textContent =
-                "";
+            } else {
 
-            modalProductoDescuento.style.display =
-                "none";
+                modalProductoDescuento.textContent = "";
+                modalProductoDescuento.style.display = "none";
+            }
         }
 
+        /* STOCK */
 
-        /* =================================================
-           STOCK
-        ================================================= */
-
-        if (
-            modalProductoStock
-        ) {
+        if (modalProductoStock) {
 
             const stock =
-                Number(
-                    producto.stock || 0
-                );
-
+                Number(producto.stock || 0);
 
             modalProductoStock.textContent =
                 stock > 0
@@ -1411,39 +816,24 @@ document.addEventListener("DOMContentLoaded", async function () {
                     : "Agotado";
         }
 
+        /* FAVORITO */
 
-        /* =================================================
-           FAVORITO
-        ================================================= */
-
-        if (
-            modalProductoFavorito
-        ) {
-
+        if (modalProductoFavorito) {
             actualizarEstadoFavorito(
                 producto.id,
                 modalProductoFavorito
             );
         }
 
+        /* BOTÓN CARRITO */
 
-        /* =================================================
-           BOTÓN AGREGAR AL CARRITO
-        ================================================= */
-
-        if (
-            modalProductoComprar
-        ) {
+        if (modalProductoComprar) {
 
             const stock =
-                Number(
-                    producto.stock || 0
-                );
-
+                Number(producto.stock || 0);
 
             modalProductoComprar.disabled =
                 stock <= 0;
-
 
             modalProductoComprar.innerHTML =
                 stock <= 0
@@ -1457,21 +847,9 @@ document.addEventListener("DOMContentLoaded", async function () {
                     `;
         }
 
-
-        /* =================================================
-           ABRIR MODAL
-        ================================================= */
-
-        modalProducto.classList.add(
-            "activo"
-        );
-
-
-        document.body.classList.add(
-            "modal-abierto"
-        );
+        modalProducto.classList.add("activo");
+        document.body.classList.add("modal-abierto");
     }
-
 
     /* =====================================================
        CERRAR MODAL
@@ -1480,185 +858,99 @@ document.addEventListener("DOMContentLoaded", async function () {
     function cerrarModal() {
 
         if (!modalProducto) {
-
             return;
         }
 
+        modalProducto.classList.remove("activo");
+        document.body.classList.remove("modal-abierto");
 
-        modalProducto.classList.remove(
-            "activo"
-        );
-
-
-        document.body.classList.remove(
-            "modal-abierto"
-        );
-
-
-        productoModalActual =
-            null;
+        productoModalActual = null;
     }
 
-
-    if (
-        cerrarModalProducto
-    ) {
-
+    if (cerrarModalProducto) {
         cerrarModalProducto.addEventListener(
             "click",
             cerrarModal
         );
     }
 
+    if (modalProducto) {
 
-    if (
-        modalProducto
-    ) {
+        modalProducto.addEventListener("click", function (evento) {
 
-        modalProducto.addEventListener(
-            "click",
-            function (evento) {
-
-                if (
-                    evento.target ===
-                    modalProducto
-                ) {
-
-                    cerrarModal();
-                }
+            if (evento.target === modalProducto) {
+                cerrarModal();
             }
-        );
+        });
     }
-
 
     /* =====================================================
        ESCAPE
     ===================================================== */
 
-    document.addEventListener(
-        "keydown",
-        function (evento) {
+    document.addEventListener("keydown", function (evento) {
 
-            if (
-                evento.key ===
-                "Escape"
-            ) {
-
-                cerrarModal();
-            }
+        if (evento.key === "Escape") {
+            cerrarModal();
         }
-    );
-
+    });
 
     /* =====================================================
        AGREGAR AL CARRITO DESDE MODAL
     ===================================================== */
 
-    if (
-        modalProductoComprar
-    ) {
+    if (modalProductoComprar) {
 
-        modalProductoComprar.addEventListener(
-            "click",
-            function (evento) {
+        modalProductoComprar.addEventListener("click", function (evento) {
 
-                evento.preventDefault();
+            evento.preventDefault();
 
-
-                if (
-                    !productoModalActual
-                ) {
-
-                    return;
-                }
-
-
-                comprarProducto(
-                    productoModalActual.id,
-                    false
-                );
+            if (!productoModalActual) {
+                return;
             }
-        );
-    }
 
+            comprarProducto(productoModalActual.id, false);
+        });
+    }
 
     /* =====================================================
        FAVORITO DESDE MODAL
     ===================================================== */
 
-    if (
-        modalProductoFavorito
-    ) {
+    if (modalProductoFavorito) {
 
-        modalProductoFavorito.addEventListener(
-            "click",
-            function () {
+        modalProductoFavorito.addEventListener("click", function () {
 
-                if (
-                    !productoModalActual
-                ) {
-
-                    return;
-                }
-
-
-                alternarFavorito(
-                    productoModalActual.id,
-                    modalProductoFavorito
-                );
+            if (!productoModalActual) {
+                return;
             }
-        );
-    }
 
+            alternarFavorito(
+                productoModalActual.id,
+                modalProductoFavorito
+            );
+        });
+    }
 
     /* =====================================================
        COMPRAR / AGREGAR AL CARRITO
-
-       FUNCIONA DESDE:
-       - TARJETA NORMAL
-       - MODAL
-
-       NO REDIRIGE A carrito.html
     ===================================================== */
 
-    function comprarProducto(
-        id,
-        irAlCarrito = false
-    ) {
+    function comprarProducto(id, irAlCarrito = false) {
 
         const producto =
-            productos.find(
-                function (item) {
-
-                    return (
-                        String(
-                            item.id
-                        ) ===
-                        String(id)
-                    );
-                }
-            );
-
+            productos.find(function (item) {
+                return String(item.id) === String(id);
+            });
 
         if (!producto) {
 
-            console.error(
-                "❌ Playera no encontrada:",
-                id
-            );
-
+            console.error("❌ Playera no encontrada:", id);
             return;
         }
 
-
-        /* =================================================
-           SEGURIDAD: CATEGORÍA
-        ================================================= */
-
         if (
-            Number(
-                producto.categoria_id
-            ) !==
+            Number(producto.categoria_id) !==
             CATEGORIA_PLAYERAS
         ) {
 
@@ -1670,83 +962,36 @@ document.addEventListener("DOMContentLoaded", async function () {
             return;
         }
 
-
-        /* =================================================
-           STOCK
-        ================================================= */
-
         const stock =
-            Number(
-                producto.stock || 0
-            );
-
+            Number(producto.stock || 0);
 
         if (stock <= 0) {
 
-            mostrarMensaje(
-                "Esta playera está agotada."
-            );
-
+            mostrarMensaje("Esta playera está agotada.");
             return;
         }
 
-
-        /* =================================================
-           OBTENER URL CORRECTA DE IMAGEN
-        ================================================= */
-
         const imagenCarrito =
-            obtenerURLImagen(
-                producto.imagen
-            );
-
+            obtenerURLImagen(producto.imagen);
 
         console.log(
             "🖼️ Imagen preparada para carrito:",
             imagenCarrito
         );
 
-
-        /* =================================================
-           CARRITO ACTUAL
-        ================================================= */
-
-        let carrito =
-            obtenerCarrito();
-
+        let carrito = obtenerCarrito();
 
         const existente =
-            carrito.find(
-                function (item) {
-
-                    return (
-                        String(
-                            item.id
-                        ) ===
-                        String(
-                            producto.id
-                        )
-                    );
-                }
-            );
-
-
-        /* =================================================
-           SI YA EXISTE
-        ================================================= */
+            carrito.find(function (item) {
+                return String(item.id) === String(producto.id);
+            });
 
         if (existente) {
 
             const cantidadActual =
-                Number(
-                    existente.cantidad || 0
-                );
+                Number(existente.cantidad || 0);
 
-
-            if (
-                cantidadActual >=
-                stock
-            ) {
+            if (cantidadActual >= stock) {
 
                 mostrarMensaje(
                     "No puedes agregar más unidades de esta playera."
@@ -1755,171 +1000,90 @@ document.addEventListener("DOMContentLoaded", async function () {
                 return;
             }
 
-
-            existente.cantidad =
-                cantidadActual + 1;
-
-
-            /* =================================================
-               ACTUALIZAR DATOS
-            ================================================= */
-
-            existente.nombre =
-                producto.nombre || "";
-
+            existente.cantidad = cantidadActual + 1;
+            existente.nombre = producto.nombre || "";
 
             existente.precio =
                 Number(
-                    producto.precio || 0
+                    producto.precio_final ??
+                    (
+                        Number(producto.descuento || 0) > 0
+                            ? Number(producto.precio || 0) *
+                            (1 - Number(producto.descuento) / 100)
+                            : producto.precio || 0
+                    )
                 );
 
+            existente.imagen = imagenCarrito;
+            existente.descripcion = producto.descripcion || "";
+            existente.stock = stock;
+            existente.categoria_id = CATEGORIA_PLAYERAS;
+            existente.genero = producto.genero || "";
 
-            existente.imagen =
-                imagenCarrito;
+        } else {
 
+            const descuento =
+                Number(producto.descuento || 0);
 
-            existente.descripcion =
-                producto.descripcion || "";
-
-
-            existente.stock =
-                stock;
-
-
-            existente.categoria_id =
-                CATEGORIA_PLAYERAS;
-
-
-            existente.genero =
-                producto.genero || "";
-        }
-
-
-        /* =================================================
-           SI NO EXISTE
-        ================================================= */
-
-        else {
+            const precioFinal =
+                Number(
+                    producto.precio_final ??
+                    (
+                        descuento > 0
+                            ? Number(producto.precio || 0) *
+                            (1 - descuento / 100)
+                            : producto.precio || 0
+                    )
+                );
 
             carrito.push({
 
-                id:
-                    producto.id,
+                id: producto.id,
+                nombre: producto.nombre || "",
+                precio: precioFinal,
+                imagen: imagenCarrito,
+                descripcion: producto.descripcion || "",
+                stock: stock,
+                cantidad: 1,
+                categoria_id: CATEGORIA_PLAYERAS,
+                genero: producto.genero || ""
 
-                nombre:
-                    producto.nombre || "",
-
-                precio:
-                    Number(
-                        producto.precio || 0
-                    ),
-
-                imagen:
-                    imagenCarrito,
-
-                descripcion:
-                    producto.descripcion || "",
-
-                stock:
-                    stock,
-
-                cantidad:
-                    1,
-
-                categoria_id:
-                    CATEGORIA_PLAYERAS,
-
-                genero:
-                    producto.genero || ""
             });
         }
 
-
-        /* =================================================
-           GUARDAR
-        ================================================= */
-
-        guardarCarrito(
-            carrito
-        );
-
-
-        /* =================================================
-           ACTUALIZAR CONTADOR
-        ================================================= */
+        guardarCarrito(carrito);
 
         actualizarContadorCarrito();
 
-
-        /* =================================================
-           CERRAR MODAL
-        ================================================= */
-
         if (
             modalProducto &&
-            modalProducto.classList.contains(
-                "activo"
-            )
+            modalProducto.classList.contains("activo")
         ) {
-
             cerrarModal();
         }
-
-
-        /* =================================================
-           MENSAJE
-        ================================================= */
 
         mostrarMensaje(
             `${producto.nombre || "Playera"} agregada al carrito.`
         );
 
-
-        /* =================================================
-           LOG
-        ================================================= */
-
-        console.log(
-            "🛒 Producto agregado al carrito:",
-            {
-                id:
-                    producto.id,
-
-                nombre:
-                    producto.nombre,
-
-                descripcion:
-                    producto.descripcion,
-
-                imagen:
-                    imagenCarrito,
-
-                precio:
-                    producto.precio,
-
-                stock:
-                    stock,
-
-                cantidad:
-                    existente
-                        ? existente.cantidad
-                        : 1
-            }
-        );
-
-
-        /* =================================================
-           REDIRECCIÓN DESACTIVADA
-        ================================================= */
+        console.log("🛒 Producto agregado al carrito:", {
+            id: producto.id,
+            nombre: producto.nombre,
+            descripcion: producto.descripcion,
+            imagen: imagenCarrito,
+            precio: producto.precio,
+            descuento: producto.descuento,
+            precio_final: producto.precio_final,
+            stock: stock,
+            cantidad: existente ? existente.cantidad : 1
+        });
 
         if (irAlCarrito) {
-
             console.log(
                 "ℹ️ Redirección al carrito desactivada para Playeras."
             );
         }
     }
-
 
     /* =====================================================
        CARRITO
@@ -1930,67 +1094,37 @@ document.addEventListener("DOMContentLoaded", async function () {
         try {
 
             const datos =
-                localStorage.getItem(
-                    STORAGE_CARRITO
-                );
-
+                localStorage.getItem(STORAGE_CARRITO);
 
             if (!datos) {
-
                 return [];
             }
 
+            const carrito = JSON.parse(datos);
 
-            const carrito =
-                JSON.parse(
-                    datos
-                );
+            return Array.isArray(carrito) ? carrito : [];
 
+        } catch (error) {
 
-            return Array.isArray(
-                carrito
-            )
-                ? carrito
-                : [];
-
-        }
-
-        catch (error) {
-
-            console.error(
-                "❌ Error leyendo carrito:",
-                error
-            );
-
+            console.error("❌ Error leyendo carrito:", error);
             return [];
         }
     }
 
-
-    function guardarCarrito(
-        carrito
-    ) {
+    function guardarCarrito(carrito) {
 
         try {
 
             localStorage.setItem(
                 STORAGE_CARRITO,
-                JSON.stringify(
-                    carrito
-                )
+                JSON.stringify(carrito)
             );
 
-        }
+        } catch (error) {
 
-        catch (error) {
-
-            console.error(
-                "❌ Error guardando carrito:",
-                error
-            );
+            console.error("❌ Error guardando carrito:", error);
         }
     }
-
 
     /* =====================================================
        CONTADOR CARRITO
@@ -1998,46 +1132,22 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     function actualizarContadorCarrito() {
 
-        if (
-            !contadorCarrito
-        ) {
-
+        if (!contadorCarrito) {
             return;
         }
 
-
-        const carrito =
-            obtenerCarrito();
-
+        const carrito = obtenerCarrito();
 
         const cantidad =
-            carrito.reduce(
-                function (
-                    total,
-                    producto
-                ) {
+            carrito.reduce(function (total, producto) {
+                return total + Number(producto.cantidad || 0);
+            }, 0);
 
-                    return (
-                        total +
-                        Number(
-                            producto.cantidad || 0
-                        )
-                    );
-                },
-                0
-            );
-
-
-        contadorCarrito.textContent =
-            cantidad;
-
+        contadorCarrito.textContent = cantidad;
 
         contadorCarrito.style.display =
-            cantidad > 0
-                ? "flex"
-                : "none";
+            cantidad > 0 ? "flex" : "none";
     }
-
 
     /* =====================================================
        FAVORITOS
@@ -2048,655 +1158,328 @@ document.addEventListener("DOMContentLoaded", async function () {
         try {
 
             const datos =
-                localStorage.getItem(
-                    STORAGE_FAVORITOS
-                );
-
+                localStorage.getItem(STORAGE_FAVORITOS);
 
             if (!datos) {
-
                 return [];
             }
 
+            const favoritos = JSON.parse(datos);
 
-            const favoritos =
-                JSON.parse(
-                    datos
-                );
+            return Array.isArray(favoritos) ? favoritos : [];
 
+        } catch (error) {
 
-            return Array.isArray(
-                favoritos
-            )
-                ? favoritos
-                : [];
-
-        }
-
-        catch (error) {
-
-            console.error(
-                "❌ Error leyendo favoritos:",
-                error
-            );
-
+            console.error("❌ Error leyendo favoritos:", error);
             return [];
         }
     }
 
-
-    function guardarFavoritos(
-        favoritos
-    ) {
+    function guardarFavoritos(favoritos) {
 
         try {
 
             localStorage.setItem(
                 STORAGE_FAVORITOS,
-                JSON.stringify(
-                    favoritos
-                )
+                JSON.stringify(favoritos)
             );
 
-        }
+        } catch (error) {
 
-        catch (error) {
-
-            console.error(
-                "❌ Error guardando favoritos:",
-                error
-            );
+            console.error("❌ Error guardando favoritos:", error);
         }
     }
-
 
     /* =====================================================
        CAMBIAR FAVORITO
     ===================================================== */
 
-    function alternarFavorito(
-        id,
-        boton
-    ) {
+    function alternarFavorito(id, boton) {
 
-        let favoritos =
-            obtenerFavoritos();
-
+        let favoritos = obtenerFavoritos();
 
         const posicion =
-            favoritos.findIndex(
-                function (favorito) {
+            favoritos.findIndex(function (favorito) {
+                return String(favorito) === String(id);
+            });
 
-                    return (
-                        String(
-                            favorito
-                        ) ===
-                        String(id)
-                    );
-                }
-            );
+        if (posicion >= 0) {
 
+            favoritos.splice(posicion, 1);
 
-        if (
-            posicion >= 0
-        ) {
+            cambiarIconoFavorito(boton, false);
 
-            favoritos.splice(
-                posicion,
-                1
-            );
+            mostrarMensaje("Eliminado de favoritos.");
 
+        } else {
 
-            cambiarIconoFavorito(
-                boton,
-                false
-            );
+            favoritos.push(id);
 
+            cambiarIconoFavorito(boton, true);
 
-            mostrarMensaje(
-                "Eliminado de favoritos."
-            );
+            mostrarMensaje("Agregado a favoritos.");
         }
 
-        else {
-
-            favoritos.push(
-                id
-            );
-
-
-            cambiarIconoFavorito(
-                boton,
-                true
-            );
-
-
-            mostrarMensaje(
-                "Agregado a favoritos."
-            );
-        }
-
-
-        guardarFavoritos(
-            favoritos
-        );
-
+        guardarFavoritos(favoritos);
 
         document.dispatchEvent(
-            new CustomEvent(
-                "favoritosActualizados"
-            )
+            new CustomEvent("favoritosActualizados")
         );
     }
-
 
     /* =====================================================
        ACTUALIZAR ESTADO FAVORITO
     ===================================================== */
 
-    function actualizarEstadoFavorito(
-        id,
-        boton
-    ) {
+    function actualizarEstadoFavorito(id, boton) {
 
         if (!boton) {
-
             return;
         }
 
-
-        const favoritos =
-            obtenerFavoritos();
-
+        const favoritos = obtenerFavoritos();
 
         const esFavorito =
-            favoritos.some(
-                function (favorito) {
+            favoritos.some(function (favorito) {
+                return String(favorito) === String(id);
+            });
 
-                    return (
-                        String(
-                            favorito
-                        ) ===
-                        String(id)
-                    );
-                }
-            );
-
-
-        cambiarIconoFavorito(
-            boton,
-            esFavorito
-        );
+        cambiarIconoFavorito(boton, esFavorito);
     }
-
 
     /* =====================================================
        ICONO FAVORITO
     ===================================================== */
 
-    function cambiarIconoFavorito(
-        boton,
-        activo
-    ) {
+    function cambiarIconoFavorito(boton, activo) {
 
         if (!boton) {
-
             return;
         }
 
-
         if (activo) {
 
-            boton.classList.add(
-                "favorito-activo"
-            );
-
+            boton.classList.add("favorito-activo");
 
             boton.innerHTML = `
-
                 <i class="fa-solid fa-heart"></i>
-
             `;
 
+            boton.title = "Quitar de favoritos";
 
-            boton.title =
-                "Quitar de favoritos";
-        }
+        } else {
 
-        else {
-
-            boton.classList.remove(
-                "favorito-activo"
-            );
-
+            boton.classList.remove("favorito-activo");
 
             boton.innerHTML = `
-
                 <i class="fa-regular fa-heart"></i>
-
             `;
 
-
-            boton.title =
-                "Agregar a favoritos";
+            boton.title = "Agregar a favoritos";
         }
     }
-
 
     /* =====================================================
        BUSCADOR
     ===================================================== */
 
-    if (
-        buscador
-    ) {
+    if (buscador) {
 
-        buscador.addEventListener(
-            "input",
-            function () {
+        buscador.addEventListener("input", function () {
 
-                textoBusqueda =
-                    buscador.value || "";
+            textoBusqueda = buscador.value || "";
 
-
-                mostrarProductosVenta();
-            }
-        );
+            mostrarProductosVenta();
+        });
     }
-
 
     /* =====================================================
        GÉNERO
-
-       TODOS:
-       Hombre + Mujer + Unisex
-
-       PARA ÉL:
-       Hombre + Unisex
-
-       PARA ELLA:
-       Mujer + Unisex
-
-       UNISEX:
-       Unisex
     ===================================================== */
 
-    botonesGenero.forEach(
-        function (boton) {
+    botonesGenero.forEach(function (boton) {
 
-            boton.addEventListener(
-                "click",
-                function () {
+        boton.addEventListener("click", function () {
 
+            botonesGenero.forEach(function (btn) {
+                btn.classList.remove("active");
+            });
 
-                    /* ==============================
-                       QUITAR ACTIVE
-                    ============================== */
+            boton.classList.add("active");
 
-                    botonesGenero.forEach(
-                        function (btn) {
+            let valorGenero =
+                String(
+                    boton.dataset.genero ||
+                    boton.textContent ||
+                    "todos"
+                )
+                    .trim()
+                    .toLowerCase();
 
-                            btn.classList.remove(
-                                "active"
-                            );
-                        }
-                    );
+            valorGenero =
+                valorGenero.normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "");
 
+            if (
+                valorGenero === "para el" ||
+                valorGenero === "hombre" ||
+                valorGenero === "masculino" ||
+                valorGenero === "men"
+            ) {
+                generoActual = "hombre";
 
-                    /* ==============================
-                       ACTIVAR BOTÓN
-                    ============================== */
+            } else if (
+                valorGenero === "para ella" ||
+                valorGenero === "mujer" ||
+                valorGenero === "femenino" ||
+                valorGenero === "women"
+            ) {
+                generoActual = "mujer";
 
-                    boton.classList.add(
-                        "active"
-                    );
+            } else if (valorGenero === "unisex") {
+                generoActual = "unisex";
 
+            } else {
+                generoActual = "todos";
+            }
 
-                    /* ==============================
-                       OBTENER VALOR
-                    ============================== */
+            console.log("🎯 Filtro género:", generoActual);
 
-                    let valorGenero =
-                        String(
-                            boton.dataset.genero ||
-                            boton.textContent ||
-                            "todos"
-                        )
-                            .trim()
-                            .toLowerCase();
-
-
-                    /* ==============================
-                       QUITAR ACENTOS
-                    ============================== */
-
-                    valorGenero =
-                        valorGenero.normalize(
-                            "NFD"
-                        )
-                            .replace(
-                                /[\u0300-\u036f]/g,
-                                ""
-                            );
-
-
-                    /* ==============================
-                       NORMALIZAR HOMBRE
-                    ============================== */
-
-                    if (
-                        valorGenero === "para el" ||
-                        valorGenero === "hombre" ||
-                        valorGenero === "masculino" ||
-                        valorGenero === "men"
-                    ) {
-
-                        generoActual =
-                            "hombre";
-                    }
-
-
-                    /* ==============================
-                       NORMALIZAR MUJER
-                    ============================== */
-
-                    else if (
-                        valorGenero === "para ella" ||
-                        valorGenero === "mujer" ||
-                        valorGenero === "femenino" ||
-                        valorGenero === "women"
-                    ) {
-
-                        generoActual =
-                            "mujer";
-                    }
-
-
-                    /* ==============================
-                       NORMALIZAR UNISEX
-                    ============================== */
-
-                    else if (
-                        valorGenero === "unisex"
-                    ) {
-
-                        generoActual =
-                            "unisex";
-                    }
-
-
-                    /* ==============================
-                       TODOS
-                    ============================== */
-
-                    else {
-
-                        generoActual =
-                            "todos";
-                    }
-
-
-                    console.log(
-                        "🎯 Filtro género:",
-                        generoActual
-                    );
-
-
-                    mostrarProductosVenta();
-                }
-            );
-        }
-    );
-
+            mostrarProductosVenta();
+        });
+    });
 
     /* =====================================================
        CATEGORÍA
     ===================================================== */
 
-    if (
-        filtroCategoria
-    ) {
+    if (filtroCategoria) {
 
-        filtroCategoria.addEventListener(
-            "change",
-            function () {
-
-                mostrarProductosVenta();
-            }
-        );
+        filtroCategoria.addEventListener("change", function () {
+            mostrarProductosVenta();
+        });
     }
-
 
     /* =====================================================
        ORDENAR
     ===================================================== */
 
-    if (
-        ordenarProductos
-    ) {
+    if (ordenarProductos) {
 
-        ordenarProductos.addEventListener(
-            "change",
-            function () {
+        ordenarProductos.addEventListener("change", function () {
 
-                ordenActual =
-                    ordenarProductos.value ||
-                    "default";
+            ordenActual =
+                ordenarProductos.value || "default";
 
-
-                mostrarProductosVenta();
-            }
-        );
+            mostrarProductosVenta();
+        });
     }
-
 
     /* =====================================================
        MENSAJE
     ===================================================== */
 
-    function mostrarMensaje(
-        mensaje
-    ) {
+    function mostrarMensaje(mensaje) {
 
         const existente =
-            document.querySelector(
-                ".mensaje-playeras"
-            );
+            document.querySelector(".mensaje-playeras");
 
-
-        if (
-            existente
-        ) {
-
+        if (existente) {
             existente.remove();
         }
 
-
         const elemento =
-            document.createElement(
-                "div"
-            );
+            document.createElement("div");
 
+        elemento.className = "mensaje-playeras";
+        elemento.textContent = mensaje;
 
-        elemento.className =
-            "mensaje-playeras";
+        document.body.appendChild(elemento);
 
+        setTimeout(function () {
+            elemento.classList.add("mostrar");
+        }, 10);
 
-        elemento.textContent =
-            mensaje;
+        setTimeout(function () {
 
+            elemento.classList.remove("mostrar");
 
-        document.body.appendChild(
-            elemento
-        );
+            setTimeout(function () {
 
+                if (elemento.parentNode) {
+                    elemento.remove();
+                }
 
-        setTimeout(
-            function () {
+            }, 300);
 
-                elemento.classList.add(
-                    "mostrar"
-                );
-
-            },
-            10
-        );
-
-
-        setTimeout(
-            function () {
-
-                elemento.classList.remove(
-                    "mostrar"
-                );
-
-
-                setTimeout(
-                    function () {
-
-                        if (
-                            elemento.parentNode
-                        ) {
-
-                            elemento.remove();
-                        }
-
-                    },
-                    300
-                );
-
-            },
-            2500
-        );
+        }, 2500);
     }
-
 
     /* =====================================================
        FORMATO PRECIO
     ===================================================== */
 
-    function formatearPrecio(
-        precio
-    ) {
+    function formatearPrecio(precio) {
 
-        const numero =
-            Number(
-                precio || 0
-            );
+        const numero = Number(precio || 0);
 
-
-        return numero.toLocaleString(
-            "es-GT",
-            {
-                minimumFractionDigits:
-                    2,
-
-                maximumFractionDigits:
-                    2
-            }
-        );
+        return numero.toLocaleString("es-GT", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
     }
-
 
     /* =====================================================
        ESCAPAR HTML
     ===================================================== */
 
-    function escapeHTML(
-        texto
-    ) {
+    function escapeHTML(texto) {
 
-        return String(
-            texto ?? ""
-        )
-
-            .replace(
-                /&/g,
-                "&amp;"
-            )
-
-            .replace(
-                /</g,
-                "&lt;"
-            )
-
-            .replace(
-                />/g,
-                "&gt;"
-            )
-
-            .replace(
-                /"/g,
-                "&quot;"
-            )
-
-            .replace(
-                /'/g,
-                "&#039;"
-            );
+        return String(texto ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
     }
-
 
     /* =====================================================
        FUNCIONES GLOBALES
     ===================================================== */
 
-    window.cargarPlayeras =
-        async function () {
+    window.cargarPlayeras = async function () {
 
-            await obtenerProductos();
+        await obtenerProductos();
 
-            mostrarProductosVenta();
-        };
+        mostrarProductosVenta();
+    };
 
+    window.recargarPlayeras = async function () {
 
-    window.recargarPlayeras =
-        async function () {
+        await obtenerProductos();
 
-            await obtenerProductos();
+        mostrarProductosVenta();
+    };
 
-            mostrarProductosVenta();
-        };
+    window.actualizarCarritoPlayeras = function () {
 
+        actualizarContadorCarrito();
+    };
 
-    window.actualizarCarritoPlayeras =
-        function () {
+    window.abrirProductoPlayera = function (id) {
 
-            actualizarContadorCarrito();
-        };
+        const producto =
+            productos.find(function (item) {
+                return String(item.id) === String(id);
+            });
 
-
-    window.abrirProductoPlayera =
-        function (id) {
-
-            const producto =
-                productos.find(
-                    function (item) {
-
-                        return (
-                            String(
-                                item.id
-                            ) ===
-                            String(id)
-                        );
-                    }
-                );
-
-
-            if (
-                producto &&
-                Number(
-                    producto.categoria_id
-                ) ===
-                CATEGORIA_PLAYERAS
-            ) {
-
-                abrirModalProducto(
-                    producto
-                );
-            }
-        };
-
+        if (
+            producto &&
+            Number(producto.categoria_id) === CATEGORIA_PLAYERAS
+        ) {
+            abrirModalProducto(producto);
+        }
+    };
 
     /* =====================================================
        EVENTO DESDE ADMIN
@@ -2710,77 +1493,48 @@ document.addEventListener("DOMContentLoaded", async function () {
                 "🔄 Actualizando SOLO Playeras después de cambios..."
             );
 
-
             await obtenerProductos();
 
             mostrarProductosVenta();
         }
     );
 
-
     /* =====================================================
        STORAGE LOCAL
     ===================================================== */
 
-    window.addEventListener(
-        "storage",
-        function (evento) {
+    window.addEventListener("storage", function (evento) {
 
-            if (
-                evento.key ===
-                STORAGE_CARRITO
-            ) {
-
-                actualizarContadorCarrito();
-            }
-
-
-            if (
-                evento.key ===
-                STORAGE_FAVORITOS
-            ) {
-
-                mostrarProductosVenta();
-            }
+        if (evento.key === STORAGE_CARRITO) {
+            actualizarContadorCarrito();
         }
-    );
 
+        if (evento.key === STORAGE_FAVORITOS) {
+            mostrarProductosVenta();
+        }
+    });
 
     /* =====================================================
        ACTUALIZAR AL VOLVER A LA PÁGINA
     ===================================================== */
 
-    document.addEventListener(
-        "visibilitychange",
-        function () {
+    document.addEventListener("visibilitychange", function () {
 
-            if (
-                document.visibilityState ===
-                "visible"
-            ) {
+        if (document.visibilityState === "visible") {
 
-                actualizarContadorCarrito();
+            actualizarContadorCarrito();
 
-                mostrarProductosVenta();
-            }
+            mostrarProductosVenta();
         }
-    );
-
+    });
 
     /* =====================================================
        FINAL
     ===================================================== */
 
-    console.log(
-        "✅ SOLO PLAYERAS listas para mostrar."
-    );
-
-    console.log(
-        "🛒 Botones configurados como: Agregar al carrito"
-    );
-
-    console.log(
-        "🚫 Sin redirección automática a carrito.html"
-    );
+    console.log("✅ SOLO PLAYERAS listas para mostrar.");
+    console.log("🛒 Botones configurados como: Agregar al carrito");
+    console.log("✅ Descuentos habilitados");
 
 });
+
