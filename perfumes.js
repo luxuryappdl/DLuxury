@@ -1,3 +1,4 @@
+
 /* =========================================================
    DL LUXURY
    PERFUMES - TIENDA / VENTAS
@@ -12,11 +13,16 @@
    STORAGE:
    productos/perfume
 
+   DESCUENTOS:
+   - Lee descuento y precio_final desde Supabase.
+   - Muestra precio original y precio rebajado.
+   - Muestra etiqueta con porcentaje de descuento.
+   - Aplica el precio final al carrito y favoritos.
+   - Muestra los descuentos en el modal.
+
    IMPORTANTE:
    - Este archivo maneja EXCLUSIVAMENTE PERFUMES.
-   - No usa descuentos.
    - No modifica productos.
-   - No usa precio_final.
    - Evita doble carga del archivo.
    - Evita doble clic / doble evento al agregar al carrito.
    - El botón agrega al carrito y NO redirige.
@@ -226,6 +232,79 @@ if (window.__DL_LUXURY_PERFUMES_JS_LOADED__) {
 
 
         /* =====================================================
+           FUNCIONES DE DESCUENTO
+        ===================================================== */
+
+        function tieneDescuento(producto) {
+
+            if (!producto) {
+                return false;
+            }
+
+            const precioOriginal =
+                Number(producto.precio) || 0;
+
+            const descuento =
+                Number(producto.descuento) || 0;
+
+            const precioFinal =
+                Number(producto.precio_final) || 0;
+
+            return (
+                descuento > 0 &&
+                precioOriginal > 0 &&
+                precioFinal > 0 &&
+                precioFinal < precioOriginal
+            );
+        }
+
+
+        function obtenerPrecioFinal(producto) {
+
+            if (!producto) {
+                return 0;
+            }
+
+            const precioOriginal =
+                Number(producto.precio) || 0;
+
+            if (tieneDescuento(producto)) {
+
+                return Number(
+                    producto.precio_final
+                );
+            }
+
+            return precioOriginal;
+        }
+
+
+        function obtenerPorcentajeDescuento(producto) {
+
+            if (!tieneDescuento(producto)) {
+                return 0;
+            }
+
+            const precioOriginal =
+                Number(producto.precio) || 0;
+
+            const precioFinal =
+                Number(producto.precio_final) || 0;
+
+            if (precioOriginal <= 0) {
+                return 0;
+            }
+
+            return Math.round(
+                (
+                    (precioOriginal - precioFinal) /
+                    precioOriginal
+                ) * 100
+            );
+        }
+
+
+        /* =====================================================
            FAVORITOS
         ===================================================== */
 
@@ -340,7 +419,16 @@ if (window.__DL_LUXURY_PERFUMES_JS_LOADED__) {
                         producto.nombre,
 
                     precio:
-                        producto.precio,
+                        obtenerPrecioFinal(producto),
+
+                    precio_original:
+                        Number(producto.precio) || 0,
+
+                    precio_final:
+                        obtenerPrecioFinal(producto),
+
+                    descuento:
+                        Number(producto.descuento) || 0,
 
                     imagen:
                         obtenerURLImagen(
@@ -411,12 +499,13 @@ if (window.__DL_LUXURY_PERFUMES_JS_LOADED__) {
 
         /* =====================================================
            AGREGAR AL CARRITO
-           
+
            IMPORTANTE:
            - Agrega el producto.
            - NO redirige.
            - Respeta el stock.
            - Evita doble clic.
+           - Utiliza el precio final si tiene descuento.
         ===================================================== */
 
         function agregarAlCarrito(producto) {
@@ -486,6 +575,15 @@ if (window.__DL_LUXURY_PERFUMES_JS_LOADED__) {
                             )
                     );
 
+                const precioOriginal =
+                    Number(producto.precio) || 0;
+
+                const precioFinal =
+                    obtenerPrecioFinal(producto);
+
+                const porcentajeDescuento =
+                    obtenerPorcentajeDescuento(producto);
+
                 if (indice >= 0) {
 
                     const cantidadActual =
@@ -517,9 +615,19 @@ if (window.__DL_LUXURY_PERFUMES_JS_LOADED__) {
                         producto.descripcion || "";
 
                     carrito[indice].precio =
-                        Number(
-                            producto.precio
-                        ) || 0;
+                        precioFinal;
+
+                    carrito[indice].precio_original =
+                        precioOriginal;
+
+                    carrito[indice].precio_final =
+                        precioFinal;
+
+                    carrito[indice].descuento =
+                        Number(producto.descuento) || 0;
+
+                    carrito[indice].porcentaje_descuento =
+                        porcentajeDescuento;
 
                     carrito[indice].imagen =
                         obtenerURLImagen(
@@ -549,9 +657,19 @@ if (window.__DL_LUXURY_PERFUMES_JS_LOADED__) {
                             producto.descripcion || "",
 
                         precio:
-                            Number(
-                                producto.precio
-                            ) || 0,
+                            precioFinal,
+
+                        precio_original:
+                            precioOriginal,
+
+                        precio_final:
+                            precioFinal,
+
+                        descuento:
+                            Number(producto.descuento) || 0,
+
+                        porcentaje_descuento:
+                            porcentajeDescuento,
 
                         imagen:
                             obtenerURLImagen(
@@ -849,6 +967,8 @@ if (window.__DL_LUXURY_PERFUMES_JS_LOADED__) {
                             genero,
                             descripcion,
                             precio,
+                            descuento,
+                            precio_final,
                             stock,
                             imagen,
                             activo,
@@ -1093,12 +1213,8 @@ if (window.__DL_LUXURY_PERFUMES_JS_LOADED__) {
 
                     resultado.sort(
                         (a, b) =>
-                            Number(
-                                a.precio || 0
-                            ) -
-                            Number(
-                                b.precio || 0
-                            )
+                            obtenerPrecioFinal(a) -
+                            obtenerPrecioFinal(b)
                     );
 
                     break;
@@ -1108,12 +1224,8 @@ if (window.__DL_LUXURY_PERFUMES_JS_LOADED__) {
 
                     resultado.sort(
                         (a, b) =>
-                            Number(
-                                b.precio || 0
-                            ) -
-                            Number(
-                                a.precio || 0
-                            )
+                            obtenerPrecioFinal(b) -
+                            obtenerPrecioFinal(a)
                     );
 
                     break;
@@ -1266,10 +1378,19 @@ if (window.__DL_LUXURY_PERFUMES_JS_LOADED__) {
                     producto.stock
                 ) || 0;
 
-            const precio =
+            const precioOriginal =
                 Number(
                     producto.precio
                 ) || 0;
+
+            const precioFinal =
+                obtenerPrecioFinal(producto);
+
+            const descuentoActivo =
+                tieneDescuento(producto);
+
+            const porcentajeDescuento =
+                obtenerPorcentajeDescuento(producto);
 
             const imagen =
                 obtenerURLImagen(
@@ -1327,6 +1448,44 @@ if (window.__DL_LUXURY_PERFUMES_JS_LOADED__) {
                         producto.descripcion
                     ).trim()
                     : "Sin descripción disponible.";
+
+
+            /* =================================================
+               PRECIO CON DESCUENTO
+            ================================================= */
+
+            let bloquePrecio = "";
+
+            if (descuentoActivo) {
+
+                bloquePrecio = `
+                    <div class="producto-precio-oferta">
+
+                        <span class="precio-original">
+                            ${formatearPrecio(precioOriginal)}
+                        </span>
+
+                        <span class="precio-descuento">
+                            ${formatearPrecio(precioFinal)}
+                        </span>
+
+                        <span class="producto-etiqueta-descuento">
+                            -${porcentajeDescuento}%
+                        </span>
+
+                    </div>
+                `;
+
+            } else {
+
+                bloquePrecio = `
+                    <div class="producto-precio">
+
+                        ${formatearPrecio(precioOriginal)}
+
+                    </div>
+                `;
+            }
 
 
             tarjeta.innerHTML = `
@@ -1395,13 +1554,7 @@ if (window.__DL_LUXURY_PERFUMES_JS_LOADED__) {
                     </p>
 
 
-                    <div class="producto-precio">
-
-                        ${formatearPrecio(
-                    precio
-                )}
-
-                    </div>
+                    ${bloquePrecio}
 
 
                     <div class="producto-stock ${claseStock}">
@@ -1619,10 +1772,19 @@ if (window.__DL_LUXURY_PERFUMES_JS_LOADED__) {
                     producto.imagen
                 );
 
-            const precio =
+            const precioOriginal =
                 Number(
                     producto.precio
                 ) || 0;
+
+            const precioFinal =
+                obtenerPrecioFinal(producto);
+
+            const descuentoActivo =
+                tieneDescuento(producto);
+
+            const porcentajeDescuento =
+                obtenerPorcentajeDescuento(producto);
 
             const stock =
                 Number(
@@ -1688,7 +1850,9 @@ if (window.__DL_LUXURY_PERFUMES_JS_LOADED__) {
             }
 
 
-            /* PRECIO */
+            /* =================================================
+               PRECIO FINAL
+            ================================================= */
 
             if (
                 modalProductoPrecio
@@ -1696,27 +1860,57 @@ if (window.__DL_LUXURY_PERFUMES_JS_LOADED__) {
 
                 modalProductoPrecio.textContent =
                     formatearPrecio(
-                        precio
+                        precioFinal
                     );
             }
 
 
-            /* PERFUMES NO USA DESCUENTOS */
+            /* =================================================
+               PRECIO ORIGINAL
+            ================================================= */
 
             if (
                 modalProductoPrecioOriginal
             ) {
 
-                modalProductoPrecioOriginal.style.display =
-                    "none";
+                if (descuentoActivo) {
+
+                    modalProductoPrecioOriginal.textContent =
+                        formatearPrecio(
+                            precioOriginal
+                        );
+
+                    modalProductoPrecioOriginal.style.display =
+                        "inline";
+                } else {
+
+                    modalProductoPrecioOriginal.style.display =
+                        "none";
+                }
             }
+
+
+            /* =================================================
+               ETIQUETA DESCUENTO
+            ================================================= */
 
             if (
                 modalProductoDescuento
             ) {
 
-                modalProductoDescuento.style.display =
-                    "none";
+                if (descuentoActivo) {
+
+                    modalProductoDescuento.textContent =
+                        `-${porcentajeDescuento}%`;
+
+                    modalProductoDescuento.style.display =
+                        "inline-flex";
+
+                } else {
+
+                    modalProductoDescuento.style.display =
+                        "none";
+                }
             }
 
 
